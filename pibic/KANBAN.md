@@ -270,7 +270,7 @@ Dono exclusivo: `weight_sanitizer_eval/`, `tests/test_weight_sanitizer_eval.py`,
 | KB-G03 | P0 | **Feito (ensaio CPU).** Campanha M0–M9 de ponta a ponta no llama.cpp b12800 com modelo de 15M e os valores do relatório plantados. Pegou 7 defeitos que teriam invalidado a rodada nas GPUs, entre eles ΔPPL falso de +3,45% por viés da referência `.kld` e MMLU/HellaSwag com `ctxlen=1` via lm-eval. Lista em `gpu/README_GPU.md §5` | logs reais em `tests/fixtures/fws/` | ✅ | `done` |
 | KB-G04 | P0 | Rodar a campanha nas 2× RTX 2000 Ada. Pré-requisitos: `patches.json` com tensores/índices reais, prompts das pág. 4–5, pré-registração commitada | `run_campaign.sh` | ⬜ | `blocked` |
 | KB-G05 | P1 | Implementar a clipagem pré-RMS no kernel (M2/M3/M9). Não está no GGUF; até existir, essas variantes ficam NÃO EXECUTADAS | `config/variants.json` | ✅ | `todo` |
-| KB-G06 | P1 | Na 1ª rodada CUDA: confirmar o determinismo entre as GPUs (a etapa 2 do script mede). O lm-eval de geração já rodou contra o llama-server em CPU (0.4.13, `--limit 2`); falta o conjunto completo | `gpu/README_GPU.md §6` | ✅ parcial | `todo` |
+| KB-G06 | P0 | Rodar `./gpu/smoke_gpu.sh` nas 2 GPUs: precisa sair 0. Em CPU, o setup do zero e o autoteste do smoke já rodaram (7 PASS; as 7 checagens de GPU falham como esperado). O ensaio pegou mais 2 defeitos (porta errada pelo `local`, logs de rodadas misturados), já corrigidos | `gpu/README_GPU.md §5–6` | ✅ parcial | `todo` |
 
 ---
 

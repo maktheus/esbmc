@@ -130,14 +130,23 @@ Variáveis principais: `FWS_GPUS="0 1"`, `FWS_CTX=2048`, `FWS_SERVER_CTX=16384`,
 | 5 | Needle de 1024 blocos ≈ 41k tokens (medido: 40,1 tokens/bloco) > contexto de 8k | todo caso longo vira HTTP 400 | padrão 4..256 blocos, servidor com 16k, checagem no preflight |
 | 6 | HTTP 400 era contado como "resposta vazia" | erro de infraestrutura confundido com comportamento do modelo | coluna `Erros`, e o item sai do pareamento |
 | 7 | `curl … \| head` com `pipefail` | o setup morria ao baixar o C4 | download em streaming no Python |
+| 8 | `local i=$1 port=$((8080 + i))`: o bash expande a aritmética antes do `i` local existir | porta calculada com o `i` de um laço anterior; dois workers podiam dividir um servidor e avaliar uma variante com os pesos de outra | `local` em duas linhas (reproduzido: devolvia 8081 para o worker 0) |
+| 9 | logs em modo append + `FWS_OUT` reaproveitado | falhas de uma rodada antiga aparecendo na nova | `run_campaign.sh` recusa pasta não vazia; o smoke limpa a própria |
 
-## 6. Não ensaiado aqui (verifique na primeira rodada)
+## 6. Estado da verificação
+
+**Executado de verdade neste ambiente (sem GPU):**
+`setup_gpu.sh` do zero com `FWS_CPU_ONLY=1` (saída 0: clone b12800, build, venv com
+gguf-py e lm-eval 0.4.13, 5 conjuntos de dados com SHA-256, `env.sh`), e depois
+`FWS_SMOKE_CPU=1 ./gpu/smoke_gpu.sh` sobre esse ambiente. Resultado: as 7 checagens
+que dependem de GPU **falharam, como deveriam**, e as 7 outras passaram, incluindo a
+campanha completa, o lm-eval nas 7 variantes executáveis e a divisão 8080/8081.
+
+**Só a sua máquina pode fechar** (`./gpu/smoke_gpu.sh` faz isso em ~10 min):
 
 - **Build CUDA e `--list-devices`** com as duas placas.
 - **Determinismo entre GPUs** em CUDA. O ensaio em CPU deu PPLs idênticas;
   o próprio script testa isso na máquina real.
-- **lm-eval em escala.** O comando exato do script rodou contra o llama-server
-  b12800 com o lm-eval 0.4.13 (`gsm8k` + `ifeval`, `--limit 2`, saída 0, respostas
-  reais nas amostras, sem HTTP 400). Mas foi com 2 itens e em CPU, e não com o conjunto completo.
+- **lm-eval em escala:** só rodou com `--limit 2`; o conjunto completo, não.
 - **Clipagem pré-RMS** (M2/M3/M9): exige alterar o kernel. Até lá essas variantes
   ficam em `skipped.txt` como NÃO EXECUTADAS.
