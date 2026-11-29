@@ -145,9 +145,16 @@ gguf-py e lm-eval 0.4.13, 5 conjuntos de dados com SHA-256, `env.sh`), e depois
 que dependem de GPU **falharam, como deveriam**, e as 7 outras passaram, incluindo a
 campanha completa, o lm-eval nas 7 variantes executáveis e a divisão 8080/8081.
 
+**Build CUDA verificado (sem GPU):** com o `nvidia-cuda-toolkit` 12.0.140 do Ubuntu 24.04,
+o passo 2 do setup (`-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=89`, llama.cpp b12800)
+compilou sem erro. `libggml-cuda.so` liga com `libcudart`/`libcublas`/`libcuda`, e o
+`cuobjdump` mostra **152 cubins, todos `sm_89`**, mais PTX `sm_89`. Sem placa, o binário
+responde `no CUDA-capable device is detected`, que é o comportamento correto. Requisito
+que isso implica: um **driver NVIDIA ≥ 525**, o mínimo para o runtime CUDA 12.0.
+
 **Só a sua máquina pode fechar** (`./gpu/smoke_gpu.sh` faz isso em ~10 min):
 
-- **Build CUDA e `--list-devices`** com as duas placas.
+- **`--list-devices` com as duas placas** (o build CUDA em si já foi verificado acima).
 - **Determinismo entre GPUs** em CUDA. O ensaio em CPU deu PPLs idênticas;
   o próprio script testa isso na máquina real.
 - **lm-eval em escala:** só rodou com `--limit 2`; o conjunto completo, não.

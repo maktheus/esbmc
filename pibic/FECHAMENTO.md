@@ -55,6 +55,7 @@ Antes de cada merge, `git cherry` confirmou que nenhum desses commits já estava
 | Suíte completa | **67/67 passaram** (seção 3.1) | `pytest tests/` |
 | Kit de avaliação | 19 testes, com parsers fixados contra logs reais do llama.cpp b12800 | `tests/test_weight_sanitizer_eval.py`, `tests/fixtures/fws/` |
 | `gpu/setup_gpu.sh` do zero (`FWS_CPU_ONLY=1`) | saída 0: clone, build, venv, 5 conjuntos de dados com SHA-256, `env.sh` | `weight_sanitizer_eval/gpu/README_GPU.md §6` |
+| Build CUDA do setup (`-DGGML_CUDA=ON`, sm_89) com CUDA 12.0 do Ubuntu | compilou sem erro; **152 cubins, todos `sm_89`** (`cuobjdump`); sem placa responde `no CUDA-capable device` | `weight_sanitizer_eval/gpu/README_GPU.md §6` |
 | `gpu/smoke_gpu.sh` em autoteste sem GPU | as 7 checagens de GPU **falham como devem**; as 7 outras passam (campanha completa, lm-eval nas 7 variantes, portas 8080/8081) | idem |
 
 ### 3.1 Suíte completa
