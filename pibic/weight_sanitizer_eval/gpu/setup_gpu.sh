@@ -4,6 +4,7 @@
 #
 #   ./gpu/setup_gpu.sh            # instala em ~/fws (padrao)
 #   FWS_HOME=/dados/fws ./gpu/setup_gpu.sh
+#   FWS_CPU_ONLY=1 ./gpu/setup_gpu.sh  # ensaio sem GPU: compila sem CUDA, resto identico
 #
 # Produz $FWS_HOME/env.sh -- de `source` nele antes de rodar a campanha.
 set -euo pipefail
@@ -15,25 +16,34 @@ CUDA_ARCH=${CUDA_ARCH:-89}              # Ada Lovelace
 mkdir -p "$FWS_HOME"/{data,models}
 log() { printf '\n== %s\n' "$*"; }
 
+CPU_ONLY=${FWS_CPU_ONLY:-}
 log "1/5 driver e toolkit"
-command -v nvidia-smi >/dev/null || { echo "nvidia-smi ausente: instale o driver NVIDIA"; exit 1; }
-nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv
-command -v nvcc >/dev/null || { echo "nvcc ausente: instale o CUDA Toolkit (>= 12.0) e ponha no PATH"; exit 1; }
-nvcc --version | tail -1
+if [[ -z "$CPU_ONLY" ]]; then
+  command -v nvidia-smi >/dev/null || { echo "nvidia-smi ausente: instale o driver NVIDIA"; exit 1; }
+  nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv
+  command -v nvcc >/dev/null || { echo "nvcc ausente: instale o CUDA Toolkit (>= 12.0) e ponha no PATH"; exit 1; }
+  nvcc --version | tail -1
+else
+  echo "FWS_CPU_ONLY=1: sem CUDA (ensaio). O plano gerado NAO vale para as GPUs."
+fi
 for c in cmake git curl unzip python3; do command -v $c >/dev/null || { echo "falta: $c"; exit 1; }; done
 
-log "2/5 llama.cpp $LLAMA_TAG com CUDA sm_$CUDA_ARCH"
+log "2/5 llama.cpp $LLAMA_TAG $([[ -n "$CPU_ONLY" ]] && echo "SEM CUDA (ensaio)" || echo "com CUDA sm_$CUDA_ARCH")"
 if [[ ! -d "$FWS_HOME/llama.cpp" ]]; then
   git clone --depth 1 --branch "$LLAMA_TAG" https://github.com/ggml-org/llama.cpp "$FWS_HOME/llama.cpp"
 fi
 cd "$FWS_HOME/llama.cpp"
 [[ "$(git describe --tags --exact-match 2>/dev/null)" == "$LLAMA_TAG" ]] || { echo "checkout nao esta em $LLAMA_TAG"; exit 1; }
 if [[ ! -x build/bin/llama-perplexity ]]; then
-  cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES="$CUDA_ARCH" -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release
+  if [[ -z "$CPU_ONLY" ]]; then
+    cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES="$CUDA_ARCH" -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release
+  else
+    cmake -B build -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release
+  fi
   cmake --build build -j"$(nproc)" --target llama-server llama-perplexity llama-cli llama-quantize
 fi
 build/bin/llama-server --list-devices 2>&1 | tee "$FWS_HOME/devices.txt"
-grep -q "CUDA1" "$FWS_HOME/devices.txt" || echo "!! llama.cpp nao enxergou a 2a GPU (CUDA1)"
+[[ -n "$CPU_ONLY" ]] || grep -q "CUDA1" "$FWS_HOME/devices.txt" || echo "!! llama.cpp nao enxergou a 2a GPU (CUDA1)"
 
 log "3/5 ambiente Python"
 [[ -d "$FWS_HOME/venv" ]] || python3 -m venv "$FWS_HOME/venv"

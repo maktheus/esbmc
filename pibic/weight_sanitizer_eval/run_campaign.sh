@@ -9,6 +9,7 @@
 #   FWS_CHUNKS=        limita chunks da PPL FWS_NGL=99       camadas na GPU
 #   FWS_SKIP_LMEVAL=1  pula lm-eval         FWS_ALLOW_CPU=1  ensaio sem GPU
 #   FWS_LMEVAL_TASKS="gsm8k,ifeval"         (so GERACAO; multipla escolha e nativa)
+#   FWS_LMEVAL_LIMIT=                       itens por tarefa (vazio = conjunto completo)
 #   FWS_MC_TASKS="hellaswag,winogrande,mmlu" FWS_MC_N=2000
 #   FWS_PREREG=config/preregistration.json  FWS_NEEDLE_LENGTHS="4,16,64,256"
 #   FWS_SERVER_CTX=16384  contexto do llama-server (o preflight confere needle e VRAM)
@@ -153,7 +154,8 @@ EOF
       # So tarefas de GERACAO: local-chat-completions nao precisa de tokenizer.
       # (loglikelihood via local-completions contra llama-server erraria o ctxlen;
       #  ver fws/mc_eval.py). O template da variante e aplicado pelo servidor.
-      lm_eval --model local-chat-completions --tasks "$TASKS" --apply_chat_template --log_samples \
+      local lim=(); [[ -n "${FWS_LMEVAL_LIMIT:-}" ]] && lim=(--limit "$FWS_LMEVAL_LIMIT")
+      lm_eval --model local-chat-completions --tasks "$TASKS" --apply_chat_template --log_samples "${lim[@]}" \
         --model_args "model=$VID,base_url=http://127.0.0.1:$port/v1/chat/completions,num_concurrent=1,max_retries=3" \
         --output_path "$OUT/lm_eval_$VID" >> "$OUT/lm_eval_$VID.out" 2>&1 \
         || echo "$VID: lm_eval falhou (ver lm_eval_$VID.out)" >> "$OUT/skipped.txt"

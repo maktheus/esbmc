@@ -31,10 +31,35 @@ cd pibic/weight_sanitizer_eval
 source ~/fws/env.sh
 ```
 
+Rede necessária: `github.com` (clone), `huggingface.co` (os dados **e** a interface web
+do `llama-server`, que o próprio build do b12800 baixa durante a compilação),
+`raw.githubusercontent.com` (HellaSwag) e PyPI.
+
 O setup fixa `LLAMA_TAG=b12800`, porque trocar de versão muda os kernels e a PPL.
 Ele instala o gguf-py **da mesma versão** e baixa WikiText-2, C4 (2000 docs),
 HellaSwag, Winogrande e MMLU, com SHA-256 em `~/fws/data/SHA256SUMS`.
 Ao final ele roda `llama-server --list-devices` e avisa se `CUDA1` não aparecer.
+
+## 1b. Smoke test nas GPUs (~10 min, obrigatório)
+
+```bash
+./gpu/smoke_gpu.sh
+```
+
+Roda a **mesma** campanha do ensaio em CPU, agora em CUDA, com um Llama de 15M que
+tem os valores do relatório plantados (`gpu/make_fake_model.py`). Ele verifica o que
+o ensaio em CPU não podia verificar:
+
+| Checagem | Falha significa |
+|---|---|
+| `nvidia-smi` vê 2 GPUs; `llama.cpp` vê `CUDA0` e `CUDA1` | driver, ou build sem `-DGGML_CUDA=ON` |
+| `offloaded N/N layers to GPU` em cada placa | o binário roda, mas em CPU |
+| PPL **idêntica** na GPU 0 e na GPU 1 | não compare variantes entre placas: use `FWS_GPUS=0` |
+| `--split-mode layer --tensor-split 1,1` roda e aloca em `CUDA1` | o modo `split` (modelos > 16 GB) não funcionaria |
+| campanha inteira sai 0; PPL/KL, múltipla escolha, prompts e lm-eval sem falha | algum componente quebrou em CUDA |
+
+Ele sai com 0 só se tudo passar. Os números de PPL e acurácia desse modelo não
+significam nada: o que o teste verifica é o encanamento.
 
 ## 2. Preparar o modelo e os patches
 
