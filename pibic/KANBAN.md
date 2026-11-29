@@ -272,7 +272,7 @@ Dono exclusivo: `weight_sanitizer_eval/`, `tests/test_weight_sanitizer_eval.py`,
 | KB-G05 | P1 | Implementar a clipagem pré-RMS no kernel (M2/M3/M9). Não está no GGUF; até existir, essas variantes ficam NÃO EXECUTADAS | `config/variants.json` | ✅ | `todo` |
 | KB-G06 | P0 | Rodar `./gpu/smoke_gpu.sh` nas 2 GPUs: precisa sair 0. Em CPU, o setup do zero e o autoteste do smoke já rodaram (7 PASS; as 7 checagens de GPU falham como esperado). O ensaio pegou mais 2 defeitos (porta errada pelo `local`, logs de rodadas misturados), já corrigidos | `gpu/README_GPU.md §5–6` | ✅ parcial | `todo` |
 | KB-G07 | P1 | **Feito.** A Property A-esquerda, que a auditoria de 08/2026 dava como não reproduzível (só `z=27`), foi reexecutada com o estado do commit `ec54f717a`: `assert(z >= 0)` SUCCESSFUL e `assert(z < 0)` FAILED. Texto da auditoria e do relatório PIBITI atualizados | `evidencias/final_2026/outputs/a_left_replay.json` | ✅ | `done` |
-| KB-G08 | P2 | Recompilar `relatorio_final_2026/main.pdf` (o `.tex` mudou no KB-G07). Não há LaTeX no ambiente de fechamento: `pdflatex main && bibtex main && pdflatex main && pdflatex main` | `relatorio_final_2026/` | ✅ | `todo` |
+| KB-G08 | P2 | **Feito.** `relatorio_final_2026/main.pdf` recompilado (TeX Live, abnTeX2: pdflatex → bibtex → pdflatex ×2, sem avisos nem referências indefinidas). 32 páginas, como antes; o diff palavra a palavra do texto extraído mostra só o parágrafo da A-esquerda alterado | `pdftotext` antes/depois | ✅ | `done` |
 
 ---
 

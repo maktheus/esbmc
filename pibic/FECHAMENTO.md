@@ -12,7 +12,7 @@ log não é resultado**.
 
 | Entrega | Onde | Estado |
 |---|---|---|
-| Relatório final **PIBITI** | `relatorio_final_2026/` (`main.tex`, `main.pdf`) | Entregue. Correções de integridade de 30/08 integradas (3 citações com autoria fabricada corrigidas, identificação PIBIC/PROPESP, Revisão Bibliográfica). **O `.tex` mudou no fechamento (A-esquerda) e o PDF precisa ser recompilado** (`KB-G08`) |
+| Relatório final **PIBITI** | `relatorio_final_2026/` (`main.tex`, `main.pdf`) | Entregue. Correções de integridade de 30/08 integradas (3 citações com autoria fabricada corrigidas, identificação PIBIC/PROPESP, Revisão Bibliográfica). PDF recompilado no fechamento com a A-esquerda reproduzida (`KB-G08`): 32 páginas, só esse parágrafo mudou |
 | Relatório final **PIBIC/UFAM** | `relatorio_final/` (`relatorio_final.pdf`, `Makefile` reprodutível) | Entregue (25/08) |
 | Banner e resumo expandido **CONIC 25/26** | `banner_conic/`, `resumo_expandido_conic/` | Entregues (17/11), com o QR apontando para o resumo público |
 | Artigo | `artigo/` | Entregue. Capítulo 4 religado a dados medidos (ver raia D do KANBAN) |
@@ -71,9 +71,8 @@ o arquivo do kit ganhou 2 testes da configuração real do Qwen 3.8 27B
 |---|---|---|
 | `KB-G06` → `KB-G04` | Rodar `./gpu/smoke_gpu.sh` e depois a campanha com o Qwen 3.8 27B nas 2× RTX 2000 Ada | precisa da máquina com as GPUs. Coordenadas, prompts e template já estão prontos (`weight_sanitizer_eval/README.md`, "Alvo real") |
 | `KB-G05` | Clipagem pré-RMS no kernel (variantes M2/M3/M9) | não está no GGUF; exige alterar o llama.cpp |
-| `KB-G08` | Recompilar `relatorio_final_2026/main.pdf` | sem LaTeX no ambiente de fechamento: `pdflatex main && bibtex main && pdflatex main && pdflatex main` |
 | CI | O GitHub Actions não executa nenhum workflow no repositório desde 24/10/2026 | verificar se o Actions está habilitado em *Settings → Actions* |
-| Backlog geral | 12 tarefas `todo` e 1 `blocked` das 60 do KANBAN (47 `done`) | detalhadas em `KANBAN.md` |
+| Backlog geral | 11 tarefas `todo` e 1 `blocked` das 60 do KANBAN (48 `done`) | detalhadas em `KANBAN.md` |
 
 ## 5. Como retomar
 
