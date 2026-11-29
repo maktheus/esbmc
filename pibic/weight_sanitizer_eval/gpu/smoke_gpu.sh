@@ -58,7 +58,7 @@ p.update(budgets=[16, 64], repeats_per_prompt=1)
 json.dump(p, open(f"{sys.argv[1]}/prereg_smoke.json", "w"))
 EOF
 ( cd "$S/kit" && env "${CPU_ENV[@]}" FWS_CTX=128 FWS_CHUNKS=8 FWS_MC_N=40 FWS_NEEDLE_LENGTHS=1 FWS_SERVER_CTX=128 \
-    FWS_LMEVAL_LIMIT=2 FWS_PREREG=config/prereg_smoke.json FWS_OUT="$S/run" \
+    FWS_LMEVAL_LIMIT=2 FWS_LMEVAL_EXTRA="--num_fewshot 0" FWS_PREREG=config/prereg_smoke.json FWS_OUT="$S/run" \
     ./run_campaign.sh "$M" > "$S/campaign.out" 2>&1 )
 RC=$?
 [[ $RC -eq 0 ]] && ok "run_campaign.sh saiu 0" || bad "run_campaign.sh saiu $RC (ver $S/campaign.out)"

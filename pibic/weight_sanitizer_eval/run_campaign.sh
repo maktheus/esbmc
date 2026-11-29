@@ -10,6 +10,7 @@
 #   FWS_SKIP_LMEVAL=1  pula lm-eval         FWS_ALLOW_CPU=1  ensaio sem GPU
 #   FWS_LMEVAL_TASKS="gsm8k,ifeval"         (so GERACAO; multipla escolha e nativa)
 #   FWS_LMEVAL_LIMIT=                       itens por tarefa (vazio = conjunto completo)
+#   FWS_LMEVAL_EXTRA=                       args extras do lm_eval (ex.: --num_fewshot 0)
 #   FWS_MC_TASKS="hellaswag,winogrande,mmlu" FWS_MC_N=2000
 #   FWS_PREREG=config/preregistration.json  FWS_NEEDLE_LENGTHS="4,16,64,256"
 #   FWS_SERVER_CTX=16384  contexto do llama-server (o preflight confere needle e VRAM)
@@ -122,7 +123,11 @@ done; wait
 python3 -m fws.needle "$NEEDLE_LENGTHS" > "$OUT/needle.jsonl"
 
 serve_and_eval() {   # $1=worker_idx  $2=lista de variantes
-  local i=$1 port=$((8080 + i)) dev=${WORKERS[$1]}
+  # Separado de proposito: em `local i=$1 port=$((8080 + i))` o bash expande a
+  # aritmetica ANTES de criar o i local e usa o i global (resto de um laco
+  # anterior). No ensaio isso pos o M0 na porta 8081.
+  local i=$1
+  local port=$((8080 + i)) dev=${WORKERS[$i]}
   IFS=, read -ra VS <<< "$2"
   for VID in "${VS[@]}"; do
     read -r GGUF NEEDS TKW ARGS < <(python3 - "$MAN" "$VID" <<'EOF'
@@ -156,6 +161,7 @@ EOF
       #  ver fws/mc_eval.py). O template da variante e aplicado pelo servidor.
       local lim=(); [[ -n "${FWS_LMEVAL_LIMIT:-}" ]] && lim=(--limit "$FWS_LMEVAL_LIMIT")
       lm_eval --model local-chat-completions --tasks "$TASKS" --apply_chat_template --log_samples "${lim[@]}" \
+        ${FWS_LMEVAL_EXTRA:-} \
         --model_args "model=$VID,base_url=http://127.0.0.1:$port/v1/chat/completions,num_concurrent=1,max_retries=3" \
         --output_path "$OUT/lm_eval_$VID" >> "$OUT/lm_eval_$VID.out" 2>&1 \
         || echo "$VID: lm_eval falhou (ver lm_eval_$VID.out)" >> "$OUT/skipped.txt"
