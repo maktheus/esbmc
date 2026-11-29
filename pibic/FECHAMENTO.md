@@ -52,14 +52,18 @@ Antes de cada merge, `git cherry` confirmou que nenhum desses commits já estava
 |---|---|---|
 | **Property A-esquerda** (pendência aberta da auditoria de 08/2026) | Estado Q8.8 `(-102, 1241, -27, -187)`: `assert(z >= 0)` **SUCCESSFUL**, `assert(z < 0)` **FAILED**, logo a violação foi confirmada e o harness discrimina. O controle da A-direita reproduziu o resultado da auditoria | `evidencias/final_2026/scripts/canonical_a_left_replay.py`, `outputs/a_left_replay.json`, `logs/property_a_left_*` |
 | Coleta da suíte pytest na `main` integrada | 67 testes coletados, sem erro (no `master`, `test_cartpole_properties.py` falhava na coleta; a `main` já tinha corrigido) | `pytest tests/ --collect-only` |
-| Suíte completa | ver seção 3.1 | — |
+| Suíte completa | **67/67 passaram** (seção 3.1) | `pytest tests/` |
 | Kit de avaliação | 19 testes, com parsers fixados contra logs reais do llama.cpp b12800 | `tests/test_weight_sanitizer_eval.py`, `tests/fixtures/fws/` |
 | `gpu/setup_gpu.sh` do zero (`FWS_CPU_ONLY=1`) | saída 0: clone, build, venv, 5 conjuntos de dados com SHA-256, `env.sh` | `weight_sanitizer_eval/gpu/README_GPU.md §6` |
 | `gpu/smoke_gpu.sh` em autoteste sem GPU | as 7 checagens de GPU **falham como devem**; as 7 outras passam (campanha completa, lm-eval nas 7 variantes, portas 8080/8081) | idem |
 
 ### 3.1 Suíte completa
 
-PENDENTE_RESULTADO_SUITE
+`pytest tests/ -q` na árvore integrada (`main` mais as 6 branches), com o ESBMC
+6.8.0 embarcado: **67 passed in 763.94s (0:12:43)**, código de saída 0. A suíte
+inclui as verificações formais longas (PID, cart-pole, FFN). Depois dessa rodada,
+o arquivo do kit ganhou 2 testes da configuração real do Qwen 3.8 27B
+(`test_weight_sanitizer_eval.py`: 21/21 passam), e o total coletado passa a 69.
 
 ## 4. Pendências
 
