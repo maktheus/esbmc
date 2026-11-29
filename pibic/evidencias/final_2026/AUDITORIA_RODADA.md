@@ -100,9 +100,17 @@ explicitamente condicionais aos veredictos obtidos.
 
 O texto de apresentação registra `TIMEOUT` para A-direita e A-esquerda, mas o
 JSON DDPG registra `FAILED` para ambas. O resultado A-direita possui estado
-completo e foi reproduzido nesta rodada. O resultado A-esquerda possui somente
-`z=27`, sem estado completo, e não pode ser reproduzido até que o log bruto ou
-um novo ESBMC counterexample seja preservado.
+completo e foi reproduzido nesta rodada. O resultado A-esquerda possuía somente
+`z=27`, sem estado completo.
+
+**Atualização (fechamento, 2026-11-29): A-esquerda reproduzida.** O estado
+completo `x=-0.3984 xd=4.8477 th=-0.1055 thd=-0.7305` (Q8.8 `[-102, 1241, -27, -187]`),
+introduzido no commit `ec54f717a` sem log, foi reexecutado por
+`scripts/canonical_a_left_replay.py` com o mesmo gerador de harness e o ESBMC
+6.8.0 embarcado: `assert(z >= 0)` → `SUCCESSFUL`, `assert(z < 0)` → `FAILED`
+(o harness discrimina). Pré-condição conferida: θ = −6,04° < −5,6° e θ̇ ≤ 0.
+Saída em `outputs/a_left_replay.json`, logs brutos em `logs/property_a_left_*`.
+Replay de estado fixo, não prova universal.
 
 Os campos `time_seconds` do JSON histórico também não são auditáveis: o script
 atual não registra tempo e os valores parecem estar em outra unidade ou vir de

@@ -63,17 +63,21 @@ significam nada: o que o teste verifica é o encanamento.
 
 ## 2. Preparar o modelo e os patches
 
-1. **Use o GGUF em F16/BF16.** Os patches editam elemento a elemento, e tensores
-   quantizados (Q4_K, Q8_0…) guardam blocos com escala comum. Se for avaliar em Q8_0:
-   aplique os patches no F16 e rode **o mesmo** `llama-quantize` em todas as variantes.
-2. `cp config/patches.example.json config/patches.json` e preencha `tensor`,
-   `indices` e `expected_old` com os valores reais do sanitizer.
-   O preflight relê o binário e **bloqueia** se `expected_old` não bater.
-3. Cole os prompts exatos das páginas 4–5 em `prompts/suite.jsonl`
-   e apague as chaves `_SUBSTITUIR`.
-4. Abra o template do modelo (`python -m fws.template MODELO.gguf config/`) e
-   confira qual variável ele lê para o raciocínio. Ajuste
-   `config/variants.json → M7.runtime.template_kwargs` para essa variável.
+O alvo é o **Qwen 3.8 27B** do sanitizer original (`llm_verification/`), e a
+configuração dele já vem pronta:
+
+1. Localize o GGUF: `ollama show qwen3.8:27b --modelfile | grep ^FROM`.
+   Os alvos dos patches (normas e `ssm_a`) ficam em F32 mesmo em GGUF quantizado,
+   então os patches se aplicam direto nesse arquivo. Se algum tensor alvo vier
+   quantizado, o preflight bloqueia e pede o fluxo F16 → patch → `llama-quantize`
+   igual para todas as variantes.
+2. `cp config/patches.qwen38_27b.json config/patches.json` e
+   `cp config/variants.qwen38_27b.json config/variants.json`. As 8 coordenadas e os
+   valores esperados vêm do `certificado_reparo_formal_qwen38_27b.json`, e o preflight
+   **bloqueia** se o seu binário não tiver exatamente esses valores.
+3. Os prompts exatos do relatório da Entrega IV já estão em `prompts/suite.jsonl`.
+4. O template original lê `reasoning_effort` (linha 82). O M7 já passa
+   `{"reasoning_effort": "none"}`, e o preflight confere isso contra o template do arquivo.
 5. Defina o tamanho da amostra em `config/preregistration.json`
    (`FWS_CHUNKS`, `FWS_MC_N`, margens) e **faça o commit antes de rodar**.
 
@@ -92,7 +96,6 @@ Ele bloqueia (código de saída 1) quando:
 - o M7 passa um kwarg que o template não lê.
 
 Ele avisa (sem bloquear) quando:
-- ainda há prompts com `_SUBSTITUIR`;
 - a pré-registração não foi commitada;
 - o contexto pedido passa do contexto de treino do modelo.
 

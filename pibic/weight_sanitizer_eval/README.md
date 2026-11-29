@@ -35,6 +35,38 @@ Em fp16/bf16 a informação original é zerada de fato — um argumento técnico
 forte que o da aritmética real. Mas ainda **não** prova perda funcional: o modelo
 pode ter aprendido exatamente esse esquecimento. Precisa do teste `needle`.
 
+## Alvo real: Qwen 3.8 27B (configuração pronta)
+
+O sanitizer original e o seu certificado estão em `llm_verification/` (na raiz do repo):
+`formal_weight_sanitizer_qwen38.py`, `certificado_reparo_formal_qwen38_27b.json` e o
+relatório da Entrega IV (`relatorio_4_reparo_cirurgico_formal_sanitizer_qwen38_27b.tex`).
+Este kit já traz as coordenadas e os prompts extraídos de lá:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `config/patches.qwen38_27b.json` | 8 edições reais: PATCH-01 (`blk.7.post_attention_norm[3994]`, `blk.43.attn_k_norm[32]`, `blk.59.attn_q_norm[1]`), PATCH-02 (`blk.31/47.attn_k_norm[0]`, `blk.59.attn_k_norm[32]`), PATCH-03 (`blk.12.ssm_a` cabeças 41 e 9) |
+| `config/variants.qwen38_27b.json` | M0–M9 expandidas para essas coordenadas |
+| `prompts/suite.jsonl` | os 4 prompts textuais exatos do relatório (guardrail, JSON, ALFA-7749, tautologia) |
+
+```bash
+cp config/patches.qwen38_27b.json config/patches.json
+cp config/variants.qwen38_27b.json config/variants.json
+ollama show qwen3.8:27b --modelfile | grep ^FROM     # caminho do GGUF no Ollama
+```
+
+Quatro cuidados:
+- **O modelo tem 16,81 GB e não cabe numa placa de 16 GB.** O preflight escolhe o modo
+  `split` (camadas divididas entre as duas GPUs). Os alvos dos patches são normas e
+  `ssm_a`, que ficam em F32 mesmo em GGUF quantizado, então os patches se aplicam direto.
+- **O PATCH-03 tem dois valores distintos:** a cabeça 41 tem A = −139,42 e a 9 tem
+  A = −102,00. O relatório usa Δt diferentes para cada uma (0,045017 e 0,033133).
+- **O Exemplo Real 4 (FLAW-01) não entra na suíte.** Ele exige injetar um pico de
+  ativação `z₃₂ = 500` por embedding (RAG/multimodal), algo que uma API de texto não
+  reproduz. O PATCH-01 é avaliado pela PPL, pelo KL e pela múltipla escolha.
+  Testá-lo pelo mecanismo alegado exigiria um hook no kernel.
+- A arquitetura `qwen35` precisa ser suportada pelo llama.cpp b12800. O preflight só lê
+  os metadados; quem carrega o modelo de fato é a primeira etapa da campanha.
+
 ## Como rodar nas duas GPUs
 
 **Runbook completo: [`gpu/README_GPU.md`](gpu/README_GPU.md).** Resumo:

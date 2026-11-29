@@ -268,9 +268,27 @@ build, and nothing under `src/`, `unit/`, or `regression/` depends on it.
 - `pibic/1_python_models/`, `2_inference_engine/`, `3_neuro_symbolic/`,
   `4_control_system/` — the four case studies; `roadmap.md`, `qnn_report.md`,
   and `esbmc_genai_guide.md` document them.
+- `pibic/KANBAN.md` — source of truth for the backlog; every task carries the
+  provenance of its evidence (✅ executed, 🟡 reported, ⬜ unaudited).
+- `pibic/evidencias/final_2026/` — canonical evidence run: scripts, generated
+  harnesses, raw ESBMC logs and JSON outputs behind the final report's claims.
+- `pibic/relatorio_final_2026/` (PIBITI) and `pibic/relatorio_final/` (PIBIC) —
+  final reports (LaTeX + PDF); `pibic/banner_conic/` and
+  `pibic/resumo_expandido_conic/` — CONIC banner and expanded abstract.
+- `pibic/ic3/` — unbounded verification via Verilog → yosys → AIGER/BTOR2 → PDR.
+- `llm_verification/` (repo root) — Qwen 3.x formal audit and the original
+  Formal Weight Sanitizer (`formal_weight_sanitizer_qwen38.py`, certificate,
+  reports for the Entregas Científicas I–IV).
+- `pibic/weight_sanitizer_eval/` — experimental evaluation kit answering the
+  Entrega IV review (M0–M9 ablation, PPL/KL, multiple choice, prompts,
+  Z3 certificates with explicit scope); runbook for 2× RTX 2000 Ada in
+  `gpu/README_GPU.md`.
+
+Project closing status (what is done, verified and pending) is in
+`pibic/FECHAMENTO.md`.
 
 Requirements: `pip install -r pibic/requirements.txt` (pytest, torch, onnx,
-numpy), Python ≥ 3.10.
+numpy, z3-solver, scipy, gguf), Python ≥ 3.10.
 
 Treat changes to `pibic/` and changes to the ESBMC core as separate concerns:
 core changes must keep the upstream regression suites green, while `pibic/`

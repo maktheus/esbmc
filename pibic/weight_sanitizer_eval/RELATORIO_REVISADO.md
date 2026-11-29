@@ -78,10 +78,12 @@ base para investigar a relação causal entre propriedades paramétricas e falha
 
 ## 6. Limitações
 
-- O arquivo GGUF, o código original do sanitizer e os logs de inferência não estavam
-  disponíveis nesta revisão. Nenhum patch foi executado num modelo real e nenhuma PPL ou
-  acurácia foi medida.
-- Os prompts em `prompts/suite.jsonl` são marcadores (`_SUBSTITUIR`) e devem receber o texto
-  exato do relatório.
+- O GGUF do Qwen 3.8 27B e os logs de inferência não estão no repositório. Nenhum patch
+  foi executado no modelo real e nenhuma PPL ou acurácia foi medida. O kit foi ensaiado
+  de ponta a ponta num modelo de 15M (ver `gpu/README_GPU.md`).
+- As coordenadas dos patches e os 4 prompts textuais foram extraídos do sanitizer
+  original e do relatório da Entrega IV (`llm_verification/`). O Exemplo Real 4
+  (FLAW-01, pico de ativação injetado por embedding) não é reproduzível por prompt de
+  texto e fica fora da suíte.
 - A clipagem pré-RMS exige modificar o motor de inferência. Até isso existir, as variantes
   M2, M3 e M9 ficam registradas como não executadas.

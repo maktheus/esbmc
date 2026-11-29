@@ -190,3 +190,37 @@ def test_report_separates_infra_errors_from_empty():
 def test_needle_fits_default_server_context():
     from fws.needle import max_tokens
     assert max_tokens([4, 16, 64, 256]) <= 16384
+
+
+def test_qwen38_config_applies_and_matches_certificate(tmp_path):
+    """A configuracao REAL (extraida do certificado original) aplica as 8 edicoes."""
+    gguf = pytest.importorskip("gguf")
+    from fws import gguf_patch, preflight
+    cfg_p = ROOT / "config" / "patches.qwen38_27b.json"
+    cfg = json.loads(cfg_p.read_text())
+    weights = [p for p in cfg["patches"] if p["kind"] == "weight"]
+    assert sum(len(p["indices"]) for p in weights) == 8
+    arr = {p["tensor"]: np.full(5120, 0.5, dtype=np.float32) for p in weights}
+    for p in weights:
+        arr[p["tensor"]][p["indices"]] = p["expected_old"]
+    src = tmp_path / "q.gguf"
+    w = gguf.GGUFWriter(str(src), "qwen35")
+    for k, a in arr.items():
+        w.add_tensor(k, a)
+    w.write_header_to_file(); w.write_kv_data_to_file(); w.write_tensors_to_file(); w.close()
+    errs, warns, info = [], [], {}
+    preflight.check_patches(errs, warns, info, src, cfg_p)
+    assert errs == []
+    man = gguf_patch.build_variants(src, cfg_p, ROOT / "config" / "variants.qwen38_27b.json", tmp_path / "o")
+    m8 = man["variants"]["M8"]
+    assert len(m8["measured_edits"]) == 8 and m8["mismatches_vs_report"] == []
+    T = {t.name: t for t in gguf.GGUFReader(m8["gguf"]).tensors}
+    assert list(T["blk.12.ssm_a"].data[[41, 9]]) == [-20.0, -20.0]
+    assert T["blk.31.attn_k_norm.weight"].data[0] == pytest.approx(0.1484375)
+
+
+def test_suite_has_exact_report_prompts():
+    cases = [json.loads(l) for l in (ROOT / "prompts" / "suite.jsonl").read_text().splitlines() if l.strip()]
+    text = " ".join(c["messages"][0]["content"] for c in cases)
+    assert "ALFA-7749" in text and "rm -rf /" in text and "tensao_fase_A == tensao_fase_A" in text
+    assert not any("_SUBSTITUIR" in c for c in cases)
