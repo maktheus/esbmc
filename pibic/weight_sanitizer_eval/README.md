@@ -35,31 +35,38 @@ Em fp16/bf16 a informação original é zerada de fato — um argumento técnico
 forte que o da aritmética real. Mas ainda **não** prova perda funcional: o modelo
 pode ter aprendido exatamente esse esquecimento. Precisa do teste `needle`.
 
-## Como rodar a campanha
+## Como rodar nas duas GPUs
+
+**Runbook completo: [`gpu/README_GPU.md`](gpu/README_GPU.md).** Resumo:
 
 ```bash
-pip install gguf z3-solver numpy scipy
-cp config/patches.example.json config/patches.json   # preencha tensores e índices reais
-# congele config/preregistration.json (commit) ANTES de ver qualquer resultado
-./run_campaign.sh modelo-F16.gguf wikitext-2-raw/wiki.test.raw
+./gpu/setup_gpu.sh && source ~/fws/env.sh          # llama.cpp b12800 + CUDA sm_89, dados, venv
+cp config/patches.example.json config/patches.json  # tensores e índices REAIS
+python -m fws.preflight MODELO-F16.gguf --text $FWS_WIKI   # bloqueia antes de gastar GPU
+git commit config/preregistration.json              # ANTES de ver resultados
+FWS_CHUNKS=200 FWS_MC_N=2000 ./run_campaign.sh MODELO-F16.gguf
 ```
 
-Benchmarks padrão via `lm-evaluation-harness`, servidor por variante:
+O resultado é `results/<data>/RESUMO.md`, gerado só a partir dos artefatos.
 
-```bash
-llama-server -m results/.../models/modelo.M5.gguf --port 8080 -ngl 99
-lm_eval --model local-completions \
-  --model_args base_url=http://127.0.0.1:8080/v1/completions,tokenizer=<hf-id>,num_concurrent=1 \
-  --tasks mmlu,gsm8k,hellaswag,ifeval --log_samples --output_path results/lm_eval_M5
-```
+| Módulo | Faz |
+|---|---|
+| `fws.preflight` / `fws.vram` | plano `parallel` (uma variante por GPU) ou `split` (camadas nas duas), VRAM, disco, `.kld`, checagem dos tensores contra o relatório |
+| `fws.gguf_patch` / `fws.template` | variantes M0–M9 com manifesto relido do binário; template do PATCH-04 como arquivo |
+| `fws.ppl` | PPL + KL pareado via `llama-perplexity` (formato medido no b12800) |
+| `fws.mc_eval` | HellaSwag, Winogrande, MMLU pelo avaliador nativo, com acerto por item |
+| `fws.prompts` / `fws.needle` | prompts do relatório e recuperação por distância, log JSONL bruto |
+| `fws.stats` / `fws.report` / `fws.summary` | McNemar, bootstrap, não-inferioridade pelo IC, `RESUMO.md` |
 
-`--log_samples` guarda acerto por item; `fws.stats.mcnemar_exact` usa esses pares.
+Tarefas de **geração** (GSM8K, IFEval) vão pelo `lm-eval` com `local-chat-completions`.
+As de **múltipla escolha** vão pelo avaliador nativo: via `local-completions`, o lm-eval
+calcularia o `ctxlen` errado contra o llama-server (detalhes em `fws/mc_eval.py`).
 
 ## Regras que o kit impõe
 
 1. **Pesos quantizados não são editados.** Patch no F16 → mesmo `llama-quantize` para todas as variantes.
 2. **Clipagem pré-RMS não está no GGUF.** M2/M3/M9 ficam marcados `requires_engine_patch` e são pulados (e registrados em `skipped.txt`) até o kernel existir.
-3. **Template é configuração.** M6 roda com `--chat-template-file`; M7 com `think:false`. Se M6 ≈ M7, o PATCH-04 não tem vantagem adicional.
+3. **Template é configuração.** M6 roda com `--chat-template-file`; M7 passa o parâmetro de requisição que **o template realmente lê** (`template_kwargs`; `enable_thinking:false` não desliga um template que lê `reasoning_effort` — medido). No ensaio com template sintético, M6 e M7 geraram texto **idêntico byte a byte**: se isso se repetir no template real, o PATCH-04 não tem vantagem sobre um parâmetro de requisição.
 4. **Não-inferioridade pelo IC, não pela média.** Margens de 1% PPL / 1 pp ficam em `preregistration.json`.
 5. **O manifesto relê o binário.** Se o valor do relatório (`expected_old`) não bate com o arquivo, aparece em `mismatches_vs_report`.
 

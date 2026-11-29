@@ -56,14 +56,15 @@ def _post(url: str, payload: dict, timeout: float) -> dict:
 
 
 def call(backend: str, url: str, messages: list, budget: int, gen: dict,
-         think: bool | None, timeout: float) -> dict:
+         think: bool | None, timeout: float, template_kwargs: dict | None = None) -> dict:
     t0 = time.perf_counter()
     if backend == "openai":
         body = {"messages": messages, "max_tokens": budget, **gen}
-        if think is not None:
-            # equivalente llama-server do think:false do Ollama. Confira no
-            # template quais variaveis ele le (enable_thinking / reasoning_effort).
-            body["chat_template_kwargs"] = {"enable_thinking": think}
+        if template_kwargs:
+            # Medido no b12800: enable_thinking=false NAO desliga o raciocinio
+            # num template que le reasoning_effort. Passe a variavel que o
+            # template realmente le (o preflight a detecta).
+            body["chat_template_kwargs"] = template_kwargs
         r = _post(url.rstrip("/") + "/v1/chat/completions", body, timeout)
         msg = r["choices"][0]["message"]
         usage = r.get("usage", {})
@@ -100,6 +101,8 @@ def main() -> None:
     ap.add_argument("--budgets", default="512")
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--think", choices=["true", "false"], default=None)
+    ap.add_argument("--template-kwargs", default=None,
+                    help='JSON p/ llama-server, ex.: \'{"reasoning_effort": "none"}\'')
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--seed", type=int, default=1234)
     ap.add_argument("--timeout", type=float, default=600)
@@ -108,6 +111,10 @@ def main() -> None:
 
     cases = [json.loads(l) for l in a.suite.read_text().splitlines() if l.strip()]
     think = None if a.think is None else a.think == "true"
+    tkw = json.loads(a.template_kwargs) if a.template_kwargs else None
+    if a.backend == "openai" and think is not None and not tkw:
+        raise SystemExit("--think so vale no Ollama; no llama-server use --template-kwargs "
+                         "com a variavel que o template le (veja plan.json: template_vars)")
     a.out.parent.mkdir(parents=True, exist_ok=True)
     with a.out.open("a") as f:
         for budget in map(int, a.budgets.split(",")):
@@ -117,12 +124,12 @@ def main() -> None:
                     if a.backend == "ollama":
                         gen["model"] = a.model
                     try:
-                        r = call(a.backend, a.url, case["messages"], budget, dict(gen), think, a.timeout)
+                        r = call(a.backend, a.url, case["messages"], budget, dict(gen), think, a.timeout, tkw)
                         err = None
                     except Exception as e:  # registra a falha, nao a esconde
                         r, err = {"content": "", "reasoning": "", "raw": None}, repr(e)
                     rec = {"variant": a.variant, "case": case["id"], "budget": budget,
-                           "repeat": rep, "generation": {**gen, "think": think},
+                           "repeat": rep, "generation": {**gen, "think": think, "template_kwargs": tkw},
                            "messages": case["messages"], **r, "error": err,
                            "visible_chars": len(r["content"]), "empty": not r["content"].strip(),
                            "correct": False if err else evaluate(case, r["content"])}

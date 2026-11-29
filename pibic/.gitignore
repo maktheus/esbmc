@@ -29,3 +29,6 @@ venv/
 
 # metadados de build
 *.egg-info/
+
+# saidas REAIS do llama.cpp usadas como fixtures de teste (fws)
+!tests/fixtures/fws/*.log

@@ -1,0 +1,118 @@
+# Runbook — 2× RTX 2000 Ada (16 GB)
+
+Do zero até o `RESUMO.md`. Tudo foi ensaiado de ponta a ponta em CPU com o
+llama.cpp **b12800** e um modelo Llama de 15M (seção "O que o ensaio pegou").
+O que **não** foi ensaiado aqui: CUDA e a máquina real (veja o fim).
+
+## 0. Hardware e o que ele permite
+
+| | RTX 2000 Ada |
+|---|---|
+| VRAM | 16 GB GDDR6 por placa, **sem NVLink** |
+| Arquitetura | Ada Lovelace, compute capability **8.9** (`sm_89`) |
+| Consequência | Sem NVLink, dividir tensores entre placas custa PCIe por token. Só o split **por camada** compensa |
+
+`fws.vram` escolhe o modo a partir do GGUF:
+
+| Modo | Quando | Como roda |
+|---|---|---|
+| `parallel` | o modelo + KV + buffers cabem em 1 placa | **duas variantes ao mesmo tempo**, uma por GPU (`CUDA_VISIBLE_DEVICES`) — ~2× mais rápido |
+| `split` | não cabe em 1, cabe em 2 | uma variante por vez, `--split-mode layer --tensor-split 1,1` |
+| `does_not_fit` | não cabe nem em 2 | o preflight bloqueia. Use quantização menor ou contexto menor |
+
+Ordem de grandeza (pesos + KV f16 com contexto 16k + ~1,4 GB de buffers):
+um 8B em Q8_0 (~8,5 GB) roda em `parallel`; um 8B em F16 (~16 GB) roda em `split`.
+
+## 1. Instalação (uma vez)
+
+```bash
+cd pibic/weight_sanitizer_eval
+./gpu/setup_gpu.sh               # ~15-30 min: compila o llama.cpp com CUDA sm_89
+source ~/fws/env.sh
+```
+
+O setup fixa `LLAMA_TAG=b12800`, porque trocar de versão muda os kernels e a PPL.
+Ele instala o gguf-py **da mesma versão** e baixa WikiText-2, C4 (2000 docs),
+HellaSwag, Winogrande e MMLU, com SHA-256 em `~/fws/data/SHA256SUMS`.
+Ao final ele roda `llama-server --list-devices` e avisa se `CUDA1` não aparecer.
+
+## 2. Preparar o modelo e os patches
+
+1. **Use o GGUF em F16/BF16.** Os patches editam elemento a elemento, e tensores
+   quantizados (Q4_K, Q8_0…) guardam blocos com escala comum. Se for avaliar em Q8_0:
+   aplique os patches no F16 e rode **o mesmo** `llama-quantize` em todas as variantes.
+2. `cp config/patches.example.json config/patches.json` e preencha `tensor`,
+   `indices` e `expected_old` com os valores reais do sanitizer.
+   O preflight relê o binário e **bloqueia** se `expected_old` não bater.
+3. Cole os prompts exatos das páginas 4–5 em `prompts/suite.jsonl`
+   e apague as chaves `_SUBSTITUIR`.
+4. Abra o template do modelo (`python -m fws.template MODELO.gguf config/`) e
+   confira qual variável ele lê para o raciocínio. Ajuste
+   `config/variants.json → M7.runtime.template_kwargs` para essa variável.
+5. Defina o tamanho da amostra em `config/preregistration.json`
+   (`FWS_CHUNKS`, `FWS_MC_N`, margens) e **faça o commit antes de rodar**.
+
+## 3. Preflight
+
+```bash
+python -m fws.preflight MODELO-F16.gguf --text $FWS_WIKI --chunks 200
+```
+
+Ele bloqueia (código de saída 1) quando:
+- os binários não estão no PATH, ou não há GPU;
+- o modelo não cabe;
+- falta disco para as variantes e o `.kld`;
+- um tensor ou índice não existe, ou o valor no binário difere do relatório;
+- o maior needle não cabe no contexto do servidor;
+- o M7 passa um kwarg que o template não lê.
+
+Ele avisa (sem bloquear) quando:
+- ainda há prompts com `_SUBSTITUIR`;
+- a pré-registração não foi commitada;
+- o contexto pedido passa do contexto de treino do modelo.
+
+**O `.kld` é grande:** ele guarda o vocabulário inteiro por token avaliado.
+Com vocabulário de 150k, o WikiText-2 completo em ctx 2048 passa de 40 GB.
+O preflight estima e sugere `--chunks`.
+
+## 4. Campanha
+
+```bash
+FWS_CHUNKS=200 FWS_MC_N=2000 ./run_campaign.sh MODELO-F16.gguf
+```
+
+| Etapa | GPU | Observação |
+|---|---|---|
+| Determinismo | as duas, em paralelo | M0 em cada placa, 4 chunks. As PPLs precisam ser **idênticas**; senão, rode com `FWS_GPUS=0` |
+| PPL base (M0) | GPU 0 | grava o `.kld` de referência |
+| PPL + KL das variantes | round-robin nas 2 | só variantes com pesos diferentes. M6/M7 = M0 por definição |
+| Múltipla escolha | round-robin nas 2 | avaliador nativo, itens com semente fixa (pareável) |
+| Prompts + needle + lm-eval | um `llama-server` por GPU (portas 8080/8081), `-np 1` | um slot só: sem batching entre requisições, saída reprodutível |
+| `RESUMO.md` | — | só números lidos dos artefatos |
+
+Variáveis principais: `FWS_GPUS="0 1"`, `FWS_CTX=2048`, `FWS_SERVER_CTX=16384`,
+`FWS_NGL=99`, `FWS_NEEDLE_LENGTHS=4,16,64,256`, `FWS_LMEVAL_TASKS=gsm8k,ifeval`,
+`FWS_SKIP_LMEVAL=1`.
+
+## 5. O que o ensaio pegou (e já está corrigido)
+
+| # | Defeito | Consequência nas GPUs | Correção |
+|---|---|---|---|
+| 1 | O modo `--kl-divergence` **não imprime** "Final estimate" | `ppl = None` em todas as variantes | parser lê `Mean PPL(Q)` e `Mean ln(PPL(Q)/PPL(base))` (formato medido) |
+| 2 | A referência relida do `.kld` (uint16) tem viés: −0,46% no modelo saudável, −3,34% no degradado | ΔPPL falso de +3,45% num patch de +0,001%. Com margem de 1%, um falso "piorou" | Δ contra a PPL **exata** do M0; viés publicado em coluna própria |
+| 3 | `lm-eval local-completions` contra o llama-server cai em `tokenizer=None` → `ctxlen=1` | MMLU e HellaSwag calculados na fatia errada dos logprobs, sem erro | múltipla escolha pelo avaliador nativo; lm-eval só para geração (`local-chat-completions`) |
+| 4 | `enable_thinking:false` **não** desliga o raciocínio num template que lê `reasoning_effort` | M7 mediria o modelo *com* raciocínio | `template_kwargs` explícito, e o preflight confere contra o template |
+| 5 | Needle de 1024 blocos ≈ 41k tokens (medido: 40,1 tokens/bloco) > contexto de 8k | todo caso longo vira HTTP 400 | padrão 4..256 blocos, servidor com 16k, checagem no preflight |
+| 6 | HTTP 400 era contado como "resposta vazia" | erro de infraestrutura confundido com comportamento do modelo | coluna `Erros`, e o item sai do pareamento |
+| 7 | `curl … \| head` com `pipefail` | o setup morria ao baixar o C4 | download em streaming no Python |
+
+## 6. Não ensaiado aqui (verifique na primeira rodada)
+
+- **Build CUDA e `--list-devices`** com as duas placas.
+- **Determinismo entre GPUs** em CUDA. O ensaio em CPU deu PPLs idênticas;
+  o próprio script testa isso na máquina real.
+- **lm-eval em escala.** O comando exato do script rodou contra o llama-server
+  b12800 com o lm-eval 0.4.13 (`gsm8k` + `ifeval`, `--limit 2`, saída 0, respostas
+  reais nas amostras, sem HTTP 400). Mas foi com 2 itens e em CPU, e não com o conjunto completo.
+- **Clipagem pré-RMS** (M2/M3/M9): exige alterar o kernel. Até lá essas variantes
+  ficam em `skipped.txt` como NÃO EXECUTADAS.

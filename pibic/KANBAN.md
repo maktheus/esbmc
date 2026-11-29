@@ -258,6 +258,22 @@ Invariante encontrado: **4 cláusulas, 8 literais, 3 dos 65 bits de estado** —
 
 ---
 
+## Raia G — Formal Weight Sanitizer (resposta à Entrega Científica IV)
+
+Dono exclusivo: `weight_sanitizer_eval/`, `tests/test_weight_sanitizer_eval.py`,
+`tests/fixtures/fws/`. Runbook em [`weight_sanitizer_eval/gpu/README_GPU.md`](weight_sanitizer_eval/gpu/README_GPU.md).
+
+| ID | P | Tarefa | Evidência | Conf. | Status |
+|---|---|---|---|---|---|
+| KB-G01 | P0 | **Feito.** Os certificados UNSAT valiam por construção. `fws.z3_certs` publica a condição equivalente (eliminação de quantificadores `qe2`): PATCH-01 ⇔ `γ == 0`, PATCH-02 ⇔ `w < 0`, PATCH-03 ⇔ `A < −95,897` | `results/z3_certificates.json` | ✅ | `done` |
+| KB-G02 | P1 | **Feito.** Retenção do PATCH-03 em precisão finita: original subnormal em fp32 e **0 em fp16/bf16**. Δ = 0,045017 inferido dos números do próprio relatório | `results/retention.json` | ✅ | `done` |
+| KB-G03 | P0 | **Feito (ensaio CPU).** Campanha M0–M9 de ponta a ponta no llama.cpp b12800 com modelo de 15M e os valores do relatório plantados. Pegou 7 defeitos que teriam invalidado a rodada nas GPUs, entre eles ΔPPL falso de +3,45% por viés da referência `.kld` e MMLU/HellaSwag com `ctxlen=1` via lm-eval. Lista em `gpu/README_GPU.md §5` | logs reais em `tests/fixtures/fws/` | ✅ | `done` |
+| KB-G04 | P0 | Rodar a campanha nas 2× RTX 2000 Ada. Pré-requisitos: `patches.json` com tensores/índices reais, prompts das pág. 4–5, pré-registração commitada | `run_campaign.sh` | ⬜ | `blocked` |
+| KB-G05 | P1 | Implementar a clipagem pré-RMS no kernel (M2/M3/M9). Não está no GGUF; até existir, essas variantes ficam NÃO EXECUTADAS | `config/variants.json` | ✅ | `todo` |
+| KB-G06 | P1 | Na 1ª rodada CUDA: confirmar o determinismo entre as GPUs (a etapa 2 do script mede). O lm-eval de geração já rodou contra o llama-server em CPU (0.4.13, `--limit 2`); falta o conjunto completo | `gpu/README_GPU.md §6` | ✅ parcial | `todo` |
+
+---
+
 # Organização em threads de agentes
 
 ## Princípio: raia = dono exclusivo de arquivos

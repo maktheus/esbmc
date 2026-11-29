@@ -79,8 +79,8 @@ def test_report_table_from_logs():
         rows += [{"variant": v, "case": f"c{i}", "budget": 64, "repeat": 0,
                   "correct": bool(o), "empty": not o} for i, o in enumerate(oks)]
     t = table(rows)
-    assert "| M0 | 64 | 4 | 0.500 | 50.00% |" in t
-    assert "| M6 | 64 | 4 | 1.000 | 0.00% | +0.500" in t and "0/2 |" in t
+    assert "| M0 | 64 | 4 | 0 | 0.500 | 50.00% |" in t
+    assert "| M6 | 64 | 4 | 0 | 1.000 | 0.00% | +0.500" in t and "0/2 |" in t
 
 
 def test_delta_ppl_identity():
@@ -128,3 +128,65 @@ def test_gguf_patch_roundtrip(tmp_path):
     assert list(edited) == [0.125, 1.0, 0.125, 2.0]
     assert gguf.GGUFReader(str(src)).tensors[0].data[0] == 0.0               # original intacto
     assert v["M5"]["mismatches_vs_report"]                                    # divergencia acusada
+
+
+# --- parsers contra saidas REAIS do llama.cpp b12800 (tests/fixtures/fws) ------
+# Se uma versao nova do llama.cpp mudar o formato, estes testes quebram em vez
+# de a campanha nas GPUs produzir colunas vazias em silencio.
+
+FIX = Path(__file__).resolve().parent / "fixtures" / "fws"
+
+
+def test_parse_kld_mode_real_log():
+    from fws.ppl import parse
+    r = parse((FIX / "kld_b12800.log").read_text())
+    assert "ppl" in r and r["ppl_q"] == pytest.approx(5912.030956)
+    assert r["ppl_base"] == pytest.approx(5777.517631)
+    assert r["ln_ppl_ratio"] == pytest.approx(0.023015) and r["ln_ppl_ratio_stderr"] == pytest.approx(0.023372)
+    assert r["kld_mean"] == pytest.approx(0.079547) and r["same_top_pct"] == pytest.approx(84.127)
+    assert r["kld_p99"] == pytest.approx(0.663370)
+
+
+def test_parse_base_mode_real_log():
+    from fws.ppl import parse
+    r = parse((FIX / "ppl_base_b12800.log").read_text())
+    assert r == {"ppl": pytest.approx(5804.1791), "ppl_stderr": pytest.approx(1231.99295)}
+
+
+def test_delta_uses_exact_m0_not_compressed_reference():
+    from fws.summary import ppl_delta
+    # numeros do ensaio: M1 quase identico ao M0, referencia .kld enviesada -3,34%
+    r = {"ppl_q": 164734.2436, "ppl_base": 159236.841174, "ln_ppl_ratio_stderr": 0.012559}
+    d = ppl_delta(r, ppl_m0=164731.8756)
+    assert abs(d["delta"]) < 0.01                    # e nao os +3,45% ingenuos
+    assert d["ref_bias"] == pytest.approx(-3.336, abs=1e-3)
+
+
+@pytest.mark.parametrize("name,n,acc", [("hellaswag", 40, 22.5), ("mmlu", 30, 23.3333), ("winogrande", 30, 43.3333)])
+def test_mc_per_item_reconstruction(name, n, acc):
+    from fws.mc_eval import per_item
+    items = per_item((FIX / f"{name}_b12800.log").read_text())
+    assert len(items) == n
+    assert 100 * sum(items) / n == pytest.approx(acc, abs=1e-3)
+
+
+def test_kld_size_formula_matches_measurement():
+    from fws.vram import kld_base_bytes
+    # 6 chunks, ctx 128, vocab 32000: medido 24 198 116 B (inclui cabecalho)
+    pred = kld_base_bytes({"n_vocab": 32000}, n_tokens=10 ** 6, ctx=128, chunks=6)
+    assert 0 < 24_198_116 - pred < 8192
+
+
+def test_report_separates_infra_errors_from_empty():
+    from fws.report import table
+    rows = [{"variant": v, "case": "c0", "budget": 64, "repeat": 0, "correct": False, "empty": True,
+             "error": "<HTTPError 400>" if v == "M1" else None} for v in ("M0", "M1")]
+    rows += [{"variant": v, "case": "c1", "budget": 64, "repeat": 0, "correct": True, "empty": False,
+              "error": None} for v in ("M0", "M1")]
+    t = table(rows)
+    assert "| M1 | 64 | 1 | 1 | 1.000 | 0.00% |" in t   # erro fora do pareamento
+
+
+def test_needle_fits_default_server_context():
+    from fws.needle import max_tokens
+    assert max_tokens([4, 16, 64, 256]) <= 16384

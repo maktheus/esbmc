@@ -72,6 +72,7 @@ cmake .. -GNinja -DENABLE_PYTHON_FRONTEND=ON && ninja      # ~1-4 h
 | `ic3/` | **Verificação ilimitada** via Verilog → yosys → AIGER → `abc pdr` |
 | `verification/` | Harnesses de NN e o PID da Arduino (submódulo `famous_pid`) |
 | `teste_mlp/` | Pipeline XOR: treino → ONNX → quantização → verificação |
+| `weight_sanitizer_eval/` | **Formal Weight Sanitizer (Entrega IV):** ablação M0–M9 de patches em GGUF, PPL/KL, múltipla escolha, prompts, certificados Z3 com alcance explícito. Runbook das 2 GPUs em `gpu/README_GPU.md` |
 | `artigo/`, `apresentacao/` | LaTeX (abnTeX2) |
 | `results/` | Logs, CSVs e relatórios |
 | `QNNVerifier/` | **Terceiros**, vendorizado. 308 MB dos 322 MB do diretório |
