@@ -1,0 +1,18 @@
+{
+  "_LEIA": "Preencha tensor/indices com os valores REAIS do sanitizer. expected_old e o valor citado no relatorio; o manifesto acusa divergencia se o binario discordar.",
+  "patches": [
+    {"id": "P01_GAMMA", "kind": "weight", "of": "PATCH-01",
+     "tensor": "blk.N.attn_norm.weight", "indices": [0, 0, 0],
+     "expected_old": [0.0, 0.0, 0.0], "new_values": [0.125, 0.125, 0.125]},
+    {"id": "P01_CLIP", "kind": "runtime", "of": "PATCH-01",
+     "note": "clipagem pre-RMSNorm: NAO esta no GGUF; exige alteracao no kernel do llama.cpp ou flag equivalente"},
+    {"id": "P02_SIGN", "kind": "weight", "of": "PATCH-02",
+     "tensor": "blk.N.attn_q.weight", "indices": [0, 0, 0],
+     "expected_old": [-0.281356, -0.281356, -0.281356], "new_values": [0.281356, 0.281356, 0.281356]},
+    {"id": "P03_DECAY", "kind": "weight", "of": "PATCH-03",
+     "tensor": "blk.N.ssm_a", "indices": [0, 0],
+     "expected_old": [-139.421265, -139.421265], "new_values": [-20.0, -20.0]},
+    {"id": "P04_TEMPLATE", "kind": "runtime", "of": "PATCH-04",
+     "note": "default('xhigh') -> default('none') no template Jinja2; reparo de CONFIGURACAO, nao de peso"}
+  ]
+}
