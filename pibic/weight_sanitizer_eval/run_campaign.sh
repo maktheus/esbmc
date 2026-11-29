@@ -31,6 +31,12 @@ DATA=${FWS_DATA:-$(dirname "$WIKI")/..}
 PREREG=${FWS_PREREG:-config/preregistration.json}
 OUT=${FWS_OUT:-results/$(date +%Y%m%d_%H%M%S)}
 CHUNK_ARGS=(); [[ -n "${FWS_CHUNKS:-}" ]] && CHUNK_ARGS=(--chunks "$FWS_CHUNKS")
+# Varios logs sao abertos em modo append (prompts_*.jsonl, skipped.txt, *.out):
+# reutilizar uma pasta misturaria duas rodadas na mesma evidencia.
+if [[ -d "$OUT" && -n "$(ls -A "$OUT" 2>/dev/null)" ]]; then
+  echo "ERRO: $OUT ja tem arquivos de outra rodada. Use outra FWS_OUT ou apague a pasta." >&2
+  exit 2
+fi
 mkdir -p "$OUT"
 say() { printf '\n[%s] %s\n' "$(date +%H:%M:%S)" "$*" | tee -a "$OUT/campaign.log"; }
 

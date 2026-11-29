@@ -50,7 +50,7 @@ PS=$(grep -oP 'Final estimate: PPL = \K[\d.]+' "$S/ppl_split.log")
 grep -q "CUDA1" "$S/ppl_split.log" && ok "split usa CUDA1" || bad "split nao aloca nada em CUDA1"
 
 step "5. campanha completa em CUDA (config de ensaio)"
-rm -rf -- "${S:?}/kit" && cp -r "$KIT" "$S/kit" && cp "$S/patches.json" "$S/kit/config/patches.json"
+rm -rf -- "${S:?}/kit" "${S:?}/run" && cp -r "$KIT" "$S/kit" && cp "$S/patches.json" "$S/kit/config/patches.json"
 python3 - "$S/kit/config" <<'EOF'
 import json, sys
 p = json.load(open(f"{sys.argv[1]}/preregistration.json"))
