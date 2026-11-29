@@ -1,0 +1,11 @@
+{
+  "_LEIA": "Congele este arquivo (commit + hash no relatorio) ANTES de rodar. Mudar margem depois de ver o resultado invalida o teste.",
+  "alpha": 0.05,
+  "bootstrap_resamples": 10000,
+  "noninferiority": {"max_ppl_increase_pct": 1.0, "max_acc_drop_pp": 1.0},
+  "justificativa_margens": "1% de PPL e 1pp de acuracia ficam abaixo da degradacao tipica de quantizacao Q8_0->Q4_K_M no mesmo modelo; MEDIR essa referencia e citar o numero aqui.",
+  "repeats_per_prompt": 5,
+  "budgets": [16, 32, 64, 128, 256, 512],
+  "temperature": 0.0,
+  "seed": 1234
+}

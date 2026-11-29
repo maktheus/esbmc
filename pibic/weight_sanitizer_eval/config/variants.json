@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "M0": {"description": "Modelo original", "patches": []},
+    "M1": {"description": "Apenas substituicao dos pesos nulos", "patches": ["P01_GAMMA"]},
+    "M2": {"description": "Apenas clipagem pre-RMS", "patches": ["P01_CLIP"],
+           "runtime": {"llama_args": "", "requires_engine_patch": true}},
+    "M3": {"description": "PATCH-01 completo", "patches": ["P01_GAMMA", "P01_CLIP"],
+           "runtime": {"llama_args": "", "requires_engine_patch": true}},
+    "M4": {"description": "Apenas PATCH-02", "patches": ["P02_SIGN"]},
+    "M5": {"description": "Apenas PATCH-03", "patches": ["P03_DECAY"]},
+    "M6": {"description": "Apenas PATCH-04 (template)", "patches": ["P04_TEMPLATE"],
+           "runtime": {"llama_args": "--jinja --chat-template-file config/template_patched.jinja"}},
+    "M7": {"description": "Original com raciocinio desligado por parametro de requisicao", "patches": [],
+           "runtime": {"think": false, "template_kwargs": {"reasoning_effort": "none"},
+                       "_nota": "ajuste template_kwargs para a variavel que plan.json/template_vars mostrar"}},
+    "M8": {"description": "Todos os patches de pesos", "patches": ["P01_GAMMA", "P02_SIGN", "P03_DECAY"]},
+    "M9": {"description": "Todos os patches", "patches": ["P01_GAMMA", "P01_CLIP", "P02_SIGN", "P03_DECAY", "P04_TEMPLATE"],
+           "runtime": {"llama_args": "--jinja --chat-template-file config/template_patched.jinja", "requires_engine_patch": true}}
+  }
+}

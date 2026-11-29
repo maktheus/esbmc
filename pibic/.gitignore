@@ -31,3 +31,6 @@ venv/
 *.egg-info/
 *.lof
 *.lot
+
+# saidas REAIS do llama.cpp usadas como fixtures de teste (fws)
+!tests/fixtures/fws/*.log
