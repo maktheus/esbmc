@@ -1,0 +1,24 @@
+{
+  "_FONTE": "llm_verification/certificado_reparo_formal_qwen38_27b.json (sanitizer original, Entrega IV). Modelo: Qwen 3.8 27B (qwen3.8:27b, arquitetura qwen35 hibrida, 65 blocos, GGUF 16,81 GB). Uso: cp config/patches.qwen38_27b.json config/patches.json. O preflight rele cada valor no SEU binario e bloqueia se expected_old divergir.",
+  "patches": [
+    {"id": "P01_GAMMA", "kind": "weight", "of": "PATCH-01", "tensor": "blk.7.post_attention_norm.weight",
+     "indices": [3994], "expected_old": [0.0], "new_values": [0.125]},
+    {"id": "P01_GAMMA_K43", "kind": "weight", "of": "PATCH-01", "tensor": "blk.43.attn_k_norm.weight",
+     "indices": [32], "expected_old": [0.0], "new_values": [0.125]},
+    {"id": "P01_GAMMA_Q59", "kind": "weight", "of": "PATCH-01", "tensor": "blk.59.attn_q_norm.weight",
+     "indices": [1], "expected_old": [0.0], "new_values": [0.125]},
+    {"id": "P01_CLIP", "kind": "runtime", "of": "PATCH-01",
+     "note": "clipagem pre-RMS |z_i| <= tau_clip = 16.0: NAO esta no GGUF; exige alteracao do kernel"},
+    {"id": "P02_SIGN", "kind": "weight", "of": "PATCH-02", "tensor": "blk.31.attn_k_norm.weight",
+     "indices": [0], "expected_old": [-0.1484375], "new_values": [0.1484375]},
+    {"id": "P02_SIGN_K47", "kind": "weight", "of": "PATCH-02", "tensor": "blk.47.attn_k_norm.weight",
+     "indices": [0], "expected_old": [-0.0390625], "new_values": [0.0390625]},
+    {"id": "P02_SIGN_K59", "kind": "weight", "of": "PATCH-02", "tensor": "blk.59.attn_k_norm.weight",
+     "indices": [32], "expected_old": [-0.0078125], "new_values": [0.0078125]},
+    {"id": "P03_DECAY", "kind": "weight", "of": "PATCH-03", "tensor": "blk.12.ssm_a",
+     "indices": [41, 9], "expected_old": [-139.4212646484375, -102.00277709960938], "new_values": [-20.0, -20.0],
+     "note": "cabeca 41 (dt 0,045017) e cabeca 9 (dt 0,033133)"},
+    {"id": "P04_TEMPLATE", "kind": "runtime", "of": "PATCH-04",
+     "note": "linha 82 do tokenizer.chat_template: reasoning_effort|default('xhigh') -> default('none')"}
+  ]
+}

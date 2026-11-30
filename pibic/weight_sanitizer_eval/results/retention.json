@@ -1,0 +1,37 @@
+{
+  "dt_inferido": 0.045017046135468995,
+  "casos": [
+    {
+      "A": -139.421265,
+      "dt": 0.045017046135468995,
+      "steps": 16,
+      "real": 2.4410000000000084e-44,
+      "log10_real": -43.612432220582804,
+      "fp32": 2.382207389352189e-44,
+      "fp32_is_zero": false,
+      "fp32_subnormal": true,
+      "fp16": 0.0,
+      "fp16_is_zero": true,
+      "fp16_subnormal": false,
+      "bf16": 0.0,
+      "bf16_is_zero": true,
+      "bf16_subnormal": false
+    },
+    {
+      "A": -20.0,
+      "dt": 0.045017046135468995,
+      "steps": 16,
+      "real": 5.543582140743339e-07,
+      "log10_real": -6.256209513029853,
+      "fp32": 5.543582233258348e-07,
+      "fp32_is_zero": false,
+      "fp32_subnormal": false,
+      "fp16": 5.364418029785156e-07,
+      "fp16_is_zero": false,
+      "fp16_subnormal": true,
+      "bf16": 5.476176738739014e-07,
+      "bf16_is_zero": false,
+      "bf16_subnormal": false
+    }
+  ]
+}

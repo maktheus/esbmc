@@ -1,0 +1,40 @@
+{
+  "method": "ESBMC_concrete_replay",
+  "esbmc": "/home/user/esbmc/pibic/cartpole/../QNNVerifier/esbmc-6.8.0/esbmc",
+  "weights_sha256": "f2ae9cc7ae17fc893d436f089c48377d331a75cbfac5fdfce8f00e28b1130e26",
+  "state_float": [
+    -0.3984,
+    4.8477,
+    -0.1055,
+    -0.7305
+  ],
+  "state_q88": [
+    -102,
+    1241,
+    -27,
+    -187
+  ],
+  "source_of_state": "commit ec54f717a (claude/analyze-pibic-code-KfVX4), sem log original",
+  "checks": {
+    "violation_z_ge_0": {
+      "status": "SUCCESSFUL",
+      "timeout_s": 120,
+      "elapsed_s": 0.102,
+      "harness": "/home/user/esbmc/pibic/evidencias/final_2026/harnesses/property_a_left_replay.c",
+      "stdout": "/home/user/esbmc/pibic/evidencias/final_2026/logs/property_a_left_replay.stdout.log",
+      "stderr": "/home/user/esbmc/pibic/evidencias/final_2026/logs/property_a_left_replay.stderr.log",
+      "timed_out": false
+    },
+    "negation_z_lt_0": {
+      "status": "FAILED",
+      "timeout_s": 120,
+      "elapsed_s": 0.128,
+      "harness": "/home/user/esbmc/pibic/evidencias/final_2026/harnesses/property_a_left_negation.c",
+      "stdout": "/home/user/esbmc/pibic/evidencias/final_2026/logs/property_a_left_negation.stdout.log",
+      "stderr": "/home/user/esbmc/pibic/evidencias/final_2026/logs/property_a_left_negation.stderr.log",
+      "timed_out": false
+    }
+  },
+  "reproduced": true,
+  "interpretation": "reproduced=true: o ator Q8.8 produz F >= 0 neste estado (violacao confirmada) e a assercao oposta falha, logo o harness discrimina. Replay de estado fixo, nao prova universal."
+}

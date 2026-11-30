@@ -1,0 +1,10 @@
+*.aux
+*.bbl
+*.blg
+*.log
+*.lot
+*.lof
+*.toc
+*.out
+*.brf
+*.idx

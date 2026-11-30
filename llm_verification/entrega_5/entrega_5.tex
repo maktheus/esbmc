@@ -1,0 +1,499 @@
+% =============================================================================
+% Entrega Científica V -- Mestrado PPGEE/UFAM
+% Relatório técnico-científico segundo ABNT NBR 10719 (abnTeX2)
+% Compilar: pdflatex entrega_5 && bibtex entrega_5 && pdflatex entrega_5 && pdflatex entrega_5
+% =============================================================================
+\documentclass[
+  12pt,
+  oneside,
+  a4paper,
+  english,
+  brazil
+]{abntex2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{indentfirst}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[alf]{abntex2cite}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ---------------------------------------------------------------- dados ------
+\titulo{Avaliação experimental e verificação formal com alcance explícito do \textit{Formal Weight Sanitizer}: resposta à avaliação da Entrega IV e preparação da campanha experimental}
+\autor{Matheus Serrão Uchôa}
+\local{Manaus -- AM}
+\data{Novembro de 2026}
+\orientador{Prof. Dr. Lucas Cordeiro}
+\instituicao{%
+  Universidade Federal do Amazonas -- UFAM
+  \par
+  Faculdade de Tecnologia -- FT
+  \par
+  Programa de Pós-Graduação em Engenharia Elétrica -- PPGEE}
+\tipotrabalho{Relatório técnico-científico}
+\preambulo{Entrega Científica V apresentada ao Programa de Pós-Graduação em Engenharia Elétrica da Universidade Federal do Amazonas, como registro das atividades da semana e do plano de trabalho da pesquisa de mestrado em métodos formais aplicados à confiabilidade de modelos de linguagem.}
+
+\makeatletter
+\hypersetup{
+  pdftitle={\@title},
+  pdfauthor={\@author},
+  pdfsubject={Entrega Científica V -- PPGEE/UFAM},
+  pdfkeywords={verificação formal}{SMT}{modelos de linguagem}{avaliação experimental},
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  bookmarksdepth=4
+}
+\makeatother
+
+% Capa (ABNT NBR 14724): instituição no topo, autor, título, local e ano
+\renewcommand{\imprimircapa}{%
+  \begin{capa}%
+    \center
+    {\ABNTEXchapterfont\large UNIVERSIDADE FEDERAL DO AMAZONAS\par}
+    {\ABNTEXchapterfont FACULDADE DE TECNOLOGIA\par}
+    {\ABNTEXchapterfont PROGRAMA DE PÓS-GRADUAÇÃO EM ENGENHARIA ELÉTRICA\par}
+    \vspace*{2.5cm}
+    {\ABNTEXchapterfont\large\imprimirautor}
+    \vfill
+    \begin{center}
+    \ABNTEXchapterfont\bfseries\LARGE\imprimirtitulo
+    \end{center}
+    \vspace*{0.6cm}
+    {\large ENTREGA CIENTÍFICA V\par}
+    \vfill
+    \large\imprimirlocal\par
+    \large\imprimirdata
+    \vspace*{1cm}
+  \end{capa}
+}
+
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.2cm}
+\makeindex
+
+\begin{document}
+\selectlanguage{brazil}
+\frenchspacing
+
+\imprimircapa
+\imprimirfolhaderosto
+
+% ---------------------------------------------------------------- resumo -----
+\setlength{\absparsep}{18pt}
+\begin{resumo}
+Este relatório registra a Entrega Científica V da pesquisa sobre verificação formal de grandes modelos de linguagem. Ele retoma as quatro entregas anteriores: a dinâmica de atratores e robustez comparada (Entrega I), a certificação macroscópica da família Qwen (Entrega II), a descoberta de quatro propriedades numéricas no Qwen 3.8 27B (Entrega III) e o \textit{Formal Weight Sanitizer} (Entrega IV). A avaliação da Entrega IV apontou que pesos nulos, pesos negativos e decaimentos elevados foram tratados como defeitos sem demonstração funcional, que as provas de insatisfatibilidade pós-reparo valiam por construção e que o reparo do \textit{template} de inferência é uma configuração, e não um peso. Em resposta, a pesquisa foi reformulada como investigação da relação causal entre propriedades numéricas e falhas funcionais, com hipótese testável, estudo de ablação de dez configurações e critério de não inferioridade pré-registrado. Por eliminação de quantificadores, mostrou-se que cada certificado equivale a uma condição sobre a própria constante alterada. Também se mostrou que a retenção recorrente original do PATCH-03 é exatamente zero em \textit{float16} e \textit{bfloat16}. Foi construído e validado de ponta a ponta um conjunto de ferramentas de avaliação para duas GPUs de 16 GB, e esse ensaio identificou e corrigiu nove defeitos que teriam invalidado as medições. A campanha com o modelo real ainda não foi executada, e este documento não apresenta medições de perplexidade ou acurácia do Qwen 3.8 27B.
+
+\textbf{Palavras-chave}: verificação formal. SMT. modelos de linguagem. reparo de pesos. avaliação experimental.
+\end{resumo}
+
+\begin{resumo}[Abstract]
+\begin{otherlanguage*}{english}
+This report records the fifth scientific deliverable of a research project on the formal verification of large language models. It reviews the four previous deliverables and answers the evaluation of the fourth one, which found that numerical properties had been labeled as defects without functional evidence, that the post-repair unsatisfiability proofs held by construction, and that the template repair is a configuration rather than a weight change. The research was reframed around a testable hypothesis, a ten-configuration ablation study and a pre-registered non-inferiority criterion. Quantifier elimination shows that each certificate reduces to a condition on the modified constant itself. An evaluation toolkit for two 16 GB GPUs was built and validated end to end, which exposed and fixed nine defects that would have invalidated the measurements. The campaign on the real model has not been run yet, and no perplexity or accuracy of the target model is reported here.
+
+\textbf{Keywords}: formal verification. SMT. language models. weight repair. experimental evaluation.
+\end{otherlanguage*}
+\end{resumo}
+
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+\begin{siglas}
+  \item[GGUF] Formato de arquivo de pesos usado pelo \textit{llama.cpp}
+  \item[GPU] Unidade de processamento gráfico
+  \item[IC] Intervalo de confiança
+  \item[KL] Divergência de Kullback--Leibler
+  \item[LLM] Grande modelo de linguagem (\textit{Large Language Model})
+  \item[PPL] Perplexidade
+  \item[QE] Eliminação de quantificadores (\textit{Quantifier Elimination})
+  \item[SMT] Satisfatibilidade módulo teorias
+  \item[SSM] Modelo de espaço de estados (\textit{State Space Model})
+\end{siglas}
+
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+\textual
+
+% =============================================================================
+\chapter{Introdução}
+% =============================================================================
+
+Esta pesquisa investiga se métodos formais baseados em satisfatibilidade módulo teorias (SMT) conseguem localizar e corrigir, sem retreinamento, propriedades numéricas de grandes modelos de linguagem que estejam associadas a falhas de comportamento. O solucionador Z3 \cite{demoura2008z3} é usado como motor de prova, e o verificador ESBMC \cite{gadelha2018esbmc} é o ponto de partida metodológico do grupo.
+
+As quatro primeiras entregas avançaram da caracterização dinâmica de modelos locais até um reparo direto nos pesos do Qwen 3.8 27B. A quarta entrega foi avaliada sob três critérios (significância, rigor e originalidade), e os três apontamentos foram considerados procedentes. Esta quinta entrega tem três objetivos:
+
+\begin{enumerate}
+  \item pontuar as entregas anteriores e os resultados que cada uma declarou;
+  \item registrar o que foi feito nesta semana em resposta à avaliação, separando o que foi medido do que ainda não foi;
+  \item apresentar o plano de trabalho até a obtenção das medições no modelo real.
+\end{enumerate}
+
+Uma regra orienta todo o documento: \textbf{um número só é apresentado como resultado se houver um registro de execução que o sustente}. Quando um valor vem de um ensaio com modelo reduzido, isso é dito explicitamente. Nenhuma medição de perplexidade ou acurácia do Qwen 3.8 27B é apresentada, porque a campanha no modelo real ainda não foi executada.
+
+% =============================================================================
+\chapter{Entregas anteriores e seus resultados}
+% =============================================================================
+
+Este capítulo resume cada entrega com base nos respectivos relatórios. Os valores são os \textbf{declarados} pelas entregas. Nesta etapa eles não foram reexecutados, e os da Entrega IV são reinterpretados no \autoref{cap:avaliacao}.
+
+\section{Entrega I -- Estudo comparativo Qwen2.5-7B e Bespoke-Nimble-9B}
+
+A primeira entrega comparou dois modelos executados localmente: o Qwen2.5-7B (7,61 bilhões de parâmetros, 28 camadas, quantização Q4\_K\_M) e o Bespoke-Nimble-9B (8,98 bilhões, 32 camadas, Q8\_0). Ela modelou a geração autorregressiva determinística ($T = 0$) como um sistema dinâmico discreto, com pontos fixos e ciclos-limite de período 3. Também propagou envelopes de Lipschitz com a dualidade de Hölder $(\ell_\infty, \ell_1)$ para auditar 28 classes de ameaça com o Z3.
+
+\textbf{Resultados declarados:} fator global de amplificação de ruído 34,1\% menor no Nimble-9B ($8{,}2338\times$ contra $12{,}4986\times$) e raio crítico médio de robustez 33,6\% maior ($1{,}67 \times 10^{-3}$ contra $1{,}25 \times 10^{-3}$).
+
+\section{Entrega II -- Certificação simbólica da família Qwen}
+
+A segunda entrega analisou o Qwen2.5-7B, o Qwen3-14B e o Qwen 3.8 27B. Ela caracterizou a arquitetura híbrida do Qwen 3.8 27B (65 blocos, combinando atenção \textit{softmax} e blocos de espaço de estados do tipo Mamba-2/Gated-DeltaNet \cite{gu2023mamba}). Formalizou ainda uma redução dimensional por refinamento guiado por contraexemplos e uma cota de discrepância de quantização em ponto fixo Q16.16.
+
+\textbf{Resultados declarados:} ausência de NaN e infinito nos 863 tensores; fator de expansão global $19{,}9533\times$; cota de quantização $\mathcal{E}_{\text{quant}} \le 1{,}149 \times 10^{-3}$; e certificação das 248.320 saídas do vocabulário em 44,02 s, com o token mais vulnerável em $\epsilon^* = 5{,}0010 \times 10^{-4}$ e prova UNSAT em 22,38 ms.
+
+\section{Entrega III -- Propriedades numéricas no Qwen 3.8 27B}
+
+A terceira entrega fez uma auditoria bit a bit do Qwen 3.8 27B nas lógicas QF\_FP, QF\_NRA e QF\_LIA. Ela identificou quatro propriedades numéricas, todas com contraexemplo (SAT) no Z3.
+
+\begin{table}[htbp]
+\centering
+\caption{Propriedades identificadas na Entrega III}
+\label{tab:flaws}
+\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+\textbf{Rótulo} & \textbf{Localização} & \textbf{Propriedade} \\
+\midrule
+FLAW-01 & \texttt{blk.7.post\_attention\_norm[3994]}, \texttt{blk.43.attn\_k\_norm[32]}, \texttt{blk.59.attn\_q\_norm[1]} & peso de normalização exatamente zero \\
+FLAW-02 & \texttt{blk.31.attn\_k\_norm[0]}, \texttt{blk.47.attn\_k\_norm[0]}, \texttt{blk.59.attn\_k\_norm[32]} & peso negativo em canal primário do RoPE \\
+FLAW-03 & \texttt{blk.12.ssm\_a}, cabeças 41 ($a = -139{,}4213$) e 9 ($a = -102{,}0028$) & $|a| > 88{,}72$: $\exp(a)$ fora do alcance normal de \textit{float32} \\
+FLAW-04 & \textit{template} de chat, linha 82 & \texttt{reasoning\_effort} com padrão \texttt{'xhigh'} \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborada pelo autor a partir do relatório da Entrega III.}
+\end{table}
+
+\section{Entrega IV -- \textit{Formal Weight Sanitizer}}
+
+A quarta entrega aplicou quatro operadores de reparo diretamente sobre os valores IEEE-754 \cite{ieee754} e sobre o \textit{template}. São eles:
+\begin{itemize}
+  \item PATCH-01: zero substituído por 0,125, mais uma clipagem pré-normalização;
+  \item PATCH-02: inversão de sinal;
+  \item PATCH-03: limitação de $a$ a $-20$;
+  \item PATCH-04: troca de \texttt{'xhigh'} por \texttt{'none'}.
+\end{itemize}
+
+\textbf{Resultados declarados:} transição de 4/4 SAT para 4/4 UNSAT no Z3 em 1.003,35 ms, descrita como ``100\% seguro''. O relatório também apresentou exemplos de prompts com o comportamento esperado antes e depois do reparo.
+
+\begin{table}[htbp]
+\centering
+\caption{Síntese das entregas anteriores}
+\label{tab:sintese}
+\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+\textbf{Entrega} & \textbf{Contribuição} & \textbf{Situação após esta etapa} \\
+\midrule
+I & dinâmica de atratores; robustez comparada de dois modelos & resultados declarados, não reexecutados nesta etapa \\
+II & certificação macroscópica da família Qwen & idem; a expressão ``inviolável'' deve ser lida sob as hipóteses do modelo formal \\
+III & quatro propriedades numéricas com contraexemplo SAT & propriedades confirmadas como \textbf{numéricas}; o efeito funcional ainda não foi medido \\
+IV & reparo sem retreinamento; 4/4 UNSAT & certificados reinterpretados (\autoref{cap:atividades}); afirmações de segurança substituídas \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborada pelo autor.}
+\end{table}
+
+% =============================================================================
+\chapter{Avaliação da Entrega IV}
+\label{cap:avaliacao}
+% =============================================================================
+
+A avaliação apontou três problemas. A análise conduzida nesta semana concorda com os três.
+
+\begin{description}
+  \item[Significância.] Pesos nulos, contribuições negativas e decaimentos elevados foram tratados como defeitos sem que se demonstrasse prejuízo em alguma tarefa. Essas configurações podem ser resultado legítimo do treinamento: um peso nulo pode representar uma característica suprimida de propósito, e um decaimento alto pode ser um mecanismo de esquecimento aprendido.
+  \item[Rigor.] O UNSAT pós-reparo verifica fórmulas sobre as próprias constantes trocadas. Por exemplo, com $\gamma = 0{,}125$, a fórmula $\exists z > 0 : \gamma z = 0$ é insatisfatível por construção. Além disso, a preservação da perplexidade foi afirmada sem medição.
+  \item[Originalidade.] O PATCH-04 altera um \textit{template}, e não um peso, e precisa ser comparado com a alternativa convencional de desligar o raciocínio por parâmetro de requisição. As respostas reais do modelo antes e depois não foram registradas.
+\end{description}
+
+A consequência é que a Entrega IV demonstra a \textbf{alteração das constantes}, mas não a \textbf{melhoria do modelo}. A pesquisa foi então reformulada em torno da hipótese:
+
+\begin{citacao}
+H1: intervenções localizadas, orientadas por métodos formais, reduzem a incidência de falhas funcionais específicas, sem degradação estatisticamente relevante do desempenho global e sem retreinamento.
+
+H0: as intervenções não produzem melhoria funcional significativa ou introduzem degradação relevante.
+\end{citacao}
+
+% =============================================================================
+\chapter{Atividades desta semana}
+\label{cap:atividades}
+% =============================================================================
+
+\section{Delineamento experimental}
+
+Foi definido um estudo de ablação com dez configurações. Cada uma isola uma intervenção, e todas usam a mesma quantização, a mesma versão do motor de inferência e os mesmos parâmetros de geração.
+
+\begin{table}[htbp]
+\centering
+\caption{Configurações do estudo de ablação}
+\label{tab:ablacao}
+\small
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+\textbf{Grupo} & \textbf{Configuração} \\
+\midrule
+M0 & modelo original \\
+M1 & só a substituição dos pesos nulos (PATCH-01, parte de pesos) \\
+M2 & só a clipagem pré-normalização (PATCH-01, parte de execução) \\
+M3 & PATCH-01 completo \\
+M4 & só o PATCH-02 \\
+M5 & só o PATCH-03 \\
+M6 & só o PATCH-04 (\textit{template}) \\
+M7 & original com o raciocínio desligado por parâmetro de requisição \\
+M8 & todos os reparos de pesos \\
+M9 & todos os reparos \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborada pelo autor.}
+\end{table}
+
+As medidas previstas são:
+\begin{itemize}
+  \item perplexidade em WikiText-2 \cite{merity2016wikitext} e C4 \cite{raffel2020c4}, acompanhada da divergência KL contra o modelo original;
+  \item acurácia em MMLU \cite{hendrycks2021mmlu}, HellaSwag \cite{zellers2019hellaswag} e Winogrande \cite{sakaguchi2020winogrande};
+  \item geração em GSM8K \cite{cobbe2021gsm8k} e IFEval \cite{zhou2023ifeval}, avaliada com o \textit{lm-evaluation-harness} \cite{gao2024lmeval};
+  \item recuperação contextual com distância variável, no estilo RULER \cite{hsieh2024ruler};
+  \item os prompts exatos do relatório da Entrega IV, com orçamentos de 16 a 512 \textit{tokens}.
+\end{itemize}
+
+As comparações são pareadas por item. Para tarefas de acerto ou erro usa-se o teste exato de McNemar \cite{mcnemar1947}, e os intervalos de confiança de 95\% vêm de \textit{bootstrap} pareado \cite{efron1979}. O critério de não inferioridade foi pré-registrado: o \textbf{limite superior do IC} do aumento de perplexidade deve ficar em no máximo 1\%, e o limite inferior do IC da variação de acurácia deve ficar em no mínimo $-1$ ponto percentual. A decisão é tomada pelo intervalo, e não pela média pontual, porque com amostras pequenas qualquer intervenção ``passaria'' pela média.
+
+\begin{figure}[htbp]
+\centering
+\caption{Metodologia anterior e metodologia proposta}
+\label{fig:metodo}
+\begin{tikzpicture}[
+  node distance=0.35cm,
+  box/.style={draw, rounded corners, align=center, font=\footnotesize, minimum width=5.6cm, minimum height=0.75cm},
+  arr/.style={-{Latex[length=2mm]}}]
+\node[box, fill=gray!10] (a1) {Identificação de propriedade numérica};
+\node[box, fill=gray!10, below=of a1] (a2) {Alteração da constante};
+\node[box, fill=gray!10, below=of a2] (a3) {Verificação UNSAT};
+\draw[arr] (a1) -- (a2); \draw[arr] (a2) -- (a3);
+\node[font=\footnotesize\bfseries, above=0.2cm of a1] {Entrega IV};
+\node[box, right=1.2cm of a1] (b1) {Identificação de propriedade numérica};
+\node[box, below=of b1] (b2) {Reprodução da falha funcional (M0)};
+\node[box, below=of b2] (b3) {Ablação M0--M9 e relação causal};
+\node[box, below=of b3] (b4) {Certificado com alcance explícito};
+\node[box, below=of b4] (b5) {Não inferioridade (IC 95\%)};
+\draw[arr] (b1) -- (b2); \draw[arr] (b2) -- (b3); \draw[arr] (b3) -- (b4); \draw[arr] (b4) -- (b5);
+\node[font=\footnotesize\bfseries, above=0.2cm of b1] {Proposta (Entrega V)};
+\end{tikzpicture}
+\fonte{Elaborada pelo autor.}
+\end{figure}
+
+\section{Certificados formais com alcance explícito}
+
+Para tornar explícito o que cada certificado prova, a fórmula ``existe uma entrada que viola a propriedade'' foi submetida à eliminação de quantificadores \cite{tarski1951}, usando a tática \texttt{qe2} do Z3 \cite{bjorner2015qe}. O resultado reescreve a condição de violação apenas em termos do parâmetro alterado.
+
+\begin{table}[htbp]
+\centering
+\caption{Condição equivalente de cada certificado}
+\label{tab:qe}
+\small
+\begin{tabularx}{\textwidth}{@{}lllY@{}}
+\toprule
+\textbf{Reparo} & \textbf{Original} & \textbf{Reparado} & \textbf{A violação existe se e somente se} \\
+\midrule
+PATCH-01 & SAT ($z = 1$) & UNSAT & $\gamma = 0$ \\
+PATCH-02 & SAT ($x = 1$) & UNSAT & $w < 0$ \\
+PATCH-03 & SAT & UNSAT & $A < -95{,}897$ \;($\varepsilon = 10^{-30}$, $\Delta t = 0{,}045017$, $T = 16$) \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborada pelo autor; execução do módulo \texttt{fws.z3\_certs}.}
+\end{table}
+
+A \autoref{tab:qe} confirma o apontamento de rigor. O certificado do PATCH-01 equivale a ``$\gamma$ deixou de ser zero'', e nenhum outro peso ou dado do modelo participa da fórmula. Os certificados atestam a transformação aplicada, e não o comportamento do modelo. No PATCH-03, qualquer $A \ge -95{,}9$ satisfaria a propriedade, de modo que o valor $-20$ é uma escolha dentro dessa região que ainda precisa de justificativa empírica.
+
+\section{Retenção recorrente em precisão finita}
+
+O PATCH-03 foi reexaminado em aritmética finita, com o passo de discretização $\Delta t = 0{,}045017$ inferido dos próprios valores do relatório.
+
+\begin{table}[htbp]
+\centering
+\caption{Retenção após 16 passos recorrentes}
+\label{tab:retencao}
+\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$A$ & \textbf{Real} & \textbf{float32} & \textbf{float16} & \textbf{bfloat16} \\
+\midrule
+$-139{,}421265$ & $2{,}441 \times 10^{-44}$ & $2{,}38 \times 10^{-44}$\,* & $0$ & $0$ \\
+$-20$ & $5{,}544 \times 10^{-7}$ & $5{,}544 \times 10^{-7}$ & $5{,}36 \times 10^{-7}$\,* & $5{,}48 \times 10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\nota{* valor subnormal (expoente mínimo, precisão reduzida).}
+\fonte{Elaborada pelo autor; execução do módulo \texttt{fws.retention}.}
+\end{table}
+
+Em \textit{float16} e \textit{bfloat16}, a retenção original é exatamente zero, o que é um argumento técnico mais forte que o da aritmética real. Ainda assim, ele não demonstra prejuízo funcional, pois o modelo pode ter aprendido exatamente esse esquecimento. O teste de recuperação contextual com distância variável é o que decide essa questão.
+
+\section{Ferramental de avaliação para duas GPUs de 16 GB}
+
+Foi construído um conjunto de ferramentas que executa o estudo de ablação e gera um resumo montado exclusivamente a partir dos registros de execução. Seus principais componentes são:
+
+\begin{itemize}
+  \item \textbf{Geração das variantes:} cópias do arquivo de pesos com um subconjunto de reparos, com manifesto que relê do próprio binário cada valor antes e depois da escrita e acusa divergência em relação aos valores do relatório.
+  \item \textbf{Planejamento de memória:} a partir dos metadados do modelo, escolhe entre executar uma variante por GPU, em paralelo, ou dividir as camadas entre as duas GPUs. O Qwen 3.8 27B ocupa 16,81 GB e não cabe numa placa de 16 GB, então é executado com as camadas divididas.
+  \item \textbf{Teste de determinismo:} antes de comparar variantes executadas em placas diferentes, confirma que o modelo original produz a mesma perplexidade nas duas.
+  \item \textbf{Avaliação de múltipla escolha} pelo avaliador nativo do motor de inferência \cite{llamacpp}, com acerto por item, o que permite a comparação pareada.
+  \item \textbf{Registro integral das respostas:} texto bruto, \textit{tokens} de raciocínio e visíveis, latência e configuração de geração.
+\end{itemize}
+
+\section{Ensaio de validação de ponta a ponta}
+
+Antes do uso nas GPUs, todo o ferramental foi executado de ponta a ponta com um modelo reduzido, de 15 milhões de parâmetros, no qual foram inseridos os valores do relatório. Os números de perplexidade e acurácia desse modelo não têm significado científico, porque o objetivo era verificar o encadeamento das etapas. O ensaio identificou nove defeitos, todos corrigidos e cobertos por testes automatizados.
+
+\begin{table}[htbp]
+\centering
+\caption{Defeitos identificados no ensaio de validação}
+\label{tab:defeitos}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+\textbf{\#} & \textbf{Defeito} & \textbf{Consequência evitada} \\
+\midrule
+1 & o modo de divergência KL não imprime a estimativa final de perplexidade & perplexidade ausente em todas as variantes \\
+2 & a referência gravada em formato comprimido tem viés de $-0{,}46\%$ a $-3{,}34\%$ & variação falsa de $+3{,}45\%$ num reparo de $+0{,}001\%$, o que levaria a rejeitar indevidamente a não inferioridade \\
+3 & o avaliador de verossimilhança do \textit{harness} calcula o comprimento de contexto errado contra o servidor & acurácia de múltipla escolha calculada sobre a fatia errada dos \textit{logprobs} \\
+4 & o parâmetro genérico de desligar o raciocínio não age num \textit{template} que lê \texttt{reasoning\_effort} & o grupo M7 seria medido com raciocínio ligado \\
+5 & casos longos de recuperação excediam o contexto do servidor (medido: 40,1 \textit{tokens} por bloco de texto) & todos os casos longos falhariam \\
+6 & erro de servidor contado como ``resposta vazia'' & falha de infraestrutura confundida com comportamento do modelo \\
+7 & interrupção de \textit{pipeline} no download de dados & falha da instalação \\
+8 & porta de cada servidor calculada com uma variável residual & duas variantes podendo ser avaliadas pelo mesmo servidor \\
+9 & registros de execuções diferentes acumulados na mesma pasta & mistura de evidências de rodadas distintas \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborada pelo autor.}
+\end{table}
+
+O ensaio produziu ainda um resultado preliminar relevante para o apontamento de originalidade. Com um \textit{template} sintético que reproduz a estrutura da linha 82 do original, o grupo M6 (\textit{template} reparado) e o grupo M7 (parâmetro de requisição) geraram texto idêntico, byte a byte, nos cinco prompts avaliados. O prompt do M6 tinha 65 \textit{tokens}, contra 68 do M0: a diferença corresponde à marca de raciocínio removida. Se isso se repetir com o \textit{template} real, o PATCH-04 não oferece vantagem sobre o parâmetro de requisição.
+
+Também foi verificada a compilação do motor de inferência com suporte a CUDA para a arquitetura das GPUs-alvo: 152 módulos binários, todos para a arquitetura \texttt{sm\_89}. A execução nas placas ainda não foi realizada.
+
+\section{Configuração do alvo real}
+
+As oito coordenadas dos reparos de pesos e os quatro prompts textuais da Entrega IV foram extraídos do certificado e do relatório originais e incorporados à configuração do ferramental. Essa configuração foi validada sobre um arquivo sintético com os mesmos tensores: as oito edições foram aplicadas e relidas com os valores esperados. O Exemplo Real 4 da Entrega IV (FLAW-01) exige injetar um pico de ativação por vetor de \textit{embedding}, o que não é reproduzível por prompt de texto. Por isso ele ficou fora da suíte de prompts, e o PATCH-01 é avaliado pela perplexidade, pela divergência KL e pelas tarefas de múltipla escolha.
+
+\section{Consolidação do repositório}
+
+O repositório do projeto foi consolidado numa única linha principal, com o histórico de cada linha de trabalho preservado. A suíte de testes do projeto passou integralmente (67 de 67 testes, incluindo verificações formais com o ESBMC). Durante a consolidação, um contraexemplo de controle neural que uma auditoria anterior classificava como não reproduzível foi reexecutado e confirmado. O harness com a propriedade violada terminou \texttt{SUCCESSFUL} e o harness com a asserção oposta terminou \texttt{FAILED}, de modo que o caso discrimina. O relatório correspondente foi atualizado e recompilado.
+
+% =============================================================================
+\chapter{Resultados desta etapa}
+% =============================================================================
+
+\begin{table}[htbp]
+\centering
+\caption{O que foi medido e o que ainda não foi}
+\label{tab:status}
+\small
+\begin{tabularx}{\textwidth}{@{}YYl@{}}
+\toprule
+\textbf{Item} & \textbf{Resultado} & \textbf{Situação} \\
+\midrule
+Alcance dos certificados & cada um equivale a uma condição sobre a constante alterada (\autoref{tab:qe}) & medido \\
+Retenção do PATCH-03 em precisão finita & zero em \textit{float16} e \textit{bfloat16} (\autoref{tab:retencao}) & medido \\
+Ferramental de avaliação & executado de ponta a ponta; nove defeitos corrigidos & medido (modelo reduzido) \\
+M6 contra M7 & texto idêntico em 5/5 prompts & preliminar (\textit{template} sintético) \\
+Compilação CUDA para as GPUs-alvo & 152 módulos \texttt{sm\_89} & medido \\
+Perplexidade e KL do Qwen 3.8 27B, M0--M9 & --- & \textbf{não medido} \\
+Acurácia e prompts do Qwen 3.8 27B, M0--M9 & --- & \textbf{não medido} \\
+Clipagem pré-normalização (M2, M3, M9) & exige alteração do motor de inferência & \textbf{não implementado} \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborada pelo autor.}
+\end{table}
+
+As afirmações da Entrega IV foram reformuladas conforme a \autoref{tab:afirmacoes}.
+
+\begin{table}[htbp]
+\centering
+\caption{Reformulação das afirmações}
+\label{tab:afirmacoes}
+\small
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\toprule
+\textbf{Afirmação anterior} & \textbf{Afirmação adotada} \\
+\midrule
+100\% seguro & satisfaz as propriedades formais especificadas, sob as hipóteses listadas \\
+vulnerabilidades erradicadas & contraexemplos insatisfatíveis sob as restrições adotadas \\
+perplexidade intacta & perplexidade ainda não avaliada \\
+falhas intrínsecas & propriedades numéricas potencialmente associadas a falhas \\
+certificação completa do modelo & verificação formal localizada \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborada pelo autor.}
+\end{table}
+
+% =============================================================================
+\chapter{Planos}
+% =============================================================================
+
+\begin{table}[htbp]
+\centering
+\caption{Plano de trabalho}
+\label{tab:plano}
+\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+\textbf{Etapa} & \textbf{Atividade} & \textbf{Critério de conclusão} \\
+\midrule
+1 & teste de verificação nas duas GPUs (dispositivos, carregamento na GPU, divisão de camadas, determinismo entre placas) & todas as 14 verificações aprovadas \\
+2 & campanha M0--M9 no Qwen 3.8 27B: perplexidade, KL, múltipla escolha, prompts e recuperação contextual & resumo gerado a partir dos registros, sem valores digitados \\
+3 & análise estatística e decisão de não inferioridade por intervenção & H0 ou H1 decidida para cada reparo, com IC de 95\% \\
+4 & comparação M6 contra M7 com o \textit{template} real & PATCH-04 classificado como vantajoso ou equivalente ao parâmetro de requisição \\
+5 & implementação da clipagem pré-normalização no motor de inferência & grupos M2, M3 e M9 executados \\
+6 & redação da versão revisada da Entrega IV com os resultados medidos & texto submetido à avaliação \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborada pelo autor.}
+\end{table}
+
+Há três desfechos possíveis, e todos são cientificamente informativos:
+\begin{enumerate}
+  \item um reparo reduz uma falha funcional sem degradar o desempenho global, o que fornece a evidência que faltava à Entrega IV;
+  \item nenhum reparo produz efeito mensurável, o que indica que as propriedades numéricas identificadas não eram defeitos funcionais;
+  \item um reparo degrada o desempenho, o que indica que a propriedade era uma característica útil aprendida no treinamento.
+\end{enumerate}
+
+As hipóteses do autor, ainda sem dados, são as seguintes. O PATCH-01 e o PATCH-02 alteram seis valores em 27,32 bilhões de parâmetros, e é provável que não tenham efeito mensurável na perplexidade. O PATCH-03 é o candidato mais provável a produzir algum efeito, porque age sobre a memória recorrente. Para o PATCH-04, espera-se equivalência ao grupo M7. Essas expectativas não são resultados e serão confrontadas com as medições.
+
+% =============================================================================
+\chapter{Considerações finais}
+% =============================================================================
+
+A avaliação da Entrega IV mostrou que a pesquisa demonstrava a alteração de constantes numéricas, e não a melhoria do comportamento do modelo. Nesta etapa, o trabalho foi reformulado como uma investigação da relação causal entre propriedades numéricas, falhas funcionais e reparos orientados formalmente. Ele passou a contar com hipótese testável, delineamento de ablação e critério estatístico pré-registrado.
+
+Os certificados formais deixaram de ser apresentados como garantias de segurança e passaram a declarar o próprio alcance. O ferramental de avaliação foi construído e validado, e a validação de ponta a ponta mostrou-se indispensável: sem ela, ao menos dois defeitos teriam produzido conclusões erradas sem nenhum sinal de falha.
+
+A contribuição desta etapa é metodológica. O resultado científico principal, isto é, se os reparos melhoram o modelo, depende da campanha no modelo real, que é o próximo passo do plano de trabalho.
+
+\postextual
+\bibliography{referencias}
+
+\end{document}

@@ -1,0 +1,81 @@
+[
+  {
+    "property": "PATCH-01",
+    "description": "RMSNorm: exists z>0 tal que gamma*z == 0",
+    "hypotheses": [
+      "aritmetica real (nao IEEE-754)",
+      "um elemento de gamma por vez",
+      "clipagem pre-RMS NAO modelada aqui (e operacao do motor de inferencia)"
+    ],
+    "params": {
+      "gamma": {
+        "original": 0.0,
+        "patched": 0.125
+      }
+    },
+    "original": {
+      "result": "sat",
+      "witness": {
+        "z": "1"
+      }
+    },
+    "patched": {
+      "result": "unsat"
+    },
+    "violation_exists_iff": "gamma == 0",
+    "decided_by_patched_constants_only": true,
+    "interpretation": "O UNSAT atesta apenas que a constante alterada saiu da regiao descrita em 'violation_exists_iff'. Nao demonstra efeito funcional; isso exige os experimentos de perplexidade/acuracia."
+  },
+  {
+    "property": "PATCH-02",
+    "description": "Atencao: exists x!=0 tal que w*x*x < 0 (q=k=x)",
+    "hypotheses": [
+      "uma unica dimensao, uma unica cabeca, uma unica camada",
+      "ignora softmax, demais dimensoes e conexoes residuais"
+    ],
+    "params": {
+      "w": {
+        "original": -0.281356,
+        "patched": 0.281356
+      }
+    },
+    "original": {
+      "result": "sat",
+      "witness": {
+        "x": "1"
+      }
+    },
+    "patched": {
+      "result": "unsat"
+    },
+    "violation_exists_iff": "Not(w >= 0)",
+    "decided_by_patched_constants_only": true,
+    "interpretation": "O UNSAT atesta apenas que a constante alterada saiu da regiao descrita em 'violation_exists_iff'. Nao demonstra efeito funcional; isso exige os experimentos de perplexidade/acuracia."
+  },
+  {
+    "property": "PATCH-03",
+    "description": "SSM: exists t em [1,16] com retencao exp(A*dt*t) < 1e-30",
+    "hypotheses": [
+      "dt fixo = 0.04502 (inferido do relatorio; no modelo real dt depende da entrada)",
+      "aritmetica real; ver fws.retention para fp32/fp16/bf16"
+    ],
+    "params": {
+      "A": {
+        "original": -139.421265,
+        "patched": -20.0
+      }
+    },
+    "original": {
+      "result": "sat",
+      "witness": {
+        "t": "7535429814012137/627674535030000"
+      }
+    },
+    "patched": {
+      "result": "unsat"
+    },
+    "violation_exists_iff": "Not(A >= -6907755278982137/72032000000000)",
+    "decided_by_patched_constants_only": true,
+    "interpretation": "O UNSAT atesta apenas que a constante alterada saiu da regiao descrita em 'violation_exists_iff'. Nao demonstra efeito funcional; isso exige os experimentos de perplexidade/acuracia."
+  }
+]
