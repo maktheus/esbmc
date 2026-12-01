@@ -1,0 +1,12 @@
+<section id="ameacas">
+<p class="eyebrow">AMEAÇAS À VALIDADE</p>
+<h2>O que estes números não sustentam</h2>
+<div class="row">
+<div class="card fade-up" style="--i:1"><h3>Interna</h3><p>Uma GPU com 13 camadas na CPU; o controle M0×M0 mostra execução determinística. A referência de KL comprimida tem viés de +0,04%.</p></div>
+<div class="card fade-up" style="--i:2"><h3>Construto</h3><p>Amplificação medida por 8 direções aleatórias: limite inferior, não constante. O IBP certifica o modelo em float64, não os arredondamentos do motor.</p></div>
+<div class="card fade-up" style="--i:3"><h3>Externa</h3><p>Um prompt supervisório e um modelo de 27B. Sem C4, GSM8K, IFEval nem RULER; M2, M3 e M9 (clipagem pré-RMS) não medidas.</p></div>
+<div class="card fade-up" style="--i:4"><h3>Conclusão</h3><p>400 itens e 40 trechos detectam ΔPPL de cerca de ±0,15%; efeitos menores passam despercebidos.</p></div>
+</div>
+<div class="foot"><span>Pendências registradas em pibic/weight_sanitizer_eval/CONTINUAR.md</span><span>12</span></div>
+<aside>Feedback item 5: ameaças à validade. A clipagem pré-RMS exige recompilar o llama.cpp; o patch está pronto e não foi medido.</aside>
+</section>

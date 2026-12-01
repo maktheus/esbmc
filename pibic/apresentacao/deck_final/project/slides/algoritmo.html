@@ -1,0 +1,14 @@
+<section id="algoritmo">
+<p class="eyebrow">ALGORITMO · COMPLEXIDADE · CORRETUDE</p>
+<h2>Certificação por propagação de intervalos</h2>
+<div class="row">
+<p class="code fade-up" style="--i:1; flex:1.25">Certifica(θ, x, S, ε):<br>  [l,h] ← [x−ε·1_S, x+ε·1_S]<br>  para camada k = 1..L:<br>    [l,h] ← RMSNorm♯([l,h])<br>    [q,k,v] ← Afim♯ ; RoPE♯<br>    [s] ← Produto♯(q,k) ; [p] ← Softmax♯(s)<br>    [l,h] ← [l,h] + Afim♯(Σ p·v)<br>    [l,h] ← [l,h] + Afim♯(SiLU♯(g)·u)<br>  m ← min_j (w_y − w_j)·c − |w_y − w_j|·r<br>  retorna m &gt; 0</p>
+<div class="col fade-up" style="--i:2">
+<div class="card"><h3>Tempo</h3><p>O(L·(n·d·d_ff + n²·d) + V·d): 2 a 4 vezes um forward, mais a margem contra os V tokens.</p></div>
+<div class="card"><h3>Espaço</h3><p>O(n·d + h·n² + d·d_ff): dois limites por ativação e uma camada de pesos por vez.</p></div>
+<div class="card"><h3>Corretude</h3><p>Cada regra ♯ contém a imagem real do intervalo; a composição preserva a inclusão. Logo m &gt; 0 implica o mesmo token para toda entrada da bola.</p></div>
+</div>
+</div>
+<div class="foot"><span>n tokens · d = 3584 · d_ff = 18944 · L = 28 · V = 152.064 (Qwen2.5-7B)</span><span>5</span></div>
+<aside>Feedback item 4: pseudocódigo, complexidade de tempo e espaço e argumento de corretude. A corretude é a da interpretação abstrata: cada operador abstrato é sólido e a composição de operadores sólidos é sólida. Cálculo em float64 sobre os pesos desquantizados.</aside>
+</section>

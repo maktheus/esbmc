@@ -18,6 +18,21 @@ Documento de retomada para terminar o trabalho em outra máquina. Estado verific
 
 Falta ainda passar esses resultados para os `.tex` das entregas (não foi feito).
 
+## Disciplina PGENE601 (Classroom, lido em 01/12/2026)
+
+- **Apresentação final: 01/12/2026, 17:15–17:30** (grupo Rogenis, Marcos e Mateus). Deck pronto em
+  `pibic/apresentacao/deck_final/` (publicado como artifact “Reparo formal de pesos em LLMs: o que foi medido”).
+- **Artigo do projeto: prazo 06/12/2026.** Nota: tópico 0,5; contexto/problema/objetivos 1,5; métodos e ferramentas 3;
+  implementação e experimentos 4; trabalhos relacionados e desafios 1.
+- **Feedback geral de 24/11** (o deck já cobre os 5 itens; o artigo precisa cobrir também): (1) tabela comparando os
+  trabalhos relacionados; (2) desafios em aberto; (3) diagrama da metodologia; (4) pseudocódigo com complexidade de
+  tempo e espaço e argumento de corretude; (5) avaliação com configuração, objetivos, resultados e ameaças à validade.
+- Guia do professor (`como-especificar-projeto-disciplina.pdf`, no Drive): objetivos com métrica, voz ativa/impessoal,
+  sem adjetivos exagerados, sem frases que não se possam comprovar.
+- **Vídeos das aulas: não verificados.** Os e-mails do Classroom só trazem “Saiba mais”; as gravações não aparecem no
+  Drive acessível e o Classroom exige login no navegador. Há uma gravação em áudio de 22/09
+  (`GMT20260922-200019_Recording.m4a`) e o chat de 08/09 no Drive, não transcritos.
+
 ## Pendência em andamento: clipagem pré-RMS (M2, M3, M9)
 
 Definição (sanitizer original, `llm_verification/formal_weight_sanitizer_qwen38.py`, linha 76): |z_i| ≤ τ = 16

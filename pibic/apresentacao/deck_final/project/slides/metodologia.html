@@ -1,0 +1,18 @@
+<section id="metodologia">
+<p class="eyebrow">METODOLOGIA</p>
+<h2>Do certificado à decisão por intervalo de confiança</h2>
+<div class="row" style="align-items:center; gap:16px">
+<div class="step fade-up" style="--i:1"><h3>1. Propriedade</h3><p>Auditoria do GGUF: zeros, sinais, decaimentos (Z3, SAT)</p></div>
+<x-shape kind="arrow-right" style="background:#4A5568; width:48px; height:24px"></x-shape>
+<div class="step fade-up" style="--i:2"><h3>2. Alcance</h3><p>Eliminação de quantificadores: o que o UNSAT prova</p></div>
+<x-shape kind="arrow-right" style="background:#4A5568; width:48px; height:24px"></x-shape>
+<div class="step key fade-up" style="--i:3"><h3>3. Ablação</h3><p>Variantes M0–M9, cada valor relido do binário</p></div>
+<x-shape kind="arrow-right" style="background:#4A5568; width:48px; height:24px"></x-shape>
+<div class="step key fade-up" style="--i:4"><h3>4. Medição</h3><p>PPL, KL, HellaSwag, Winogrande, MMLU, prompts</p></div>
+<x-shape kind="arrow-right" style="background:#4A5568; width:48px; height:24px"></x-shape>
+<div class="step fade-up" style="--i:5"><h3>5. Decisão</h3><p>Não inferioridade pelo IC95, McNemar pareado</p></div>
+</div>
+<p class="fade-up" style="--i:6">Entrega I em paralelo: forward do Qwen2.5-7B em numpy com os pesos do GGUF, para medir a amplificação real e calcular uma cota válida por propagação de intervalos.</p>
+<div class="foot"><span>Controle M0×M0 calibra o ruído de execução</span><span>4</span></div>
+<aside>Feedback item 3: diagrama da metodologia. As etapas 3 e 4 são a resposta ao apontamento de significância.</aside>
+</section>

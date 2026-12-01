@@ -1,0 +1,15 @@
+<section id="entrega4">
+<p class="eyebrow">RESULTADO · Q3 · ENTREGA IV NO QWEN 3.8 27B</p>
+<h2>Nenhum reparo de peso melhora o modelo</h2>
+<table class="fade-up" style="--i:1">
+<tr><th style="width:30%">Variante</th><th style="width:26%">ΔPPL vs M0 (IC95)</th><th style="width:14%">KL média</th><th style="width:30%">Δ acurácia, 1.200 itens (IC95)</th></tr>
+<tr><td>Controle M0 × M0</td><td>+0,04% [−0,02; +0,10]</td><td>0,0000</td><td>—</td></tr>
+<tr><td>M1 · PATCH-01 (zeros → 0,125)</td><td>+0,16% [+0,02; +0,31]</td><td>0,0018</td><td>+0,25 p.p. [−0,25; +0,75]</td></tr>
+<tr><td>M4 · PATCH-02 (sinais)</td><td>−0,00% [−0,09; +0,08]</td><td>0,0003</td><td>+0,25 p.p. [+0,00; +0,58]</td></tr>
+<tr><td>M5 · PATCH-03 (ssm_a → −20)</td><td>+0,06% [−0,05; +0,16]</td><td>0,0006</td><td>+0,08 p.p. [−0,42; +0,58]</td></tr>
+<tr><td>M8 · todos os pesos</td><td>+0,17% [+0,02; +0,31]</td><td>0,0019</td><td>+0,33 p.p. [−0,08; +0,83]</td></tr>
+</table>
+<p class="fade-up" style="--i:2">Todos são não inferiores pelo critério pré-registrado; nenhum é melhor. Em 12 testes de McNemar, nenhum tem p &lt; 0,45. O PATCH-01 aumenta a perplexidade, contra a afirmação de “perplexidade intacta”.</p>
+<div class="foot"><span>results/jabil/20261130-185909 · tabela gerada por analyze_jabil.py</span><span>10</span></div>
+<aside>As 8 edições foram relidas do binário e batem com o certificado. O controle mostra KL zero e 100% de mesmo top-1, então as KL das variantes são efeito real, ainda que pequeno.</aside>
+</section>

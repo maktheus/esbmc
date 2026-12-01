@@ -1,0 +1,12 @@
+<section id="prompts">
+<p class="eyebrow">RESULTADO · Q3 · RESPOSTAS REAIS</p>
+<h2>O que conserta as respostas é desligar o raciocínio, não o template</h2>
+<div class="row">
+<div class="card fade-up" style="--i:1"><p class="label">M0 original</p><p class="big">1/4 · 3/4</p><p>Corretas com 64 e 512 tokens; as vazias esgotam o orçamento dentro de &lt;think&gt;</p></div>
+<div class="card fade-up" style="--i:2"><p class="label">M7 · enable_thinking=false</p><p class="big">3/4 · 4/4</p><p>Parâmetro de requisição; resolve com 2 a 64 tokens</p></div>
+<div class="card fade-up" style="--i:3"><p class="label">M6 · PATCH-04</p><p class="big hot">não sobe</p><p>O template lança “Unexpected reasoning effort”; o llama-server recusa carregar</p></div>
+</div>
+<p class="fade-up" style="--i:4">Os reparos de peso (M1, M4, M5, M8) não mudam nenhum veredito. O modelo original já recupera o código ALFA-7749, que a Entrega IV atribuía ao PATCH-03.</p>
+<div class="foot"><span>prompts/responses.jsonl: texto, raciocínio, tokens e latência de cada resposta</span><span>11</span></div>
+<aside>O padrão xhigh está na linha 47 do template e a linha 48 só aceita xhigh, medium ou low. Pelo Ollama o PATCH-04 nem teria efeito, porque o modelo usa o renderer qwen3.8 e não o Jinja do GGUF.</aside>
+</section>

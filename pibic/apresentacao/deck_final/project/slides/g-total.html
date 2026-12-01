@@ -1,0 +1,12 @@
+<section id="g-total">
+<p class="eyebrow">RESULTADO · Q1 · ENTREGA I</p>
+<h2>O “teto” de amplificação é ultrapassado já no ponto nominal</h2>
+<div class="row">
+<div class="card fade-up" style="--i:1"><p class="label">G_total declarado</p><p class="big">12,5×</p><p>Só ganhos de RMSNorm, com um fator 0,05 sem derivação</p></div>
+<div class="card fade-up" style="--i:2"><p class="label">Medido, norma L2 (Q4)</p><p class="big hot">≥ 31,8×</p><p>Limite inferior: 8 direções, perturbação relativa de 10⁻³</p></div>
+<div class="card fade-up" style="--i:3"><p class="label">Medido, norma L∞ (Q4)</p><p class="big hot">≥ 801×</p><p>64 vezes o declarado; a norma usada na Entrega I</p></div>
+</div>
+<p class="fade-up" style="--i:4">Validação: o forward em numpy prevê o mesmo token que o Ollama, e a fórmula da Entrega I recalculada dá exatamente 12,4986. A camada 0 sozinha amplifica ≥ 36,9× (declarado: 1,014).</p>
+<div class="foot"><span>lipschitz_empirico.py · prompt de controle supervisório, 63 tokens</span><span>7</span></div>
+<aside>Qualquer razão medida é um limite inferior da constante de Lipschitz local. Se passa do G_total, o G_total não é cota superior. Logo o eps* derivado dele não é certificado.</aside>
+</section>
