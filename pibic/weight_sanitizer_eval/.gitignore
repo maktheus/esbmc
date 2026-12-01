@@ -6,3 +6,4 @@ results/*
 !results/jabil/
 *.gguf
 *.kld
+!results/jabil/**/*.log
