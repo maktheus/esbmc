@@ -18,9 +18,8 @@ pasta indica envio; o status “entregue/atrasado” e as notas não foram visto
 | Apresentação parcial 1 (13/10, grupo na 3ª posição) | 13/10 | — | **sem slides na pasta** |
 | Delta semanal (aberta em 13/10) | ~20/10 | `relatorio_delta_1.pdf` (Relatório Técnico Delta 1, consolidado em 22/10, enviado em 23/10): estabilidade assintótica, ciclo-limite, Z3 × ESBMC em 28 núcleos, guardrails SMT para LLM de 8B | enviado com atraso de ~3 dias |
 | Delta semanal (aberta em 24/10) | ~31/10 | `relatorio_llm_8b_verificacao_formal.pdf` (23/10) | enviado |
-| Delta semanal (aberta em 04/11) | ~10/11 | — | **sem arquivo** |
-| Delta semanal (2 atividades abertas em 10/11) | ~17/11 | Entrega I e II: `relatorio_1_comparativo_qwen7b_vs_nimble9b.pdf` (2 cópias), `relatorio_2_foco_especial_qwen_14b_27b_integral.pdf`, `relatorio_consolidado_descobertas_llm_verificacao.pdf` (12/11) | enviado |
-| Delta semanal (aberta em 17/11) | ~24/11 | Entrega III e IV: `relatorio_3_falhas_intrinsecas_qwen38_27b.pdf`, `relatorio_4_reparo_cirurgico_formal_sanitizer_qwen38_27b.pdf` (13/11) | enviado |
+| Deltas semanais abertos em 04/11, 10/11 (dois) e 17/11 | até ~24/11 | Entregas I a IV, uma por atividade: `relatorio_1_comparativo_qwen7b_vs_nimble9b.pdf` (2 cópias), `relatorio_2_foco_especial_qwen_14b_27b_integral.pdf` e `relatorio_consolidado_descobertas_llm_verificacao.pdf` (12/11); `relatorio_3_falhas_intrinsecas_qwen38_27b.pdf` e `relatorio_4_reparo_cirurgico_formal_sanitizer_qwen38_27b.pdf` (13/11) | enviado; qual entrega foi em qual atividade não aparece na pasta. Os comentários de 27/11 estão em duas atividades diferentes: a da Entrega I e a da Entrega IV |
+| Revisão das Entregas | 01/12 | I: `llm_verification/revisao_entrega1/`; II: `llm_verification/revisao_entrega2/ANALISE.md` (sem comentário do professor, mesma crítica); III e IV: `pibic/weight_sanitizer_eval/RESULTADOS_JABIL.md` | feito nesta sessão |
 | Apresentação parcial 2 | 24/11 | — | feedback geral recebido (5 itens) |
 | Comentários do professor (27/11) | — | sobre a Entrega I e a Entrega IV | **respondidos**: `llm_verification/revisao_entrega1/`, `pibic/weight_sanitizer_eval/RESULTADOS_JABIL.md` |
 | Delta semanal | 30/11 | `entrega_5.pdf` (Entrega V) | enviado |
@@ -32,9 +31,9 @@ software KENOBI, de outro projeto, com dados pessoais. Parece anexado por engano
 
 ## Lacunas
 
-1. **Deltas sem arquivo:** semana aberta em 29/09 (delta retroativo escrito em 01/12:
-   `pibic/deltas/delta_semana_2026-09-29.md`, validação IC3/PDR de 05/10) e semana aberta em 04/11 (nenhum
-   commit nem arquivo do projeto entre 03/11 e 11/11). A semana aberta em 06/10 tem só o `main.pdf` (06/10).
+1. **Delta sem arquivo:** só a semana aberta em 29/09 (delta retroativo escrito em 01/12:
+   `pibic/deltas/delta_semana_2026-09-29.md`, validação IC3/PDR de 05/10). A semana aberta em 06/10 tem o
+   `main.pdf` (06/10); a de 04/11 é coberta pelas Entregas I–IV, enviadas em 12 e 13/11.
 2. **Apresentação parcial de 13/10:** nenhum slide na pasta.
 3. **Especificação do projeto:** o que foi enviado é um relatório de resultados; o guia do professor pede
    contexto, problema, objetivos com métrica, trabalhos correlatos com tabela, método, metodologia e cronograma.
