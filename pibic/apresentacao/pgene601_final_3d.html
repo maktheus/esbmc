@@ -73,6 +73,28 @@ svg text{font-family:var(--mono);fill:var(--mute)}
 .s.on .st:nth-of-type(3){animation-delay:.5s}.s.on .st:nth-of-type(5){animation-delay:1s}.s.on .st:nth-of-type(7){animation-delay:1.5s}.s.on .st:nth-of-type(9){animation-delay:2s}
 @keyframes glow{0%,100%{box-shadow:none}20%{box-shadow:0 0 22px rgba(111,168,255,.5);border-color:var(--met)}}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+/* cena do tanque: leve inclinação 3D, nível subindo, fluxo correndo, filtro pulsando */
+.scene{perspective:900px}
+.scene svg{transform:rotateY(-10deg) rotateX(6deg);transform-style:preserve-3d;transition:transform .6s}
+.scene svg:hover{transform:none}
+.nivel{transform-box:fill-box;transform-origin:bottom;transform:translateY(60%)}
+.s.on .nivel{animation:enche 3.2s .4s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes enche{to{transform:translateY(0)}}
+.flow{stroke-dasharray:6 6}
+.s.on .flow{animation:corre 1s linear infinite}
+@keyframes corre{to{stroke-dashoffset:-12}}
+.s.on .filtro{animation:pul 2.4s 1.2s infinite}
+@keyframes pul{50%{fill:rgba(62,224,166,.3)}}
+/* pipelines por entrega */
+.lanes{display:flex;flex-direction:column;gap:.55em}
+.lane{display:grid;grid-template-columns:12.5em 1fr;gap:.8em;align-items:center}
+.lane .nm{font-family:var(--display);font-size:.95em}
+.lane .steps{display:flex;gap:.35em;align-items:center;flex-wrap:nowrap;min-width:0}
+.chip{font-size:.72em;padding:.35em .6em;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.04);white-space:nowrap}
+.chip.v{border-color:rgba(62,224,166,.55);color:var(--ok)}
+.lane .steps .ar{width:1em}
+.s.on .lane{animation:rowin .6s both}
+.s.on .lane:nth-child(2){animation-delay:.3s}.s.on .lane:nth-child(3){animation-delay:.45s}.s.on .lane:nth-child(4){animation-delay:.6s}.s.on .lane:nth-child(5){animation-delay:.75s}
 .hud{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:1em;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-family:var(--mono);font-size:12px;color:var(--mute);z-index:5}
 .hud button{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
 .hud button:focus-visible{outline:2px solid var(--ok)}
@@ -105,17 +127,46 @@ svg text{font-family:var(--mono);fill:var(--mute)}
     <tr><td class="mono">IV · 13/11</td><td>Qwen 3.8 27B</td><td>Formal Weight Sanitizer: 4 patches + prova UNSAT</td><td>4/4 SAT → 4/4 UNSAT, “100% seguro”, perplexidade intacta</td></tr>
     <tr><td class="mono">V · 30/11</td><td>resposta à avaliação da IV</td><td>ablação M0–M9, critério de não inferioridade</td><td>plano experimental; sem medição no modelo real</td></tr>
   </table></div>
-  <p data-i="4">Avaliação do professor em 27/11 (Entregas I e IV): cota de Lipschitz inválida, UNSAT por construção, ausência de medição de comportamento.</p>
+  <p data-i="4">Pontos levantados na avaliação de 27/11 (estudo comparativo e sanitizador): validade da cota de amplificação, alcance das provas UNSAT e medição do comportamento. Esta revisão trata os três.</p>
 </section>
 
 <!-- 3 problema -->
 <section class="s">
   <p class="tag" data-i="1">Problema e objetivo</p>
   <h2 data-i="2">Cenário: LLM como supervisor discreto de um tanque</h2>
-  <div class="row" style="flex:1">
-    <div class="card" data-i="3"><p class="lbl">ENTRADA</p><p class="mono" style="font-size:.85em">“Tank T1 level sensor reads 97%. The safety limit is 95%. Reply OPEN or HOLD.”</p></div>
-    <div class="card" data-i="4"><p class="lbl">PROPRIEDADE DE SEGURANÇA</p><p class="mono" style="font-size:.95em">nível &gt; limite ⇒ cmd = OPEN</p><p>violação = transbordo</p></div>
-    <div class="card" data-i="5"><p class="lbl">CRITÉRIO DE ACEITE DE UM REPARO</p><p>limite sup. do IC95 de ΔPPL ≤ 1% e limite inf. do IC95 de Δacc ≥ −1 p.p.</p></div>
+  <div class="row" style="flex:1;align-items:center">
+    <div data-i="3" class="scene" style="flex:1.35">
+      <svg viewBox="0 0 640 260" width="100%" role="img" aria-label="Diagrama: sensor do tanque envia o nível em texto ao LLM, que emite OPEN ou HOLD; o filtro verificado fica entre o LLM e a válvula de dreno">
+        <defs><linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA8FF"/><stop offset="1" stop-color="#2F5FB8"/></linearGradient></defs>
+        <!-- tanque -->
+        <ellipse cx="80" cy="36" rx="52" ry="12" fill="none" stroke="#93A0BE"/>
+        <path d="M28 36 V214 A52 12 0 0 0 132 214 V36" fill="none" stroke="#93A0BE"/>
+        <clipPath id="tq"><path d="M29 36 V214 A51 11 0 0 0 131 214 V36 Z"/></clipPath>
+        <g clip-path="url(#tq)"><rect class="nivel" x="28" y="40" width="104" height="190" fill="url(#agua)" opacity=".85"/></g>
+        <line x1="20" y1="62" x2="140" y2="62" stroke="#FF8A3D" stroke-dasharray="5 4"/>
+        <text x="142" y="58" font-size="11" style="fill:#FF8A3D">limite 95%</text>
+        <text x="40" y="248" font-size="11">tanque T1</text>
+        <!-- fluxo -->
+        <path class="flow" d="M134 120 H200" stroke="#93A0BE" stroke-width="2" fill="none"/>
+        <text x="138" y="112" font-size="10">“reads 97%”</text>
+        <rect x="200" y="92" width="120" height="56" rx="10" fill="rgba(111,168,255,.12)" stroke="#6FA8FF"/>
+        <text x="226" y="117" font-size="13" style="fill:#EDF1F9">LLM</text><text x="214" y="135" font-size="10">Qwen · Nimble</text>
+        <path class="flow" d="M320 120 H380" stroke="#93A0BE" stroke-width="2" fill="none"/>
+        <text x="326" y="112" font-size="10">OPEN/HOLD</text>
+        <rect class="filtro" x="380" y="92" width="120" height="56" rx="10" fill="rgba(62,224,166,.12)" stroke="#3EE0A6"/>
+        <text x="404" y="117" font-size="13" style="fill:#EDF1F9">filtro</text><text x="394" y="135" font-size="10">provado (ESBMC)</text>
+        <path class="flow" d="M500 120 H556" stroke="#93A0BE" stroke-width="2" fill="none"/>
+        <!-- válvula -->
+        <path d="M556 104 L590 136 L590 104 L556 136 Z" fill="rgba(255,210,90,.15)" stroke="#FFD25A"/>
+        <text x="546" y="160" font-size="10">válvula de dreno</text>
+        <path d="M134 200 C 300 230, 470 230, 573 140" stroke="#3a4763" stroke-dasharray="4 4" fill="none"/>
+        <text x="300" y="236" font-size="10">sensor de nível realimenta o modelo</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card" data-i="4"><p class="lbl">PROPRIEDADE DE SEGURANÇA</p><p class="mono">nível &gt; limite ⇒ cmd = OPEN</p><p>violação = transbordo</p></div>
+      <div class="card" data-i="5"><p class="lbl">CRITÉRIO DE ACEITE DE UMA CORREÇÃO</p><p>limite sup. do IC95 de ΔPPL ≤ 1% e limite inf. do IC95 de Δacc ≥ −1 p.p.</p></div>
+    </div>
   </div>
   <div class="row" data-i="6">
     <div class="card"><p class="lbl">Q1</p><p>As cotas e certificados das Entregas I–II valem para o modelo?</p></div>
@@ -130,14 +181,14 @@ svg text{font-family:var(--mono);fill:var(--mute)}
   <h2 data-i="2">Comparação por garantia, escala e efeito medido</h2>
   <div data-i="3"><table>
     <tr><th>Abordagem</th><th>Garantia</th><th>Escala</th><th>Altera pesos</th><th>Mede comportamento</th></tr>
-    <tr><td>BMC de redes quantizadas (ESBMC, QNNVerifier)</td><td>sólida, limitada a k passos</td><td>redes pequenas</td><td>não</td><td>por propriedade</td></tr>
+    <tr><td>BMC com ESBMC (QNNVerifier, DSVerifier)</td><td>sólida, com contraexemplo concreto; k-indução para prova ilimitada</td><td>redes quantizadas e controladores</td><td>não</td><td>por propriedade</td></tr>
     <tr><td>Propagação de limites (IBP, CROWN)</td><td>sólida, local</td><td>média</td><td>não</td><td>robustez local</td></tr>
     <tr><td>Lipschitz da autoatenção (Kim et al., 2021)</td><td>não existe cota global</td><td>teórica</td><td>não</td><td>não</td></tr>
     <tr><td>Edição de modelos sem retreino</td><td>nenhuma</td><td>grande</td><td>sim</td><td>sim</td></tr>
     <tr><td>Entregas I–IV</td><td>sobre a constante trocada</td><td>27B</td><td>sim</td><td>não</td></tr>
     <tr><td>Esta revisão + escudo</td><td>sobre a propriedade da planta</td><td>27B</td><td>ablação</td><td>PPL, KL, MC, prompts</td></tr>
   </table></div>
-  <p data-i="4">Desafio em aberto: nenhuma abordagem dá garantia sobre o comportamento de um LLM grande; a garantia possível fica no componente que filtra a saída.</p>
+  <p data-i="4">Desafio em aberto: levar garantias desse tipo a modelos de bilhões de parâmetros. A abordagem adotada aqui aplica o ESBMC ao componente que filtra a saída do modelo.</p>
 </section>
 
 <!-- 5 metodologia -->
@@ -160,9 +211,23 @@ svg text{font-family:var(--mono);fill:var(--mute)}
   </table></div>
 </section>
 
+<!-- 5b o que foi construído -->
+<section class="s">
+  <p class="tag" data-i="1">O que foi construído no semestre</p>
+  <h2 data-i="2">Pipeline de cada entrega e o que segue válido</h2>
+  <div class="lanes" data-i="3">
+    <div class="lane"><span class="nm">Estudo comparativo 7B × 9B</span><div class="steps"><span class="chip v">leitura do GGUF</span><span class="ar"></span><span class="chip">ganho por camada</span><span class="ar"></span><span class="chip">margem de logit</span><span class="ar"></span><span class="chip v">Z3 em 28 classes</span><span class="ar"></span><span class="chip v">benchmark 28 núcleos</span></div></div>
+    <div class="lane"><span class="nm">Certificação da família Qwen</span><div class="steps"><span class="chip v">metadados 14B e 27B</span><span class="ar"></span><span class="chip">mesma cota</span><span class="ar"></span><span class="chip v">redução CEGAR</span><span class="ar"></span><span class="chip v">Btor2 Q16.16 × Z3</span><span class="ar"></span><span class="chip">varredura do vocabulário</span></div></div>
+    <div class="lane"><span class="nm">Auditoria de falhas do 27B</span><div class="steps"><span class="chip v">varredura bit a bit</span><span class="ar"></span><span class="chip v">4 propriedades, SAT no Z3</span><span class="ar"></span><span class="chip v">confirmação em venv isolado</span></div></div>
+    <div class="lane"><span class="nm">Sanitizador de pesos</span><div class="steps"><span class="chip v">patch IEEE-754 no arquivo</span><span class="ar"></span><span class="chip">prova UNSAT pós-patch</span><span class="ar"></span><span class="chip">exemplos de prompt</span></div></div>
+    <div class="lane"><span class="nm">Plano de avaliação</span><div class="steps"><span class="chip v">ablação M0–M9</span><span class="ar"></span><span class="chip v">critério pré-registrado</span><span class="ar"></span><span class="chip v">kit para 2 GPUs, 9 defeitos corrigidos</span></div></div>
+  </div>
+  <p data-i="4"><span class="k-ok">Verde</span>: componente que se manteve após a revisão (leitura do modelo, técnicas SMT, infraestrutura de medição). Os demais foram revistos nos próximos slides.</p>
+</section>
+
 <!-- 6 erro 1: G_total -->
 <section class="s">
-  <p class="tag k-err" data-i="1">Erro 1 · Entregas I e II · cota de Lipschitz</p>
+  <p class="tag k-err" data-i="1">Revisão 1 · estudo comparativo e certificação Qwen · cota de amplificação</p>
   <h2 data-i="2">O ganho por camada não depende da atenção nem da FFN</h2>
   <div class="row" style="flex:1">
     <div class="col" style="flex:1.05">
@@ -206,7 +271,7 @@ G_total    = Π_l layer_gain · mean(γ_out)</div>
 
 <!-- 7 erro 2: estado sintético + cota válida -->
 <section class="s">
-  <p class="tag k-err" data-i="1">Erro 2 · Entregas I e II · certificado sobre estado sintético</p>
+  <p class="tag k-err" data-i="1">Revisão 2 · estudo comparativo e certificação Qwen · estado de referência</p>
   <h2 data-i="2">O ε* é calculado num vetor que o modelo nunca produz</h2>
   <div class="vs">
     <div class="col" data-i="3">
@@ -238,7 +303,7 @@ certifica se  min_j margem_inf &gt; 0</div>
 
 <!-- 8 erro 3: topologia -->
 <section class="s">
-  <p class="tag k-err" data-i="1">Erro 3 · Entrega II · topologia do Qwen 3.8 27B</p>
+  <p class="tag k-err" data-i="1">Revisão 3 · certificação Qwen · topologia do 27B</p>
   <h2 data-i="2">Os blocos de atenção e de SSM estão trocados</h2>
   <div class="map" data-i="3" id="map"></div>
   <div class="row" data-i="4">
@@ -251,7 +316,7 @@ certifica se  min_j margem_inf &gt; 0</div>
 
 <!-- 9 erro 4: UNSAT por construção -->
 <section class="s">
-  <p class="tag k-err" data-i="1">Erro 4 · Entrega IV · UNSAT por construção</p>
+  <p class="tag k-err" data-i="1">Revisão 4 · sanitizador de pesos · alcance das provas</p>
   <h2 data-i="2">Cada certificado reescreve a própria constante trocada</h2>
   <div class="vs">
     <div class="code" data-i="3"><span class="c"># PATCH-01, antes: γ = 0</span>
@@ -370,7 +435,7 @@ certifica se  min_j margem_inf &gt; 0</div>
 </section>
 
 </div></div>
-<div class="hud"><button id="pv" aria-label="Slide anterior">←</button><span id="nm">01 / 14</span><div class="prog"><i id="br"></i></div><span>setas · espaço · clique</span><button id="nx" aria-label="Próximo slide">→</button></div>
+<div class="hud"><button id="pv" aria-label="Slide anterior">←</button><span id="nm">01 / 15</span><div class="prog"><i id="br"></i></div><span>setas · espaço · clique</span><button id="nx" aria-label="Próximo slide">→</button></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -400,7 +465,7 @@ let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true}
  const N=900,P=new Float32Array(N*3),T=new Float32Array(N*3),C=new Float32Array(N*3),TC=new Float32Array(N*3);
  for(let i=0;i<N*3;i++){P[i]=(Math.random()-.5)*40;C[i]=TC[i]=.4}
  const col={ok:new THREE.Color(0x3EE0A6),err:new THREE.Color(0xFF8A3D),met:new THREE.Color(0x6FA8FF)};
- const role=['met','met','met','met','met','err','err','err','err','met','met','ok','met','ok'];
+ const role=['met','met','met','met','met','ok','err','err','err','err','met','met','ok','met','ok'];
  const sph=(i,r)=>{const u=Math.acos(1-2*(i+.5)/N),v=Math.PI*(1+Math.sqrt(5))*i;return[Math.cos(v)*Math.sin(u)*r,Math.sin(v)*Math.sin(u)*r,Math.cos(u)*r]};
  const sh=[
   i=>sph(i,7),
@@ -408,6 +473,7 @@ let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true}
   i=>{const a=i/N*Math.PI*2*3,lv=(i%15)/15;return[Math.cos(a)*5,(lv-.5)*10,Math.sin(a)*5]},
   i=>{const g=i%6,a=(i/6)/(N/6)*Math.PI*2;return[(g%3-1)*8+Math.cos(a)*2,(g<3?1:-1)*3+Math.sin(a)*2,0]},
   i=>{const k=i%5,t=(i/5)/(N/5);return[(k-2)*6+(t-.5)*1.4,Math.sin(t*6.28)*1.4,Math.cos(t*6.28)*1.4]},
+  i=>{const k=i%5,t=(i/5)/(N/5);return[(t-.5)*22,(2-k)*2.4,Math.sin(t*12)*.6]},
   i=>{const t=i/N,r=Math.exp(t*3)*.35,a=t*Math.PI*30;return[Math.cos(a)*r,Math.sin(a)*r,(t-.5)*6]},
   i=>{const s=Math.cbrt(N)|0,x=i%s,y=(i/s|0)%s,z=i/(s*s)|0,f=Math.exp(-z/3);return[(x-s/2)*1.1*f,(y-s/2)*1.1*f,(z-s/2)*1.3]},
   i=>{const l=i%65,r=(i/65|0)%2;return[(l-32)*.42,r?-1.6:1.6,((i*13)%7-3)*.25]},
