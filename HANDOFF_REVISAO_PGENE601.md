@@ -29,7 +29,7 @@
 | A cota de amplificação vale? | Não: previsto 12,5×, medido ≥ 801× (pior coordenada) no Qwen2.5-7B | `revisao_entrega1/lipschitz_*.json` |
 | Existe cota válida? | Sim, por propagação de intervalos, mas vácua a partir de 2 camadas | `revisao_entrega1/ibp_*.json` |
 | A arquitetura do 27B está certa? | Não: são 16 atenção + 48 espaço de estados (o texto dizia 49 + 16) | `revisao_entrega2/ANALISE.md` |
-| As correções mudam o 27B? | Não; pesos nulos sobem a perplexidade 0,16%; template não carrega | `weight_sanitizer_eval/results/jabil/20261130-185909/` |
+| As correções mudam o 27B? | Pesos: não (nulos +0,16% PPL); recorte pré-RMS (M2): +2,36% PPL, reprova; template não carrega | `weight_sanitizer_eval/results/jabil/20261130-185909/` |
 | O LLM erra no tanque? | Sim: Qwen texto livre 15/15 transbordos; Nimble 0/15 | `revisao_entrega1/comparacao_q4_q8.json`, `nimble_supervisorio.json` |
 | Garantia formal útil? | Sim, no laço fechado: ESBMC prova por k-indução que o tanque nunca transborda com limiar ≤ 935 e acha contraexemplo com ≥ 940 | `pibic/escudo_supervisor/malha_fechada.c`, `mf_*.esbmc.log` |
 
@@ -48,7 +48,7 @@
 
 | Pendência | Situação | Como continuar |
 |---|---|---|
-| Clipagem pré-RMS (M2, M3, M9) no 27B | patch compilado e validado no Nimble-9B; variantes M0/M1/M8 sendo copiadas da Jabil para o WSL (`/root/fws/m27`); `aguarda_e_roda_m239.sh` roda a medição ao fim da cópia e grava em `/root/fws/runs_m239` | copiar os logs para `results/jabil/m239/` e rodar `analyze_jabil.py` |
+| Clipagem pré-RMS no 27B | **M2 medido**: PPL +2,36% [+1,73; +2,99], reprova o critério de 1% (`weight_sanitizer_eval/RESULTADOS_JABIL.md` §6, logs em `results/jabil/m239/`). **M3 e M9 pendentes**: M1.gguf e M8.gguf não terminaram de copiar da Jabil (conexão cai) | rodar `gpu/jabil/copia_27b.sh` (repete até o tamanho bater) e `QUAIS="M3 M9" bash gpu/jabil/m239_local.sh /root/fws/m27 /root/fws/data27 /root/fws/runs_m239` no WSL |
 | Máquina Jabil (27B real) | `ssh msuchoa_local@<IP>`; IP muda (era 10.56.36.72, depois .64); caiu em 01/12 10h58 | confira a chave ED25519 `SHA256:GTPlnhEz…` antes de aceitar IP novo |
 | Escudo em malha fechada (k-indução) | **feito** (limiar seguro 935) | `pibic/escudo_supervisor/README.md` |
 | Cota mais justa que intervalos (CROWN) | não feito | — |

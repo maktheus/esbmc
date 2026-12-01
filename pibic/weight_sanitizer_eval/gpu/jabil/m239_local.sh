@@ -21,8 +21,14 @@ run(){ # nome modelo clip(0/1)
   env $env $B -m "$m" -bf "$DD/mmlu-validation.bin" --multiple-choice --multiple-choice-tasks 400 $P > "$O/$n.mmlu.log" 2>&1
   echo "   feito $n $(date +%H:%M)" >> "$O/progress.txt"
 }
-run M0local "$MD/M0.gguf" 0
-run M2 "$MD/M0.gguf" 1
-run M3 "$MD/M1.gguf" 1
-run M9 "$MD/M8.gguf" 1
+# QUAIS="M0local M2 M3 M9" por padrao; passe QUAIS="M0local M2" se so M0.gguf estiver disponivel
+QUAIS="${QUAIS:-M0local M2 M3 M9}"
+for q in $QUAIS; do
+  case $q in
+    M0local) run M0local "$MD/M0.gguf" 0 ;;
+    M2) run M2 "$MD/M0.gguf" 1 ;;
+    M3) run M3 "$MD/M1.gguf" 1 ;;
+    M9) run M9 "$MD/M8.gguf" 1 ;;
+  esac
+done
 echo FIM >> "$O/progress.txt"

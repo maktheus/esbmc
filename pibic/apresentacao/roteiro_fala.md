@@ -97,8 +97,10 @@ correção. A dos pesos nulos e a combinação de todas pioram um pouco, cerca d
 laranja porque o intervalo não cruza o zero, então o efeito é real, ainda que pequeno. As outras não mudam nada, e a
 acurácia em mil e duzentas perguntas de múltipla escolha ficou igual em todas. *(clique)* Nos quatro prompts
 originais, as cópias responderam igual ao original. A correção do template quebra o template e o servidor nem sobe.
-E o que de fato resolve as respostas vazias é desligar o modo de raciocínio na chamada, porque o modelo gastava o
-limite de tokens pensando.
+A correção da primeira falha tem ainda uma parte de execução, um recorte dos valores na entrada de três camadas,
+e essa parte sim piora o modelo: a perplexidade sobe dois vírgula quatro por cento, acima do nosso limite de um por
+cento. E o que de fato resolve as respostas vazias é desligar o modo de raciocínio na chamada, porque o modelo
+gastava o limite de tokens pensando.
 
 **[12]** No cenário do tanque, testamos duas formas de perguntar a mesma coisa. No texto livre, o prompt é direto: o
 sensor lê noventa e sete por cento, o limite é noventa e cinco, responda abrir ou manter. No formato de esquema, que é
@@ -122,8 +124,8 @@ nunca transborda, para qualquer número de passos.
 **[14]** Esses resultados têm limites. A medição no modelo usou uma única placa de vídeo, e o controle mostra que isso
 não afetou os números. O crescimento medido é um limite inferior, a garantia por intervalos vale para a conta em
 precisão dupla e o tanque tem parâmetros ilustrativos. Os próximos passos vão nessa direção: usar a física de uma
-planta real e deixar o verificador sintetizar o limiar, usar um método de cotas mais justo e medir a correção de
-recorte, que ficou pendente.
+planta real e deixar o verificador sintetizar o limiar, usar um método de cotas mais justo e medir o recorte combinado com a troca dos
+pesos, que ainda falta.
 
 **[15]** *(um clique)* Voltando à pergunta do começo: é possível dar uma garantia formal sobre um modelo de
 linguagem, que não é determinístico, quando ele atua no controle de uma planta? No nível dos pesos, as medições

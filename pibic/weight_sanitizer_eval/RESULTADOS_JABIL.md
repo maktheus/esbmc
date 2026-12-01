@@ -116,6 +116,26 @@ mensurável, o que indica que as propriedades numéricas identificadas não eram
 - Não foram medidos C4, GSM8K, IFEval nem recuperação contextual em distâncias variáveis (estilo RULER).
 - M2, M3 e M9 (clipagem pré-RMS) continuam pendentes: não estão no GGUF.
 
+
+## 6. Clipagem pré-RMS (M2), medida em 01/12/2026
+
+O PATCH-01 inclui, além dos pesos, um recorte |z_i| ≤ 16 na entrada das normas `blk.7.post_attention_norm`,
+`blk.43.attn_k_norm` e `blk.59.attn_q_norm`. Isso não está no GGUF: foi implementado no llama.cpp b12800
+(`gpu/jabil/llama_b12800_qwen35_clip.patch`, variáveis `FWS_CLIP_TAU` e `FWS_CLIP_SITES`), compilado no WSL com CUDA 12.4.
+M2 = modelo original + recorte. Mesmos parâmetros da campanha (`-ngl 52 -c 512`, 40 trechos, 400 itens por teste), contra
+a referência `M0.kld` gerada na Jabil. Logs: `results/jabil/m239/`; tabela: `results/jabil/m239/resultados.md`.
+
+| Variante | PPL | ΔPPL vs M0 (IC95) | KL | mesmo top-1 | Δ acurácia agregada (IC95) | Não inferior |
+|---|---|---|---|---|---|---|
+| controle (M0, este build × referência da Jabil) | 5,9359 | +0,042% [−0,020; +0,104] | 0,0000 | 100,00% | — | controle |
+| **M2** (recorte em τ = 16) | 6,0734 | **+2,360% [+1,731; +2,992]** | 0,0355 | 92,60% | −0,17 p.p. [−1,33; +0,92] | **não** |
+
+Leitura: o recorte do PATCH-01 piora a perplexidade em 2,4%, acima da margem de 1%, e o limite inferior do intervalo de
+acurácia (−1,33 p.p.) também passa da margem de −1 p.p. A troca dos pesos sozinha (M1) custa 0,16%. Portanto, a parte de
+execução do PATCH-01 é a que degrada o modelo. **M3 (M1 + recorte) e M9 (todos + recorte) continuam pendentes:** os arquivos
+M1 e M8 não terminaram de copiar da Jabil (conexão instável); script `gpu/jabil/copia_27b.sh` e
+`gpu/jabil/m239_local.sh` (`QUAIS="M3 M9"`).
+
 ## Reprodução
 
 ```powershell
