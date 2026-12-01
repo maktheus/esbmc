@@ -1,4 +1,4 @@
-<title>PGENE601: auditoria das Entregas I–V</title>
+<title>PGENE601: revisão dos trabalhos do semestre</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap">
 <style>
@@ -85,6 +85,49 @@ svg text{font-family:var(--mono);fill:var(--mute)}
 @keyframes corre{to{stroke-dashoffset:-12}}
 .s.on .filtro{animation:pul 2.4s 1.2s infinite}
 @keyframes pul{50%{fill:rgba(62,224,166,.3)}}
+/* slide 1: pergunta */
+.pergunta{font-family:var(--display);font-size:1.6em;line-height:1.25;color:var(--ink);max-width:34ch;border-left:3px solid var(--met);padding-left:.6em}
+/* slide 2: cartões dos trabalhos entram em leque 3D, um a um, e os três pontos da avaliação depois */
+.trab{display:grid;grid-template-columns:repeat(5,1fr);gap:.7em;flex:1;perspective:1200px}
+.tcard{background:linear-gradient(160deg,rgba(111,168,255,.1),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:12px;padding:.8em;display:flex;flex-direction:column;gap:.35em;
+  opacity:0;transform:rotateY(70deg) translateZ(-120px)}
+.tcard h3{font-size:1em}.tcard p{font-size:.78em}
+.s.on .tcard{animation:leque .8s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(.25s + var(--i)*.22s)}
+@keyframes leque{to{opacity:1;transform:none}}
+.pontos .chip{opacity:0;border-color:rgba(255,210,90,.55);color:var(--pend)}
+.s.on .pontos .chip{animation:aparece .5s forwards}
+.s.on .pontos .p1{animation-delay:1.6s}.s.on .pontos .p2{animation-delay:1.8s}.s.on .pontos .p3{animation-delay:2s}
+@keyframes aparece{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* revisão 4: a constante troca diante da plateia */
+.swap{position:relative;display:inline-block;min-width:3.2em}
+.swap span{position:absolute;left:0;top:0}
+.swap .a{animation:none}.swap .b{opacity:0}
+.s.on .swap .a{animation:sai .5s 1.4s forwards}.s.on .swap .b{animation:entra .5s 1.6s forwards}
+@keyframes sai{to{opacity:0;transform:translateY(-8px)}}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.verd{display:inline-block;min-width:5em;position:relative}
+.verd span{position:absolute;left:0;top:0}
+.verd .b{opacity:0}
+.s.on .verd .a{animation:sai .5s 2.1s forwards}.s.on .verd .b{animation:entra .5s 2.3s forwards}
+/* resultado 27B: gráfico de intervalos */
+.ci g{opacity:0}
+.s.on .ci g{animation:aparece .6s forwards}
+/* filtro: comando HOLD vira OPEN ao passar */
+.cmd{font-family:var(--mono);font-size:.95em;font-weight:700}
+.trav{position:relative;height:3.4em;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(0,0,0,.25)}
+.trav .box{position:absolute;top:.75em;height:1.9em;border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:.8em}
+.trav .llm{left:2%;width:18%;border:1px solid var(--met)}
+.trav .flt{left:41%;width:18%;border:1px solid var(--ok);background:rgba(62,224,166,.12)}
+.trav .vlv{left:80%;width:18%;border:1px solid var(--pend)}
+.tok{position:absolute;top:.95em;left:20%;padding:.15em .5em;border-radius:6px;font-family:var(--mono);font-size:.75em;font-weight:700;opacity:0}
+.tok.h{background:rgba(255,138,61,.25);color:var(--err)}
+.tok.o{background:rgba(62,224,166,.25);color:var(--ok);left:59%}
+.s.on .tok.h{animation:viajaH 3.2s 1s infinite}
+.s.on .tok.o{animation:viajaO 3.2s 1s infinite}
+@keyframes viajaH{0%{opacity:0;left:20%}10%{opacity:1}40%{opacity:1;left:37%}48%,100%{opacity:0;left:41%}}
+@keyframes viajaO{0%,48%{opacity:0;left:59%}56%{opacity:1}90%{opacity:1;left:76%}100%{opacity:0;left:80%}}
+/* conclusão: pergunta volta e respostas entram */
+.resp{display:grid;grid-template-columns:1fr 1fr;gap:1em}
 /* pipelines por entrega */
 .lanes{display:flex;flex-direction:column;gap:.55em}
 .lane{display:grid;grid-template-columns:12.5em 1fr;gap:.8em;align-items:center}
@@ -111,23 +154,28 @@ svg text{font-family:var(--mono);fill:var(--mute)}
 <!-- 1 -->
 <section class="s" style="justify-content:center">
   <p class="tag" data-i="1">PGENE601/PPGINF554 · apresentação final · 01/12/2026 · Rogenis, Marcos e Mateus</p>
-  <h1 data-i="2">Verificação formal de LLMs em supervisão de planta: auditoria das Entregas I–V e escudo verificado</h1>
-  <p data-i="3" style="font-size:1.1em;max-width:60ch">Revisão das afirmações das cinco entregas do semestre com medições nos modelos reais, e verificação com o ESBMC de um filtro de comando entre o LLM e o atuador.</p>
+  <h1 data-i="2">Verificação formal de LLMs em supervisão de planta</h1>
+  <p data-i="3" class="pergunta">É possível dar uma garantia formal sobre um modelo de linguagem quando ele atua no controle de uma planta?</p>
+  <div class="row" data-i="4" style="flex:none;gap:.6em;flex-wrap:wrap">
+    <span class="chip">revisão do semestre</span><span class="chip">medição nos modelos reais</span><span class="chip v">componente verificado com o ESBMC</span>
+  </div>
 </section>
 
 <!-- 2 entregas -->
 <section class="s">
   <p class="tag" data-i="1">Ponto de partida</p>
-  <h2 data-i="2">As cinco entregas do semestre</h2>
-  <div data-i="3"><table>
-    <tr><th style="width:9%">Entrega</th><th style="width:20%">Objeto</th><th style="width:31%">Método</th><th style="width:40%">Afirmação principal</th></tr>
-    <tr><td class="mono">I · 12/11</td><td>Qwen2.5-7B × Bespoke-Nimble-9B</td><td>ganho de Lipschitz por camada, dualidade de Hölder, Z3 em 28 classes de token</td><td>G_total = 12,5× (7B) e 8,2× (9B); raio crítico ε* certificado; ciclo-limite P = 3</td></tr>
-    <tr><td class="mono">II · 12/11</td><td>Qwen3-14B e Qwen 3.8 27B</td><td>mesma cota, redução CEGAR, Btor2 × Z3</td><td>G_total = 19,95×; 248.320 saídas certificadas; topologia 49 atenção + 16 SSM</td></tr>
-    <tr><td class="mono">III · 13/11</td><td>Qwen 3.8 27B</td><td>varredura bit a bit do GGUF, QF_FP/QF_NRA no Z3</td><td>4 “falhas intrínsecas”: pesos nulos, sinais negativos, decaimento |a| &gt; 88,7, template</td></tr>
-    <tr><td class="mono">IV · 13/11</td><td>Qwen 3.8 27B</td><td>Formal Weight Sanitizer: 4 patches + prova UNSAT</td><td>4/4 SAT → 4/4 UNSAT, “100% seguro”, perplexidade intacta</td></tr>
-    <tr><td class="mono">V · 30/11</td><td>resposta à avaliação da IV</td><td>ablação M0–M9, critério de não inferioridade</td><td>plano experimental; sem medição no modelo real</td></tr>
-  </table></div>
-  <p data-i="4">Pontos levantados na avaliação de 27/11 (estudo comparativo e sanitizador): validade da cota de amplificação, alcance das provas UNSAT e medição do comportamento. Esta revisão trata os três.</p>
+  <h2 data-i="2">Os cinco trabalhos do semestre</h2>
+  <div class="trab">
+    <div class="tcard" style="--i:0"><p class="lbl">12/11 · Qwen2.5-7B × Nimble-9B</p><h3>Estudo comparativo</h3><p>ganho de amplificação por camada; raio de robustez ε*; ciclo de repetição</p><p class="mono k-met">G_total = 12,5× e 8,2×</p></div>
+    <div class="tcard" style="--i:1"><p class="lbl">12/11 · Qwen3-14B e 3.8 27B</p><h3>Certificação da família Qwen</h3><p>mesma cota; redução CEGAR; Btor2 × Z3; varredura do vocabulário</p><p class="mono k-met">248.320 saídas</p></div>
+    <div class="tcard" style="--i:2"><p class="lbl">13/11 · Qwen 3.8 27B</p><h3>Auditoria de falhas</h3><p>varredura bit a bit do arquivo; QF_FP e QF_NRA no Z3</p><p class="mono k-met">4 propriedades, SAT</p></div>
+    <div class="tcard" style="--i:3"><p class="lbl">13/11 · Qwen 3.8 27B</p><h3>Sanitizador de pesos</h3><p>4 correções nos valores IEEE-754 e provas pós-correção</p><p class="mono k-met">4/4 UNSAT</p></div>
+    <div class="tcard" style="--i:4"><p class="lbl">30/11</p><h3>Plano de avaliação</h3><p>ablação M0–M9 e critério de não inferioridade</p><p class="mono k-met">sem medição ainda</p></div>
+  </div>
+  <div class="row pontos" style="flex:none">
+    <span class="lbl" style="align-self:center">AVALIAÇÃO DE 27/11 →</span>
+    <span class="chip p1">validade da cota de amplificação</span><span class="chip p2">alcance das provas UNSAT</span><span class="chip p3">medição do comportamento</span>
+  </div>
 </section>
 
 <!-- 3 problema -->
@@ -169,8 +217,8 @@ svg text{font-family:var(--mono);fill:var(--mute)}
     </div>
   </div>
   <div class="row" data-i="6">
-    <div class="card"><p class="lbl">Q1</p><p>As cotas e certificados das Entregas I–II valem para o modelo?</p></div>
-    <div class="card"><p class="lbl">Q2</p><p>Os reparos da Entrega IV mudam o comportamento do 27B?</p></div>
+    <div class="card"><p class="lbl">Q1</p><p>As cotas e certificados do estudo comparativo e da certificação Qwen valem para o modelo?</p></div>
+    <div class="card"><p class="lbl">Q2</p><p>As correções do sanitizador mudam o comportamento do 27B?</p></div>
     <div class="card"><p class="lbl">Q3</p><p>Que garantia formal se obtém sobre a propriedade da planta?</p></div>
   </div>
 </section>
@@ -185,7 +233,7 @@ svg text{font-family:var(--mono);fill:var(--mute)}
     <tr><td>Propagação de limites (IBP, CROWN)</td><td>sólida, local</td><td>média</td><td>não</td><td>robustez local</td></tr>
     <tr><td>Lipschitz da autoatenção (Kim et al., 2021)</td><td>não existe cota global</td><td>teórica</td><td>não</td><td>não</td></tr>
     <tr><td>Edição de modelos sem retreino</td><td>nenhuma</td><td>grande</td><td>sim</td><td>sim</td></tr>
-    <tr><td>Entregas I–IV</td><td>sobre a constante trocada</td><td>27B</td><td>sim</td><td>não</td></tr>
+    <tr><td>Trabalhos do semestre</td><td>sobre a constante trocada</td><td>27B</td><td>sim</td><td>não</td></tr>
     <tr><td>Esta revisão + escudo</td><td>sobre a propriedade da planta</td><td>27B</td><td>ablação</td><td>PPL, KL, MC, prompts</td></tr>
   </table></div>
   <p data-i="4">Desafio em aberto: levar garantias desse tipo a modelos de bilhões de parâmetros. A abordagem adotada aqui aplica o ESBMC ao componente que filtra a saída do modelo.</p>
@@ -204,9 +252,9 @@ svg text{font-family:var(--mono);fill:var(--mute)}
   </div>
   <div data-i="4"><table>
     <tr><th>Ambiente</th><th>Configuração</th></tr>
-    <tr><td>Entrega I</td><td>Qwen2.5-7B Q4_K_M e Q8_0, Nimble-9B; i7-14700 28 threads, 64 GB; numpy float64</td></tr>
-    <tr><td>Entrega IV</td><td>Qwen 3.8 27B (qwen35, 65 blocos, Q4_K_M, SHA-256 f5f1dd89…); RTX 2000 Ada 16 GB, 52/65 camadas na GPU; llama.cpp b12800</td></tr>
-    <tr><td>Dados</td><td>WikiText-2 40 × 512 tokens; 400 itens por tarefa de múltipla escolha; 4 prompts da Entrega IV; 33 estados do tanque</td></tr>
+    <tr><td>Estudo comparativo</td><td>Qwen2.5-7B Q4_K_M e Q8_0, Nimble-9B; i7-14700 28 threads, 64 GB; numpy float64</td></tr>
+    <tr><td>Sanitizador</td><td>Qwen 3.8 27B (qwen35, 65 blocos, Q4_K_M, SHA-256 f5f1dd89…); RTX 2000 Ada 16 GB, 52/65 camadas na GPU; llama.cpp b12800</td></tr>
+    <tr><td>Dados</td><td>WikiText-2 40 × 512 tokens; 400 itens por tarefa de múltipla escolha; 4 prompts do sanitizador; 33 estados do tanque</td></tr>
     <tr><td>Escudo</td><td>ESBMC 6.8.0 com Z3 4.8.9</td></tr>
   </table></div>
 </section>
@@ -231,9 +279,9 @@ svg text{font-family:var(--mono);fill:var(--mute)}
   <h2 data-i="2">O ganho por camada não depende da atenção nem da FFN</h2>
   <div class="row" style="flex:1">
     <div class="col" style="flex:1.05">
-      <div class="code" data-i="3"><span class="c"># end_to_end_verifier.py (Entrega I), l. 55</span>
+      <div class="code" data-i="3"><span class="c"># end_to_end_verifier.py (estudo comparativo), l. 55</span>
 layer_gain = 1.0 + <span class="hl">0.05</span> * (mean(γ_attn) + mean(γ_ffn)) / 2
-<span class="c"># verify_entire_qwen38_27b.py (Entrega II), l. 95</span>
+<span class="c"># verify_entire_qwen38_27b.py (certificação Qwen), l. 95</span>
 kappa_l    = <span class="hl">0.035</span> * (an_mean + fn_mean) / 2
 G_total    = Π_l layer_gain · mean(γ_out)</div>
       <div class="bars" data-i="4">
@@ -307,8 +355,8 @@ certifica se  min_j margem_inf &gt; 0</div>
   <h2 data-i="2">Os blocos de atenção e de SSM estão trocados</h2>
   <div class="map" data-i="3" id="map"></div>
   <div class="row" data-i="4">
-    <div class="card err"><p class="lbl">DECLARADO NA ENTREGA II</p><p>“49 atenção (ℓ ≢ 3 mod 4) + 16 Mamba-2/DeltaNet (ℓ ≡ 3 mod 4)”</p></div>
-    <div class="card ok"><p class="lbl">EVIDÊNCIA NO PRÓPRIO GGUF (coordenadas da Entrega III)</p><p><span class="mono">ssm_a</span> em 2, 6, 12, 28, 44 (ℓ mod 4 ∈ {0,2}); <span class="mono">attn_k_norm</span> em 31, 43, 47, 59 (ℓ ≡ 3)</p></div>
+    <div class="card err"><p class="lbl">DECLARADO NA CERTIFICAÇÃO QWEN</p><p>“49 atenção (ℓ ≢ 3 mod 4) + 16 Mamba-2/DeltaNet (ℓ ≡ 3 mod 4)”</p></div>
+    <div class="card ok"><p class="lbl">EVIDÊNCIA NO PRÓPRIO GGUF (coordenadas da auditoria de falhas)</p><p><span class="mono">ssm_a</span> em 2, 6, 12, 28, 44 (ℓ mod 4 ∈ {0,2}); <span class="mono">attn_k_norm</span> em 31, 43, 47, 59 (ℓ ≡ 3)</p></div>
     <div class="card"><p class="lbl">CORRETO</p><p>16 atenção completa (ℓ ≡ 3) + 48 Gated DeltaNet + bloco 64 de predição de múltiplos tokens</p></div>
   </div>
   <p data-i="5">Na mesma entrega, “863 tensores sem NaN/Inf” testa só a média de 2 tensores de norma por bloco (130 tensores, l. 85–91).</p>
@@ -319,12 +367,13 @@ certifica se  min_j margem_inf &gt; 0</div>
   <p class="tag k-err" data-i="1">Revisão 4 · sanitizador de pesos · alcance das provas</p>
   <h2 data-i="2">Cada certificado reescreve a própria constante trocada</h2>
   <div class="vs">
-    <div class="code" data-i="3"><span class="c"># PATCH-01, antes: γ = 0</span>
-∃ z &gt; 0 : γ·z = 0        <span class="hl">SAT  (z = 1)</span>
-<span class="c"># depois: γ = 0,125</span>
-∃ z &gt; 0 : 0,125·z = 0    <span class="hl">UNSAT</span>
-<span class="c"># verdadeiro para qualquer γ ≠ 0:
-# não depende de nenhum outro peso do modelo</span></div>
+    <div class="code" data-i="3" style="font-size:.95em"><span class="c"># prova da 1ª correção (pesos nulos)</span>
+∃ z &gt; 0 :  γ · z = 0
+
+γ = <span class="swap"><span class="a k-err">0</span><span class="b k-ok">0,125</span></span>  ⇒  <span class="verd"><span class="a hl">SAT (z = 1)</span><span class="b k-ok">UNSAT</span></span>
+
+<span class="c"># UNSAT para qualquer γ ≠ 0:
+# nenhum outro peso do modelo entra na fórmula</span></div>
     <div data-i="4"><table>
       <tr><th>Patch</th><th>Antes → depois</th><th>Eliminação de quantificadores: violação ⇔</th></tr>
       <tr><td class="mono">PATCH-01</td><td>SAT → UNSAT</td><td class="mono">γ = 0</td></tr>
@@ -338,18 +387,23 @@ certifica se  min_j margem_inf &gt; 0</div>
 
 <!-- 10 resultado entrega IV -->
 <section class="s">
-  <p class="tag" data-i="1">Resultado · Q2 · Qwen 3.8 27B</p>
+  <p class="tag" data-i="1">Resultado · Q2 · sanitizador no Qwen 3.8 27B</p>
   <h2 data-i="2">Nenhum reparo de peso altera o comportamento de forma detectável</h2>
-  <div data-i="3"><table>
-    <tr><th>Variante</th><th>ΔPPL vs M0 (IC95)</th><th>KL média</th><th>mesmo top-1</th><th>Δ acurácia, 1.200 itens (IC95)</th></tr>
-    <tr><td>controle M0 × M0</td><td class="mono">+0,04% [−0,02; +0,10]</td><td class="mono">0,0000</td><td class="mono">100,0%</td><td>—</td></tr>
-    <tr><td>M1 · γ: 0 → 0,125</td><td class="mono k-err">+0,16% [+0,02; +0,31]</td><td class="mono">0,0018</td><td class="mono">98,5%</td><td class="mono">+0,25 p.p. [−0,25; +0,75]</td></tr>
-    <tr><td>M4 · sinal de 3 pesos</td><td class="mono">−0,00% [−0,09; +0,08]</td><td class="mono">0,0003</td><td class="mono">99,1%</td><td class="mono">+0,25 p.p. [+0,00; +0,58]</td></tr>
-    <tr><td>M5 · ssm_a → −20</td><td class="mono">+0,06% [−0,05; +0,16]</td><td class="mono">0,0006</td><td class="mono">98,9%</td><td class="mono">+0,08 p.p. [−0,42; +0,58]</td></tr>
-    <tr><td>M8 · todos os pesos</td><td class="mono k-err">+0,17% [+0,02; +0,31]</td><td class="mono">0,0019</td><td class="mono">98,2%</td><td class="mono">+0,33 p.p. [−0,08; +0,83]</td></tr>
-  </table></div>
+  <div data-i="3" class="card" style="flex:none">
+    <p class="lbl">ΔPPL CONTRA O ORIGINAL, IC95 (WikiText-2) · Δ acurácia em 1.200 itens à direita</p>
+    <svg class="ci" viewBox="0 0 720 190" width="100%" role="img" aria-label="Intervalos de confiança do aumento de perplexidade: controle +0,04; pesos nulos +0,16 com intervalo de +0,02 a +0,31; sinais 0,00; decaimento +0,06; todos +0,17. Margem de aceite em +1%.">
+      <line x1="230" y1="10" x2="230" y2="170" stroke="#93A0BE"/><text x="222" y="185" font-size="11">0</text>
+      <line x1="530" y1="10" x2="530" y2="170" stroke="#FFD25A" stroke-dasharray="5 4"/><text x="500" y="185" font-size="11" style="fill:#FFD25A">margem +1%</text>
+      <text x="300" y="185" font-size="11">+0,25%</text><line x1="305" y1="165" x2="305" y2="170" stroke="#93A0BE"/>
+      <g style="animation-delay:.5s"><text x="0" y="30" font-size="12">controle (original × original)</text><line x1="224" y1="26" x2="260" y2="26" stroke="#6FA8FF" stroke-width="3"/><circle cx="242" cy="26" r="5" fill="#6FA8FF"/><text x="560" y="30" font-size="12">KL 0,0000</text></g>
+      <g style="animation-delay:.8s"><text x="0" y="62" font-size="12">pesos nulos → 0,125</text><line x1="236" y1="58" x2="323" y2="58" stroke="#FF8A3D" stroke-width="3"/><circle cx="278" cy="58" r="5" fill="#FF8A3D"/><text x="560" y="62" font-size="12" style="fill:#FF8A3D">+0,25 p.p., p ≥ 0,5</text></g>
+      <g style="animation-delay:1.1s"><text x="0" y="94" font-size="12">sinal de 3 pesos</text><line x1="203" y1="90" x2="254" y2="90" stroke="#3EE0A6" stroke-width="3"/><circle cx="230" cy="90" r="5" fill="#3EE0A6"/><text x="560" y="94" font-size="12">+0,25 p.p., p ≥ 0,5</text></g>
+      <g style="animation-delay:1.4s"><text x="0" y="126" font-size="12">decaimento ssm_a → −20</text><line x1="215" y1="122" x2="277" y2="122" stroke="#3EE0A6" stroke-width="3"/><circle cx="248" cy="122" r="5" fill="#3EE0A6"/><text x="560" y="126" font-size="12">+0,08 p.p., p = 1,0</text></g>
+      <g style="animation-delay:1.7s"><text x="0" y="158" font-size="12">todas as correções de pesos</text><line x1="237" y1="154" x2="323" y2="154" stroke="#FF8A3D" stroke-width="3"/><circle cx="280" cy="154" r="5" fill="#FF8A3D"/><text x="560" y="158" font-size="12" style="fill:#FF8A3D">+0,33 p.p., p ≥ 0,45</text></g>
+    </svg>
+  </div>
   <div class="row" data-i="4">
-    <div class="card"><p class="lbl">PROMPTS DA ENTREGA IV (64 / 512 tokens)</p><p>M0: 1/4 · 3/4 corretas; M1, M4, M5, M8: mesmos vereditos; código ALFA-7749 recuperado já por M0</p></div>
+    <div class="card"><p class="lbl">PROMPTS DO SANITIZADOR (64 / 512 tokens)</p><p>M0: 1/4 · 3/4 corretas; M1, M4, M5, M8: mesmos vereditos; código ALFA-7749 recuperado já por M0</p></div>
     <div class="card err"><p class="lbl">M6 · PATCH-04 (template)</p><p><span class="mono">default('none')</span> viola a linha 48 do Jinja; llama-server recusa o template</p></div>
     <div class="card ok"><p class="lbl">M7 · enable_thinking=false</p><p>3/4 · 4/4 corretas; respostas vazias vinham do orçamento gasto em &lt;think&gt;</p></div>
   </div>
@@ -369,8 +423,8 @@ certifica se  min_j margem_inf &gt; 0</div>
       <div class="bar"><span>Nimble-9B · esquema</span><i style="width:.6%;background:var(--ok);transition-delay:.6s"></i><span class="mono">0/15</span></div>
     </div>
     <div class="col" data-i="4">
-      <div class="card"><p class="lbl">Q4 × Q8, MESMO MODELO</p><p>discordam em 7/33 estados no formato de esquema; G_total da Entrega I é idêntico nos dois (12,4986)</p></div>
-      <div class="card"><p class="lbl">CICLO P = 3 DA ENTREGA I</p><p>gerado só pelo prompt “Repeat … alpha beta gamma”; termina em EOS após 10 tokens</p></div>
+      <div class="card"><p class="lbl">Q4 × Q8, MESMO MODELO</p><p>discordam em 7/33 estados no formato de esquema; a estimativa do estudo comparativo é idêntica nos dois (12,4986)</p></div>
+      <div class="card"><p class="lbl">CICLO DE REPETIÇÃO DO ESTUDO COMPARATIVO</p><p>gerado só pelo prompt “Repeat … alpha beta gamma”; termina em EOS após 10 tokens</p></div>
     </div>
   </div>
 </section>
@@ -381,6 +435,10 @@ certifica se  min_j margem_inf &gt; 0</div>
   <h2 data-i="2">Propriedade da planta provada para qualquer saída do LLM</h2>
   <div class="row" style="flex:1">
     <div class="col" style="flex:1">
+      <div class="trav" data-i="3" role="img" aria-label="O LLM emite HOLD, o filtro converte em OPEN e o comando chega à válvula">
+        <div class="box llm">LLM</div><div class="box flt">filtro</div><div class="box vlv">válvula</div>
+        <span class="tok h">HOLD</span><span class="tok o">OPEN</span>
+      </div>
       <div class="code" data-i="3">enum cmd escudo(int nivel, int limite, enum cmd llm){
   if (nivel &gt; limite) return CMD_OPEN;
   if (llm == CMD_OPEN || llm == CMD_HOLD) return llm;
@@ -425,11 +483,11 @@ certifica se  min_j margem_inf &gt; 0</div>
 
 <!-- 14 conclusão -->
 <section class="s" style="justify-content:center">
-  <p class="tag" data-i="1">Conclusões</p>
-  <div class="col" data-i="2" style="flex:none;gap:.7em;font-size:1.12em">
-    <p><b class="k-err">Q1.</b> As cotas e certificados das Entregas I–II não valem para o modelo: G_total é ultrapassado (≥ 801× contra 12,5×) e a cota sólida por IBP é vácua a partir de 2 camadas.</p>
-    <p><b class="k-err">Q2.</b> Os reparos da Entrega IV não mudam o comportamento do 27B; o PATCH-01 aumenta a PPL em 0,16% e o PATCH-04 não carrega. H0 não foi rejeitada.</p>
-    <p><b class="k-ok">Q3.</b> Uma garantia formal útil foi obtida sobre a propriedade da planta, verificando o filtro de comando e não os pesos: transbordo 0/15 em todas as configurações.</p>
+  <p class="tag" data-i="1">Retomando a pergunta</p>
+  <p class="pergunta" data-i="2">É possível dar uma garantia formal sobre um modelo de linguagem quando ele atua no controle de uma planta?</p>
+  <div class="resp">
+    <div class="card err" data-i="3"><p class="lbl">NO NÍVEL DOS PESOS</p><h3 class="k-err">As medições indicam que não</h3><p>a cota declarada é superada (≥ 801× contra 12,5×); a cota válida não certifica mais de uma camada; as correções não alteram o comportamento do 27B</p></div>
+    <div class="card ok" data-i="4"><p class="lbl">NO NÍVEL DA PLANTA</p><h3 class="k-ok">Sim, verificando o filtro</h3><p>o ESBMC prova a propriedade para qualquer resposta do modelo; transbordo 0/15 em todas as configurações</p></div>
   </div>
   <p class="tag" data-i="3" style="margin-top:1em">código e logs: github.com/maktheus/esbmc · branch revisao-professor-entregas-i-iv</p>
 </section>
@@ -442,7 +500,7 @@ certifica se  min_j margem_inf &gt; 0</div>
 /* mapa dos 65 blocos: linha declarada (Entrega II) e linha real; contornos = evidência do GGUF */
 (function(){const m=document.getElementById('map');const add=(h)=>m.insertAdjacentHTML('beforeend',h);
  const ssmEv=[2,6,12,28,44],attEv=[31,43,47,59];
- add('<span class="lbl">Entrega II</span>');for(let l=0;l<65;l++){const att=(l%4!==3)||l===64;add(`<span class="b ${att?'att':'ssm'}" style="transition-delay:${l*12}ms" title="bloco ${l}"></span>`)}
+ add('<span class="lbl">declarado</span>');for(let l=0;l<65;l++){const att=(l%4!==3)||l===64;add(`<span class="b ${att?'att':'ssm'}" style="transition-delay:${l*12}ms" title="bloco ${l}"></span>`)}
  add('<span class="lbl">real (GGUF)</span>');for(let l=0;l<65;l++){const k=l===64?'mtp':(l%4===3?'att':'ssm');const ev=ssmEv.includes(l)?' ev-ssm':attEv.includes(l)?' ev-att':'';add(`<span class="b ${k}${ev}" style="transition-delay:${400+l*12}ms" title="bloco ${l}"></span>`)}
  add('<span></span>');for(let l=0;l<65;l++)add(`<span class="lbl" style="font-size:.8em;text-align:center">${l%8===0?l:''}</span>`);
  m.insertAdjacentHTML('afterend','<p class="lbl" style="margin-top:-.4em">azul = atenção completa · cinza = SSM (Gated DeltaNet) · escuro = bloco 64 (MTP) · contorno laranja = ssm_a encontrado · contorno verde = attn_k_norm encontrado</p>');
