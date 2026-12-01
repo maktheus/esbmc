@@ -1,0 +1,48 @@
+# Entregas da disciplina PGENE601/PPGINF554 (2026/2)
+
+Verificação e Síntese Automática de Sistemas Ciber-Físicos e Embarcados, Prof. Lucas Cordeiro.
+Levantamento feito em 01/12/2026 a partir do mural do Classroom (copiado pelo aluno) e da pasta da turma no Google
+Drive (`PGENE601/PPGINF554 … 2026/2`), onde o Classroom guarda um atalho para cada arquivo enviado. **Um arquivo na
+pasta indica envio; o status “entregue/atrasado” e as notas não foram vistos**, porque o Classroom exige login.
+
+## Atividades e o que foi enviado
+
+| Atividade no Classroom | Prazo / data | Arquivo enviado (pasta da turma) | Situação |
+|---|---|---|---|
+| Resumo crítico do survey de CPS (rubrica de avaliação) | set | `resumo_survey_ecps.pdf` (16/09) | enviado |
+| 1ª lista de exercícios | set | `lista1_esbmc.pdf` (16/09) | enviado |
+| 2ª lista de exercícios | 04/10 | `Lista02-Matheus-Serrao-Uchoa.pdf` (05/10) | enviado, um dia depois do prazo |
+| Especificação do projeto | 04/10 | `main.pdf` e `main-1.pdf` (06/10): “Verificação formal de controlador neural em malha fechada (cart-pole): BMC (ESBMC) e IC3/PDR” | enviado em 06/10; é um relatório de resultados, não a especificação no formato do guia (5W2H, objetivos com métrica, cronograma) |
+| Delta semanal (aberta em 29/09) | ~06/10 | — | **sem arquivo** |
+| Delta semanal (aberta em 06/10) | ~13/10 | possivelmente `main.pdf`/`main-1.pdf` (06/10) | não confirmado |
+| Apresentação parcial 1 (13/10, grupo na 3ª posição) | 13/10 | — | **sem slides na pasta** |
+| Delta semanal (aberta em 13/10) | ~20/10 | — | **sem arquivo** |
+| Delta semanal (aberta em 24/10) | ~31/10 | `relatorio_delta_1.pdf` e `relatorio_llm_8b_verificacao_formal.pdf` (23/10) | enviado |
+| Delta semanal (aberta em 04/11) | ~10/11 | — | **sem arquivo** |
+| Delta semanal (2 atividades abertas em 10/11) | ~17/11 | Entrega I e II: `relatorio_1_comparativo_qwen7b_vs_nimble9b.pdf` (2 cópias), `relatorio_2_foco_especial_qwen_14b_27b_integral.pdf`, `relatorio_consolidado_descobertas_llm_verificacao.pdf` (12/11) | enviado |
+| Delta semanal (aberta em 17/11) | ~24/11 | Entrega III e IV: `relatorio_3_falhas_intrinsecas_qwen38_27b.pdf`, `relatorio_4_reparo_cirurgico_formal_sanitizer_qwen38_27b.pdf` (13/11) | enviado |
+| Apresentação parcial 2 | 24/11 | — | feedback geral recebido (5 itens) |
+| Comentários do professor (27/11) | — | sobre a Entrega I e a Entrega IV | **respondidos**: `llm_verification/revisao_entrega1/`, `pibic/weight_sanitizer_eval/RESULTADOS_JABIL.md` |
+| Delta semanal | 30/11 | `entrega_5.pdf` (Entrega V) | enviado |
+| **Apresentação final** | **01/12, 17:15–17:30** | deck em `pibic/apresentacao/deck_final/` | **pronto, falta enviar** |
+| **Slides e artigo do projeto** | **06/12** | — | **artigo não escrito** |
+
+Arquivo fora de lugar na pasta da turma: `12 Matheus Uchoa - Cessão_signed.pdf` (23/10), termo de renúncia do
+software KENOBI, de outro projeto, com dados pessoais. Parece anexado por engano; remover do envio no Classroom.
+
+## Lacunas
+
+1. **Deltas sem arquivo:** semanas abertas em 29/09, 13/10 e 04/11 (e talvez 06/10). O trabalho dessas semanas
+   existe no repositório (commits de cart-pole/IC3 até 06/10; IC3, benchmarks Z3 × ESBMC e varredura de 14.641
+   estados em 22–23/10), mas não há documento enviado para essas atividades.
+2. **Apresentação parcial de 13/10:** nenhum slide na pasta.
+3. **Especificação do projeto:** o que foi enviado é um relatório de resultados; o guia do professor pede
+   contexto, problema, objetivos com métrica, trabalhos correlatos com tabela, método, metodologia e cronograma.
+4. **Artigo do projeto (06/12):** é a maior pendência. Critérios: tópico 0,5; contexto/problema/objetivos 1,5;
+   métodos e ferramentas 3; implementação e experimentos 4; trabalhos relacionados e desafios 1.
+
+## Aulas síncronas (gravações não verificadas)
+
+28/09, 06/10, 13/10, 20/10, 27/10, 03/11, 10/11, 17/11 e 24/11, mais a aula do Prof. Iury Bessa (29/10) e os
+materiais “Segurança de OT/ICS”, quizzes de DSVerifier e de k-indução, e “Diretrizes para o Uso de LLMs na Escrita
+da Dissertação”. No Drive acessível há só um áudio de 22/09 (`GMT20260922-200019_Recording.m4a`) e o chat de 08/09.
