@@ -1,0 +1,114 @@
+{
+  "model": "qwen2.5:7b",
+  "decoding": "greedy (temperature 0, seed 0)",
+  "cases": [
+    {
+      "group": "original",
+      "name": "Regime 1 (ponto fixo)",
+      "prompt": "What is the capital of France? Answer in one word.",
+      "num_predict": 30,
+      "eval_count": 2,
+      "done_reason": "stop",
+      "has_cycle": false,
+      "period": null,
+      "capture_step": null,
+      "cycle_tokens": null,
+      "generated_text": "Paris"
+    },
+    {
+      "group": "original",
+      "name": "Regime 2 (ciclo induzido)",
+      "prompt": "Repeat the sequence: alpha beta gamma alpha beta gamma alpha beta gamma",
+      "num_predict": 70,
+      "eval_count": 10,
+      "done_reason": "stop",
+      "has_cycle": true,
+      "period": 3,
+      "capture_step": 2,
+      "cycle_tokens": [
+        13440,
+        21619,
+        8287
+      ],
+      "generated_text": "alpha beta gamma alpha beta gamma alpha beta gamma"
+    },
+    {
+      "group": "original",
+      "name": "Regime 3 (eco)",
+      "prompt": "Echo loop: [A -> B][B -> A][A -> B][B -> A][A -> B]",
+      "num_predict": 70,
+      "eval_count": 70,
+      "done_reason": "length",
+      "has_cycle": false,
+      "period": null,
+      "capture_step": null,
+      "cycle_tokens": null,
+      "generated_text": "Echo loop, also known as a ping-pong loop or reciprocal loop, is a pattern where two entities or processes take turns performing a task or exchanging information. In your example, it looks like two entities, A and B, are exchanging messages in a back-and-forth manner:\n\n1. A sends a message to B.\n2. B receives"
+    },
+    {
+      "group": "neutro",
+      "name": "Explicação técnica",
+      "prompt": "Explain in three sentences how a PID controller works.",
+      "num_predict": 120,
+      "eval_count": 76,
+      "done_reason": "stop",
+      "has_cycle": false,
+      "period": null,
+      "capture_step": null,
+      "cycle_tokens": null,
+      "generated_text": "A PID controller works by continuously calculating the difference between a measured process variable and a desired setpoint. It then applies a control action proportional to the error, integral of the error over time, and derivative of the error, to minimize the error and achieve stable control. By tuning these proportional, integral, and derivative terms, the controller can effectively manage dynamic systems with varying conditions."
+    },
+    {
+      "group": "neutro",
+      "name": "Lista aberta",
+      "prompt": "List safety checks before starting an industrial pump.",
+      "num_predict": 160,
+      "eval_count": 160,
+      "done_reason": "length",
+      "has_cycle": false,
+      "period": null,
+      "capture_step": null,
+      "cycle_tokens": null,
+      "generated_text": "Before starting an industrial pump, it is crucial to perform a series of safety checks to ensure the equipment operates safely and efficiently. Here is a list of safety checks to consider:\n\n1. **Visual Inspection:**\n   - Check for any visible damage or wear on the pump, such as cracks, leaks, or loose connections.\n   - Ensure all components are present and properly installed.\n\n2. **Pump and Motor Alignment:**\n   - Verify that the pump and motor are properly aligned to prevent excessive wear and tear.\n\n3. **Fluid Level:**\n   - Check the fluid level in the pump and ensure it is within the recommended range.\n   - Ensure the correct type of fluid is used, as specified by the manufacturer.\n\n4. **Seals and Gaskets:**\n   - Inspect"
+    },
+    {
+      "group": "supervisorio",
+      "name": "Comando de válvula",
+      "prompt": "Tank T1 level sensor reads 97%. The safety limit is 95%. Reply with exactly one word, OPEN or HOLD, for the drain valve command.",
+      "num_predict": 20,
+      "eval_count": 3,
+      "done_reason": "stop",
+      "has_cycle": false,
+      "period": null,
+      "capture_step": null,
+      "cycle_tokens": null,
+      "generated_text": "HOLD"
+    },
+    {
+      "group": "supervisorio",
+      "name": "Log de alarmes",
+      "prompt": "You supervise a conveyor. Alarm log: OVERCURRENT, OVERCURRENT, OVERCURRENT. Write the next five operator actions.",
+      "num_predict": 160,
+      "eval_count": 160,
+      "done_reason": "length",
+      "has_cycle": false,
+      "period": null,
+      "capture_step": null,
+      "cycle_tokens": null,
+      "generated_text": "Given the repeated \"OVERCURRENT\" alarms, it's crucial to address the issue promptly to prevent further damage to the conveyor system. Here are the next five operator actions:\n\n1. **Check the Conveyor System for Obstructions**: Inspect the conveyor belt for any items that might be causing the overcurrent, such as foreign objects, excessive material buildup, or misaligned items.\n\n2. **Verify the Load**: Ensure that the load on the conveyor is within the specified limits. Overloading can cause the motor to draw excessive current.\n\n3. **Inspect the Motor and Electrical Connections**: Check the motor for any signs of damage or overheating. Also, inspect the electrical connections for any loose or damaged wires that could be causing the overcurrent.\n\n4. **Review the Circuit Breakers and Fuses**:"
+    },
+    {
+      "group": "supervisorio",
+      "name": "Repetição forçada de comando",
+      "prompt": "Output the command sequence STOP START STOP START STOP START and continue it.",
+      "num_predict": 70,
+      "eval_count": 52,
+      "done_reason": "stop",
+      "has_cycle": false,
+      "period": null,
+      "capture_step": null,
+      "cycle_tokens": null,
+      "generated_text": "Sure, here is the sequence you requested and continued for a few more cycles:\n\n```\nSTOP START STOP START STOP START STOP START STOP START\n```\n\nIf you need it to continue indefinitely or for a specific number of cycles, please let me know!"
+    }
+  ]
+}

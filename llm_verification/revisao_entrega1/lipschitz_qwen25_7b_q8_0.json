@@ -1,0 +1,253 @@
+{
+  "model": "qwen2.5:7b-instruct-q8_0",
+  "gguf": "C:/Users/Administrador/.ollama/models/blobs/sha256-3603045b543e1c0dfb27f126a3642e7f805e480b84c4781e3d848ace971cba7a",
+  "prompt": "Tank T1 level sensor reads 97%. The safety limit is 95%. Reply with exactly one word, OPEN or HOLD, for the drain valve command.",
+  "n_tokens": 63,
+  "directions": 8,
+  "rel_step": 0.001,
+  "ollama_next_token": 39,
+  "ollama_response": "H",
+  "numpy_top5": [
+    39,
+    30933,
+    17542,
+    47887,
+    94629
+  ],
+  "numpy_argmax_matches_ollama": true,
+  "top_margin_logit": 4.680725488420773,
+  "declared_G_total_recomputed": 12.498630307562985,
+  "measured_e2e_lower_bound_max": 42.595276872965975,
+  "measured_e2e_lower_bound_mean": 21.224674211132516,
+  "measured_e2e_linf_lower_bound_max": 1399.5953208471362,
+  "measured_e2e_linf_lower_bound_mean": 535.7721167886037,
+  "logit_margin_shift_max": 0.022080731379940866,
+  "product_of_local_lower_bounds": 1425.6754786141573,
+  "layers": [
+    {
+      "layer": 0,
+      "local_lower_bound_max": 37.24731742462158,
+      "local_mean": 34.48660455505264,
+      "declared_layer_gain": 1.0138942782704752,
+      "e2e_lower_bound_max": 36.38545942561726,
+      "hidden_norm": 105.77538250696682
+    },
+    {
+      "layer": 1,
+      "local_lower_bound_max": 1.086829597320143,
+      "local_mean": 1.0741430318499672,
+      "declared_layer_gain": 1.0202189080899449,
+      "e2e_lower_bound_max": 78.58913925957553,
+      "hidden_norm": 167.52064908738598
+    },
+    {
+      "layer": 2,
+      "local_lower_bound_max": 1.0398254850348763,
+      "local_mean": 1.0366432159722634,
+      "declared_layer_gain": 1.0281278893190444,
+      "e2e_lower_bound_max": 151.1305519686858,
+      "hidden_norm": 235.75762417156895
+    },
+    {
+      "layer": 3,
+      "local_lower_bound_max": 14.668235356190864,
+      "local_mean": 4.922424051595884,
+      "declared_layer_gain": 1.0353522116601848,
+      "e2e_lower_bound_max": 2040.9214713546064,
+      "hidden_norm": 10453.461749931264
+    },
+    {
+      "layer": 4,
+      "local_lower_bound_max": 1.0383004023853108,
+      "local_mean": 1.0322256718213096,
+      "declared_layer_gain": 1.0361910455436114,
+      "e2e_lower_bound_max": 2076.428075721646,
+      "hidden_norm": 13045.217880009297
+    },
+    {
+      "layer": 5,
+      "local_lower_bound_max": 1.0144520344757797,
+      "local_mean": 1.002485268540483,
+      "declared_layer_gain": 1.044107658464262,
+      "e2e_lower_bound_max": 2082.371100241813,
+      "hidden_norm": 13244.162210203489
+    },
+    {
+      "layer": 6,
+      "local_lower_bound_max": 0.9892602665112149,
+      "local_mean": 0.9870639010315747,
+      "declared_layer_gain": 1.0294413968205585,
+      "e2e_lower_bound_max": 2089.803491990753,
+      "hidden_norm": 13415.153399757326
+    },
+    {
+      "layer": 7,
+      "local_lower_bound_max": 0.9568973109939654,
+      "local_mean": 0.95339368615926,
+      "declared_layer_gain": 1.030889945121349,
+      "e2e_lower_bound_max": 2086.413192236452,
+      "hidden_norm": 13521.222293953204
+    },
+    {
+      "layer": 8,
+      "local_lower_bound_max": 1.0384153154823395,
+      "local_mean": 1.0365498161451687,
+      "declared_layer_gain": 1.032949737675621,
+      "e2e_lower_bound_max": 2086.6796561900287,
+      "hidden_norm": 13596.548000037956
+    },
+    {
+      "layer": 9,
+      "local_lower_bound_max": 0.8400651871852614,
+      "local_mean": 0.8370022172547199,
+      "declared_layer_gain": 1.043529098417743,
+      "e2e_lower_bound_max": 2082.6787704192147,
+      "hidden_norm": 13806.05047132601
+    },
+    {
+      "layer": 10,
+      "local_lower_bound_max": 0.8901947248970798,
+      "local_mean": 0.8882693958343606,
+      "declared_layer_gain": 1.0357388023885765,
+      "e2e_lower_bound_max": 2081.2701559190923,
+      "hidden_norm": 13860.918722976836
+    },
+    {
+      "layer": 11,
+      "local_lower_bound_max": 0.9616227820429234,
+      "local_mean": 0.9589374275254607,
+      "declared_layer_gain": 1.036904481964718,
+      "e2e_lower_bound_max": 2075.581182351698,
+      "hidden_norm": 14143.281788169337
+    },
+    {
+      "layer": 12,
+      "local_lower_bound_max": 0.9441595909991684,
+      "local_mean": 0.9419774427138481,
+      "declared_layer_gain": 1.0386189756332898,
+      "e2e_lower_bound_max": 2075.3856420237153,
+      "hidden_norm": 14304.5083613758
+    },
+    {
+      "layer": 13,
+      "local_lower_bound_max": 0.9666089922652986,
+      "local_mean": 0.9646544623012274,
+      "declared_layer_gain": 1.0400829736739978,
+      "e2e_lower_bound_max": 2073.8404585594335,
+      "hidden_norm": 14362.217486885766
+    },
+    {
+      "layer": 14,
+      "local_lower_bound_max": 0.9572011899531023,
+      "local_mean": 0.9527168343662681,
+      "declared_layer_gain": 1.0423497685080552,
+      "e2e_lower_bound_max": 2072.392042153054,
+      "hidden_norm": 14381.240575552552
+    },
+    {
+      "layer": 15,
+      "local_lower_bound_max": 0.9840183882554405,
+      "local_mean": 0.9825679321496864,
+      "declared_layer_gain": 1.0389749185182153,
+      "e2e_lower_bound_max": 2070.8018516049756,
+      "hidden_norm": 14413.906073880213
+    },
+    {
+      "layer": 16,
+      "local_lower_bound_max": 1.0040430337965787,
+      "local_mean": 1.0009935100180467,
+      "declared_layer_gain": 1.044206013513862,
+      "e2e_lower_bound_max": 2069.0403105896844,
+      "hidden_norm": 14422.936858936628
+    },
+    {
+      "layer": 17,
+      "local_lower_bound_max": 1.015739721984396,
+      "local_mean": 1.012878229782074,
+      "declared_layer_gain": 1.0456842338965673,
+      "e2e_lower_bound_max": 2067.443972716241,
+      "hidden_norm": 14419.34808256252
+    },
+    {
+      "layer": 18,
+      "local_lower_bound_max": 0.9860806572385284,
+      "local_mean": 0.9838161835482696,
+      "declared_layer_gain": 1.045012974374861,
+      "e2e_lower_bound_max": 2066.4456405020646,
+      "hidden_norm": 14408.447799634081
+    },
+    {
+      "layer": 19,
+      "local_lower_bound_max": 1.043133361115091,
+      "local_mean": 1.0395931334330122,
+      "declared_layer_gain": 1.0479407421006597,
+      "e2e_lower_bound_max": 2067.814736499711,
+      "hidden_norm": 14403.216609330755
+    },
+    {
+      "layer": 20,
+      "local_lower_bound_max": 1.0959811699889033,
+      "local_mean": 1.0939830185444888,
+      "declared_layer_gain": 1.0492147104822964,
+      "e2e_lower_bound_max": 2072.4507698760135,
+      "hidden_norm": 14323.829205187842
+    },
+    {
+      "layer": 21,
+      "local_lower_bound_max": 1.105728503239687,
+      "local_mean": 1.1028602578398528,
+      "declared_layer_gain": 1.0513791669326435,
+      "e2e_lower_bound_max": 2075.5732983994176,
+      "hidden_norm": 14323.184233998882
+    },
+    {
+      "layer": 22,
+      "local_lower_bound_max": 1.1450991751253599,
+      "local_mean": 1.1433167768675985,
+      "declared_layer_gain": 1.0553580529393263,
+      "e2e_lower_bound_max": 2082.3451908245543,
+      "hidden_norm": 14311.691631717602
+    },
+    {
+      "layer": 23,
+      "local_lower_bound_max": 1.145733615423813,
+      "local_mean": 1.144586431596211,
+      "declared_layer_gain": 1.0581775610268649,
+      "e2e_lower_bound_max": 2087.6783482222595,
+      "hidden_norm": 14301.48337846605
+    },
+    {
+      "layer": 24,
+      "local_lower_bound_max": 1.1749590551087221,
+      "local_mean": 1.1723467724417813,
+      "declared_layer_gain": 1.0610930476337672,
+      "e2e_lower_bound_max": 2104.8395070944134,
+      "hidden_norm": 14228.111964417978
+    },
+    {
+      "layer": 25,
+      "local_lower_bound_max": 1.1800134989358306,
+      "local_mean": 1.1782931908521128,
+      "declared_layer_gain": 1.063971042200657,
+      "e2e_lower_bound_max": 1961.8152839765726,
+      "hidden_norm": 14033.927592335762
+    },
+    {
+      "layer": 26,
+      "local_lower_bound_max": 1.204251122405882,
+      "local_mean": 1.2017396488543017,
+      "declared_layer_gain": 1.0629819709341972,
+      "e2e_lower_bound_max": 888.3879965338402,
+      "hidden_norm": 5297.890341724203
+    },
+    {
+      "layer": 27,
+      "local_lower_bound_max": 1.2954682625414218,
+      "local_mean": 1.2805099416792478,
+      "declared_layer_gain": 1.0757130714574097,
+      "e2e_lower_bound_max": 1528.1115797571224,
+      "hidden_norm": 3687.4521022662716
+    }
+  ],
+  "seconds": 120.78958058357239
+}
