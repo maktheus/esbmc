@@ -48,7 +48,7 @@
 
 | Pendência | Situação | Como continuar |
 |---|---|---|
-| Clipagem pré-RMS (M2, M3, M9) no 27B | patch pronto e compilado no WSL desta máquina; testado no Nimble-9B (ver seção 6); falta medir no 27B | `pibic/weight_sanitizer_eval/CONTINUAR.md` |
+| Clipagem pré-RMS (M2, M3, M9) no 27B | patch compilado e validado no Nimble-9B; variantes M0/M1/M8 sendo copiadas da Jabil para o WSL (`/root/fws/m27`); `aguarda_e_roda_m239.sh` roda a medição ao fim da cópia e grava em `/root/fws/runs_m239` | copiar os logs para `results/jabil/m239/` e rodar `analyze_jabil.py` |
 | Máquina Jabil (27B real) | `ssh msuchoa_local@<IP>`; IP muda (era 10.56.36.72, depois .64); caiu em 01/12 10h58 | confira a chave ED25519 `SHA256:GTPlnhEz…` antes de aceitar IP novo |
 | Escudo em malha fechada (k-indução) | **feito** (limiar seguro 935) | `pibic/escudo_supervisor/README.md` |
 | Cota mais justa que intervalos (CROWN) | não feito | — |
@@ -60,7 +60,11 @@
 Script: `pibic/weight_sanitizer_eval/gpu/jabil/teste_clip_nimble.sh`. Resultado: patch desligado dá KL 0 (não altera o modelo); τ = 16 em 8 pontos piora a perplexidade em 1,01%;
 τ = 1 piora 68% (controle). Logs em `pibic/weight_sanitizer_eval/results/clip_nimble/`; detalhes em `CONTINUAR.md`.
 
-## 7. Armadilhas conhecidas
+## 7. Apresentação: passos por clique
+
+Os slides 10, 11, 13 e 15 têm etapas (`data-step`): seta/clique revela a próxima antes de mudar de slide. O roteiro marca *(clique)*.
+
+## 8. Armadilhas conhecidas
 
 - Logs do PowerShell 5 saem em UTF-16 e com “±” corrompido (`analyze_jabil.py` trata).
 - Tarefa agendada na Jabil não lê a pasta do Administrador (copiar o GGUF; usar o Python do WindowsApps).

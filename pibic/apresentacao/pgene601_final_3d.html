@@ -102,13 +102,13 @@ svg text{font-family:var(--mono);fill:var(--mute)}
 .swap{position:relative;display:inline-block;min-width:3.2em}
 .swap span{position:absolute;left:0;top:0}
 .swap .a{animation:none}.swap .b{opacity:0}
-.s.on .swap .a{animation:sai .5s 1.4s forwards}.s.on .swap .b{animation:entra .5s 1.6s forwards}
+
 @keyframes sai{to{opacity:0;transform:translateY(-8px)}}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .verd{display:inline-block;min-width:5em;position:relative}
 .verd span{position:absolute;left:0;top:0}
 .verd .b{opacity:0}
-.s.on .verd .a{animation:sai .5s 2.1s forwards}.s.on .verd .b{animation:entra .5s 2.3s forwards}
+
 /* resultado 27B: gráfico de intervalos */
 .ci g{opacity:0}
 .s.on .ci g{animation:aparece .6s forwards}
@@ -150,6 +150,53 @@ svg text{font-family:var(--mono);fill:var(--mute)}
 .nd.ok{border-color:rgba(62,224,166,.6);color:var(--ok)}
 .s.on .laco .nd{animation:aparece .45s both}
 .s.on .laco .nd:nth-child(3){animation-delay:.2s}.s.on .laco .nd:nth-child(5){animation-delay:.4s}.s.on .laco .nd:nth-child(7){animation-delay:.6s}.s.on .laco .nd:nth-child(9){animation-delay:.8s}.s.on .laco .nd:nth-child(11){animation-delay:1s}
+/* passos por clique dentro do slide */
+[data-step]{opacity:0;transform:translate3d(0,22px,60px) rotateX(-14deg);transition:opacity .6s,transform .8s cubic-bezier(.2,.9,.2,1)}
+[data-step].shown{opacity:1;transform:none}
+/* slide 10: equação em 3D */
+.eq3d{perspective:900px;text-align:center}
+.eqline{font-family:var(--mono);font-size:2.1em;color:var(--ink);margin:.2em 0;transform:rotateX(14deg);transform-style:preserve-3d}
+.eqline .tk{display:inline-block;transition:all .8s}
+.s.on .eqline .tk{animation:tkin .7s both}
+.s.on .eqline .tk:nth-child(2){animation-delay:.1s}.s.on .eqline .tk:nth-child(3){animation-delay:.2s}.s.on .eqline .tk:nth-child(4){animation-delay:.3s}.s.on .eqline .tk:nth-child(5){animation-delay:.4s}.s.on .eqline .tk:nth-child(6){animation-delay:.5s}.s.on .eqline .tk:nth-child(7){animation-delay:.6s}
+@keyframes tkin{from{opacity:0;transform:translateZ(120px) rotateY(60deg)}}
+.zt{color:var(--met);font-weight:700}.gt{color:var(--pend);font-weight:700}
+.tags2{display:flex;justify-content:center;gap:1.5em;margin-top:.3em}
+.tags2 span{font-family:var(--mono);font-size:.8em;padding:.3em .7em;border-radius:8px}
+.tz{border:1px solid var(--met);color:var(--met)}.tgm{border:1px solid var(--pend);color:var(--pend)}
+.shown .tz,.shown .tgm{animation:pulse3 2s infinite}
+@keyframes pulse3{50%{box-shadow:0 0 18px currentColor}}
+.s.on .eqline:has(~ .tags2.shown) .gt{transform:translateZ(60px) scale(1.25)}
+.flipin{transform:rotateY(-70deg) translateZ(-80px)}
+.flipin.shown{transform:none}
+.qecards{display:flex;flex-direction:column;gap:.4em;perspective:800px}
+.qc{border:1px solid var(--line);border-radius:9px;padding:.35em .7em;opacity:0;transform:rotateX(80deg)}
+.shown .qc{animation:qcin .7s forwards;animation-delay:calc(.35s + var(--d)*.25s)}
+@keyframes qcin{to{opacity:1;transform:none}}
+/* a troca do valor acontece quando o passo aparece */
+.swap .a,.verd .a{opacity:1}
+.shown .swap .a{animation:sai .5s .5s forwards}.shown .swap .b{animation:entra .5s .7s forwards}
+.shown .verd .a{animation:sai .5s 1.1s forwards}.shown .verd .b{animation:entra .5s 1.3s forwards}
+/* slide 11: campo de pontos */
+.campo{display:grid;grid-template-columns:repeat(40,1fr);gap:3px;width:15em;flex:none;perspective:600px;transform:rotateX(35deg) rotateZ(-8deg)}
+.campo i{display:block;aspect-ratio:1;border-radius:50%;background:rgba(111,168,255,.35)}
+.campo i.hot{background:var(--pend);box-shadow:0 0 10px var(--pend)}
+.s.on .campo i.hot{animation:acende 1.4s .8s both}
+@keyframes acende{from{background:rgba(111,168,255,.35);box-shadow:none;transform:scale(1)}60%{transform:scale(2.2)}to{transform:scale(1.4)}}
+/* troca de valor sem sobreposição */
+.swap,.verd{display:inline-grid;min-width:0;position:static}
+.swap span,.verd span{grid-area:1/1;position:static}
+/* slide 13: tanques */
+.tanques svg{max-height:11.5em}
+.tanques{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
+.tq-wrap{text-align:center}
+.agua{transform-box:view-box}
+.shown .a1000{animation:nivel1000 4.5s steps(1,end) infinite}
+.shown .a935{animation:nivel935 4.5s steps(1,end) infinite}
+@keyframes nivel1000{0%{transform:translateY(75px)}11%{transform:translateY(55px)}22%{transform:translateY(35px)}33%{transform:translateY(15px)}44%{transform:translateY(35px)}55%{transform:translateY(55px)}66%{transform:translateY(75px)}77%{transform:translateY(95px)}88%,100%{transform:translateY(115px)}}
+@keyframes nivel935{0%{transform:translateY(140px)}11%{transform:translateY(120px)}22%{transform:translateY(100px)}33%{transform:translateY(80px)}44%{transform:translateY(100px)}55%{transform:translateY(120px)}66%{transform:translateY(140px)}77%{transform:translateY(160px)}88%,100%{transform:translateY(180px)}}
+.pico1,.pico2{opacity:0}
+.shown .pico1,.shown .pico2{animation:aparece .5s 1.6s forwards}
 /* pipelines por entrega */
 .lanes{display:flex;flex-direction:column;gap:.55em}
 .lane{display:grid;grid-template-columns:11em 1fr;gap:.8em;align-items:center}
@@ -397,32 +444,31 @@ G_total    = Π_l layer_gain · mean(γ_out)</div>
 
 <!-- 9 erro 4: UNSAT por construção -->
 <section class="s">
-  <p class="tag k-err" data-i="1">Revisão 4 · correção dos pesos · o que as provas garantiam</p>
-  <h2 data-i="2">A prova só olhava o próprio valor trocado</h2>
-  <div class="row" style="flex:1;align-items:stretch">
-    <div class="card" data-i="3" style="flex:1.15">
-      <p class="lbl">A PROVA, COMO ESTAVA NO CÓDIGO DO SANITIZADOR</p>
-      <p class="formula">existe <span class="zz">z</span> &gt; 0 tal que <span class="gg">γ</span> · <span class="zz">z</span> = 0 ?</p>
-      <div class="row" style="flex:none;gap:.6em">
-        <div class="mini"><span class="zz">z</span><p>variável livre: o Z3 escolhe qualquer valor</p></div>
-        <div class="mini"><span class="gg">γ</span><p>o único número que vem do modelo: o peso trocado</p></div>
-      </div>
-      <p class="formula" style="font-size:1.25em">γ = <span class="swap"><span class="a k-err">0</span><span class="b k-ok">0,125</span></span> ⇒ <span class="verd"><span class="a hl">SAT (z = 1)</span><span class="b k-ok">UNSAT</span></span></p>
-      <p>Daria UNSAT com qualquer γ diferente de zero, em qualquer modelo.</p>
-    </div>
-    <div class="qe" data-i="4">
-      <span class="lbl">o Z3 elimina o z</span>
-      <span class="seta">➜</span>
-      <span class="lbl">(eliminação de quantificadores)</span>
-    </div>
-    <div class="col" data-i="5" style="flex:1">
-      <p class="lbl">O QUE SOBRA DE CADA PROVA</p>
-      <div class="card"><p class="lbl">PESOS NULOS</p><p class="formula" style="font-size:1.2em">falha ⇔ γ = 0</p></div>
-      <div class="card"><p class="lbl">SINAIS NEGATIVOS</p><p class="formula" style="font-size:1.2em">falha ⇔ w &lt; 0</p></div>
-      <div class="card"><p class="lbl">DECAIMENTO</p><p class="formula" style="font-size:1.2em">falha ⇔ A &lt; −95,9</p></div>
+  <p class="tag k-err" data-i="1">Revisão 3 · correção dos pesos · o que as provas realmente garantiam</p>
+  <h2 data-i="2">A prova dependia só do valor trocado, e não do modelo</h2>
+  <div class="eq3d" data-i="3">
+    <p class="eqline"><span class="tk">existe</span> <span class="tk zt">z</span> <span class="tk">&gt; 0 tal que</span> <span class="tk gt">γ</span> <span class="tk">·</span> <span class="tk zt">z</span> <span class="tk">= 0 ?</span></p>
+    <div class="tags2" data-step>
+      <span class="tz">z · o Z3 escolhe qualquer valor</span>
+      <span class="tgm">γ · único número que vem do modelo (o peso trocado)</span>
     </div>
   </div>
-  <p data-i="6">“A prova falha” significa apenas “o valor ainda é o antigo”. O UNSAT depois da troca é garantido de antemão e não diz nada sobre o comportamento do modelo. Resultado de <span class="mono">fws/z3_certs.py</span>.</p>
+  <div class="row" style="flex:1;align-items:stretch">
+    <div class="card flipin" data-step style="flex:1">
+      <p class="lbl">TROCANDO O PESO</p>
+      <p class="formula" style="font-size:2em">γ = <span class="swap"><span class="a k-err">0</span><span class="b k-ok">0,125</span></span> ⇒ <span class="verd"><span class="a hl">SAT</span><span class="b k-ok">UNSAT</span></span></p>
+      <p><b>Por quê:</b> 0,125 · z só dá zero se z = 0, mas a pergunta exige z &gt; 0. Logo é impossível, e vale para <b>qualquer γ diferente de zero</b>, em qualquer modelo.</p>
+    </div>
+    <div class="card flipin" data-step style="flex:1.1">
+      <p class="lbl">O Z3 ELIMINA O z E SOBRA A CONDIÇÃO</p>
+      <div class="qecards">
+        <div class="qc" style="--d:0"><p class="lbl">pesos nulos</p><p class="formula" style="font-size:1.15em">falha ⇔ γ = 0</p></div>
+        <div class="qc" style="--d:1"><p class="lbl">sinais negativos</p><p class="formula" style="font-size:1.15em">falha ⇔ w &lt; 0</p></div>
+        <div class="qc" style="--d:2"><p class="lbl">decaimento</p><p class="formula" style="font-size:1.15em">falha ⇔ A &lt; −95,9</p></div>
+      </div>
+      <p style="margin-top:.4em">“A prova falha” significa apenas “o valor ainda é o antigo”. O UNSAT depois da troca estava garantido de antemão.</p>
+    </div>
+  </div>
 </section>
 
 <!-- 10 resultado entrega IV -->
@@ -430,11 +476,12 @@ G_total    = Π_l layer_gain · mean(γ_out)</div>
   <p class="tag" data-i="1">Resultado · Q2 · correções medidas no Qwen 3.8 27B</p>
   <h2 data-i="2">Trocar 8 dos 27 bilhões de números muda o modelo?</h2>
   <div class="row" style="flex:none;align-items:center" data-i="3">
-    <div class="card" style="flex:none;min-width:13em;text-align:center"><p class="big8">8</p><p class="lbl">números trocados</p></div>
+    <div class="campo" id="campo" aria-label="Campo de pontos representando os pesos do modelo; 8 pontos acendem"></div>
+    <div class="card" style="flex:none;min-width:11em;text-align:center"><p class="big8">8</p><p class="lbl">números trocados</p></div>
     <div class="card" style="flex:none;min-width:17em;text-align:center"><p class="big8" style="font-size:2.2em">27.320.697.856</p><p class="lbl">números do modelo</p></div>
     <p style="flex:1">Para cada correção foi gerada uma cópia do modelo com só aqueles valores trocados, e cada cópia foi comparada com o original. O <b>controle</b> é o original contra ele mesmo: mostra o ruído da própria medição (deu zero).</p>
   </div>
-  <div class="card" data-i="4" style="flex:none">
+  <div class="card" data-step style="flex:none">
     <p class="lbl">PERPLEXIDADE (quanto o modelo erra ao prever um texto real) · variação contra o original, com intervalo de 95%</p>
     <svg class="ci" viewBox="0 0 720 168" width="100%" role="img" aria-label="Intervalos de confiança da variação de perplexidade: controle perto de zero; pesos nulos e todas as correções +0,16 a +0,17 com intervalo fora do zero; sinais e decaimento com intervalo cruzando o zero; margem de aceite em +1%">
       <line x1="230" y1="8" x2="230" y2="150" stroke="#93A0BE"/><text x="222" y="164" font-size="11">0</text>
@@ -447,7 +494,7 @@ G_total    = Π_l layer_gain · mean(γ_out)</div>
     </svg>
     <p style="font-size:.82em">Laranja: piora pequena (+0,16%) mas real, porque o intervalo não cruza o zero. Verde: sem efeito. Acurácia em 1.200 perguntas de múltipla escolha: nenhuma diferença.</p>
   </div>
-  <div class="row" data-i="5" style="flex:none">
+  <div class="row" data-step style="flex:none">
     <div class="card"><p class="lbl">OS 4 PROMPTS ORIGINAIS</p><p>cópias corrigidas respondem igual ao original</p></div>
     <div class="card err"><p class="lbl">CORREÇÃO DO TEMPLATE</p><p>quebra o template; o servidor não sobe</p></div>
     <div class="card ok"><p class="lbl">O QUE CONSERTA AS RESPOSTAS VAZIAS</p><p>desligar o modo de raciocínio na chamada: o modelo gastava o limite de tokens “pensando”</p></div>
@@ -492,12 +539,40 @@ G_total    = Π_l layer_gain · mean(γ_out)</div>
         </div>
         <p style="margin-top:.4em"><b>Propriedade:</b> o nível nunca passa de 1000, em nenhum passo, para qualquer sequência de respostas do LLM.</p>
       </div>
-      <div class="card" data-i="4">
+      <div class="card" data-step>
         <p class="lbl">POR QUE A MARGEM É 65</p>
         <p>depois que o escudo decide, o nível ainda sobe: <b>5</b> (ruído do sensor) + <b>3 passos × 20</b> (sensor + válvula) = <b>65</b>. Limiar seguro máximo: 1000 − 65 = <b>935</b>. O ESBMC chegou a esse número sozinho.</p>
       </div>
     </div>
-    <div class="card" data-i="5" style="flex:1">
+    <div class="col" style="flex:1">
+      <div class="tanques" data-step>
+        <div class="tq-wrap">
+          <p class="lbl k-err">ESCUDO QUE REAGE NO LIMITE (1000)</p>
+          <svg viewBox="0 0 200 270" width="100%" role="img" aria-label="Tanque com escudo no limite: o nível passa de 1000 e chega a 1065 antes de a válvula abrir">
+            <clipPath id="c1"><rect x="40" y="20" width="120" height="220" rx="6"/></clipPath>
+            <rect x="40" y="20" width="120" height="220" rx="6" fill="rgba(255,255,255,.03)" stroke="#93A0BE"/>
+            <rect x="40" y="20" width="120" height="100" fill="rgba(255,138,61,.10)" clip-path="url(#c1)"/>
+            <g clip-path="url(#c1)"><rect class="agua a1000" x="40" y="40" width="120" height="400" fill="url(#agua2)"/></g>
+            <line x1="30" y1="120" x2="170" y2="120" stroke="#FF8A3D" stroke-width="2"/><text x="172" y="124" font-size="10" style="fill:#FF8A3D">1000</text>
+            <text x="44" y="34" font-size="10" style="fill:#FF8A3D">transbordo</text>
+            <text class="pico1" x="60" y="262" font-size="12" style="fill:#FF8A3D">pico 1065 · FAILED</text>
+          </svg>
+        </div>
+        <div class="tq-wrap">
+          <p class="lbl k-ok">ESCUDO COM LIMIAR 935</p>
+          <svg viewBox="0 0 200 270" width="100%" role="img" aria-label="Tanque com limiar 935: o nível sobe até 1000 e volta quando a válvula abre">
+            <defs><linearGradient id="agua2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA8FF"/><stop offset="1" stop-color="#2F5FB8"/></linearGradient></defs>
+            <clipPath id="c2"><rect x="40" y="20" width="120" height="220" rx="6"/></clipPath>
+            <rect x="40" y="20" width="120" height="220" rx="6" fill="rgba(255,255,255,.03)" stroke="#93A0BE"/>
+            <g clip-path="url(#c2)"><rect class="agua a935" x="40" y="40" width="120" height="400" fill="url(#agua2)"/></g>
+            <line x1="30" y1="120" x2="170" y2="120" stroke="#FF8A3D" stroke-width="2"/><text x="172" y="124" font-size="10" style="fill:#FF8A3D">1000</text>
+            <line x1="30" y1="185" x2="170" y2="185" stroke="#3EE0A6" stroke-dasharray="5 4"/><text x="172" y="189" font-size="10" style="fill:#3EE0A6">935</text>
+            <text class="pico2" x="56" y="262" font-size="12" style="fill:#3EE0A6">pico 1000 · SUCCESSFUL</text>
+          </svg>
+        </div>
+        <p class="lbl" style="grid-column:1/-1;text-align:center">pior caso: vazão máxima, sensor lendo 5 abaixo, LLM sempre “manter”; a válvula abre 3 passos depois da decisão</p>
+      </div>
+    <div class="card" data-step style="flex:1">
       <p class="lbl">VEREDITO DO ESBMC 6.8 POR LIMIAR DO ESCUDO</p>
       <table>
         <tr><th>Escudo</th><th>ESBMC</th></tr>
@@ -509,6 +584,7 @@ G_total    = Π_l layer_gain · mean(γ_out)</div>
         <tr><td>limiar 900</td><td class="k-ok">SUCCESSFUL · k-indução, k = 4</td></tr>
       </table>
       <p style="font-size:.82em;margin-top:.5em">k-indução: prova que vale para qualquer número de passos, não só até um limite. Pior caso simulado (pior_caso.py): 935 chega a 1000; 940 chega a 1005.</p>
+    </div>
     </div>
   </div>
 </section>
@@ -536,10 +612,20 @@ G_total    = Π_l layer_gain · mean(γ_out)</div>
   <p class="tag" data-i="1">Retomando a pergunta</p>
   <p class="pergunta" data-i="2">É possível dar uma garantia formal sobre um modelo de linguagem, que não é determinístico, quando ele atua no controle de uma planta?</p>
   <div class="resp">
-    <div class="card err" data-i="3"><p class="lbl">NO NÍVEL DOS PESOS</p><h3 class="k-err">As medições indicam que não</h3><p>a cota declarada é superada (≥ 801× contra 12,5×); a cota válida não certifica mais de uma camada; as correções não alteram o comportamento do 27B</p></div>
-    <div class="card ok" data-i="4"><p class="lbl">NO NÍVEL DA PLANTA</p><h3 class="k-ok">Sim, verificando o laço fechado</h3><p>o ESBMC prova, por k-indução, que o laço fechado do tanque nunca transborda para qualquer resposta do modelo, e encontra o limiar seguro exato (935)</p></div>
+    <div class="card err" data-i="3"><p class="lbl">NO NÍVEL DOS PESOS</p><h3 class="k-err">As medições indicam que não</h3><p>a sensibilidade era subestimada; a garantia válida não passa de uma camada; as correções não mudaram o comportamento do 27B</p></div>
+    <div class="card ok" data-i="4"><p class="lbl">NO NÍVEL DA PLANTA</p><h3 class="k-ok">Sim, verificando o laço fechado</h3><p>o ESBMC prova por k-indução que o tanque nunca transborda, qualquer que seja a resposta do modelo, e encontra o limiar seguro (935)</p></div>
   </div>
-  <p class="tag" data-i="3" style="margin-top:1em">código e logs: github.com/maktheus/esbmc · branch revisao-professor-entregas-i-iv</p>
+  <div class="card" data-step style="flex:none">
+    <p class="lbl k-pend">EM ABERTO · CAMINHOS PARA VALIDAR O PRÓPRIO LLM COM O ESBMC</p>
+    <div class="row" style="flex:none;gap:.6em">
+      <div class="nd" style="flex:1">tratar o LLM como componente não confiável e certificar o envelope da planta (feito aqui)</div>
+      <div class="nd" style="flex:1">extrair do LLM uma política de decisão finita (tabela, árvore) e verificá-la no ESBMC</div>
+      <div class="nd" style="flex:1">verificar o código de integração: parser da resposta, template, protocolo com o CLP</div>
+      <div class="nd" style="flex:1">gerar o escudo a partir da especificação da planta e embarcá-lo junto ao controlador</div>
+    </div>
+    <p style="margin-top:.5em">Direção para a indústria: uma camada de segurança verificável entre o LLM e o chão de fábrica, com a prova feita sobre o processo e não sobre os pesos.</p>
+  </div>
+  <p class="tag" data-i="5" style="margin-top:.6em">código e logs: github.com/maktheus/esbmc · branch revisao-professor-entregas-i-iv · HANDOFF_REVISAO_PGENE601.md</p>
 </section>
 
 </div></div>
@@ -555,16 +641,18 @@ G_total    = Π_l layer_gain · mean(γ_out)</div>
  add('<span></span>');for(let l=0;l<65;l++)add(`<span class="lbl" style="font-size:.8em;text-align:center">${l%8===0?l:''}</span>`);
  m.insertAdjacentHTML('afterend','<p class="lbl" style="margin-top:.2em">azul = atenção completa · cinza = SSM (Gated DeltaNet) · escuro = bloco 64 (MTP) · contorno laranja = ssm_a encontrado · contorno verde = attn_k_norm encontrado</p>');
 })();
+(function(){const c=document.getElementById('campo');if(!c)return;const hot=[37,91,148,203,251,299,333,388];for(let i=0;i<400;i++)c.insertAdjacentHTML('beforeend',`<i class="${hot.includes(i)?'hot':''}"></i>`)})();
 const S=[...document.querySelectorAll('.s')];let cur=0;
-function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>{s.classList.toggle('on',i===cur);s.classList.toggle('past',i<cur)});
+function nxt(){const st=S[cur].querySelector('[data-step]:not(.shown)');if(st){st.classList.add('shown');return}go(cur+1)}
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S[cur].querySelectorAll('[data-step]').forEach(x=>x.classList.remove('shown'));S.forEach((s,i)=>{s.classList.toggle('on',i===cur);s.classList.toggle('past',i<cur)});
   document.getElementById('nm').textContent=String(cur+1).padStart(2,'0')+' / '+S.length;
   document.getElementById('br').style.width=((cur+1)/S.length*100)+'%';
   try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}
   if(window.morph)morph(cur)}
-document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1)});
-document.getElementById('nx').onclick=()=>go(cur+1);document.getElementById('pv').onclick=()=>go(cur-1);
-document.querySelector('.stage').addEventListener('click',e=>{if(!e.target.closest('.card,table,.code,.map,svg'))go(cur+(e.clientX<innerWidth/3?-1:1))});
-let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))});
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();nxt()}if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1)});
+document.getElementById('nx').onclick=()=>nxt();document.getElementById('pv').onclick=()=>go(cur-1);
+document.querySelector('.stage').addEventListener('click',e=>{if(!e.target.closest('.card,table,.code,.map,svg'))(e.clientX<innerWidth/3?go(cur-1):nxt())});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?nxt():go(cur-1))});
 
 /* cena 3D discreta: pontos que mudam de forma por slide, com a cor do papel do slide */
 (function(){if(!window.THREE)return;

@@ -78,43 +78,61 @@ estados. O arquivo do modelo mostra o contrário: dezesseis de atenção e quare
 compara as duas leituras, e os contornos marcam as camadas onde a própria auditoria encontrou cada tipo de
 parâmetro: todas estão no lugar oposto ao que o texto descrevia.
 
-**[10]** A terceira frente é a correção dos pesos, e aqui a questão é o que as provas garantem. A prova da correção
-dos pesos nulos pergunta se existe um número positivo que, multiplicado pelo peso, dê zero. Com o peso igual a zero,
-existe. Quando o peso é trocado por um oitavo, como aparece na tela, deixa de existir, e isso vale para qualquer
-modelo. Reescrevendo as três provas, cada uma se reduz a uma condição sobre o próprio valor trocado: a dos pesos
-nulos só falha se o valor for zero; a dos sinais, se for negativo; a do decaimento, abaixo de menos noventa e cinco.
-A prova confirma a troca, mas não diz nada sobre o comportamento, e por isso o passo seguinte foi medir.
+**[10]** *(três cliques neste slide)* A terceira revisão é sobre o que as provas da correção dos pesos realmente
+garantiam. Esta é a prova que estava no código para os pesos nulos: existe um zê positivo tal que gama vezes zê dê
+zero? *(clique)* Repare nas duas letras. O zê é uma variável livre, que o Z3 pode escolher à vontade. O gama é o
+único número que vem do modelo, e é justamente o peso que foi trocado. *(clique)* Com gama igual a zero, qualquer zê
+serve e a prova dá SAT. Quando trocamos gama por um oitavo, a resposta vira UNSAT, e o motivo é simples: um oitavo
+vezes zê só dá zero se zê for zero, mas a pergunta exige zê positivo. Isso vale para qualquer gama diferente de zero,
+em qualquer modelo. *(clique)* Para não ficar só no raciocínio, pedimos ao próprio Z3 que eliminasse o zê. O que sobra
+de cada prova é uma condição sobre o valor trocado: a dos pesos nulos só falha com gama igual a zero, a dos sinais só
+com peso negativo e a do decaimento só abaixo de menos noventa e cinco. Ou seja, o UNSAT depois da troca já estava
+garantido de antemão e não diz nada sobre o comportamento do modelo. Por isso fomos medir.
 
-**[11]** Essa medição foi feita no modelo real de vinte e sete bilhões. A primeira linha é o controle, o modelo
-comparado com ele mesmo, e mostra que a medição é estável. As demais são as correções: nenhuma muda a acurácia de
-forma detectável, e a dos pesos nulos, assim como a combinação de todas, aumenta um pouco a perplexidade, com o
-intervalo fora do zero. Nos prompts originais, as versões corrigidas responderam igual ao modelo original, que já
-recuperava o código atribuído a uma das correções. A correção do template não é aceita pelas regras do próprio
-template, e o servidor não carrega. O que resolveu as respostas vazias foi desligar o raciocínio na requisição. As
-propriedades que a auditoria encontrou existem nos pesos, mas não viram falhas de comportamento.
+**[11]** *(dois cliques)* A pergunta, então, é: trocar oito números num modelo de vinte e sete bilhões muda alguma
+coisa? Para cada correção geramos uma cópia do modelo com só aqueles valores trocados e comparamos com o original.
+Também rodamos um controle, o original contra ele mesmo, para saber o ruído da medição, e ele deu zero. *(clique)* O
+gráfico mostra a perplexidade, o quanto o modelo erra ao prever um texto real, com o intervalo de confiança de cada
+correção. A dos pesos nulos e a combinação de todas pioram um pouco, cerca de dezesseis centésimos por cento; estão em
+laranja porque o intervalo não cruza o zero, então o efeito é real, ainda que pequeno. As outras não mudam nada, e a
+acurácia em mil e duzentas perguntas de múltipla escolha ficou igual em todas. *(clique)* Nos quatro prompts
+originais, as cópias responderam igual ao original. A correção do template quebra o template e o servidor nem sobe.
+E o que de fato resolve as respostas vazias é desligar o modo de raciocínio na chamada, porque o modelo gastava o
+limite de tokens pensando.
 
-**[12]** Voltando ao tanque: o modelo erra onde importa? Nos trinta e três estados, o Qwen com prompt em texto livre
-manteve a válvula fechada em todos os quinze casos acima do limite, em quatro e em oito bits. Com o prompt
-estruturado, os erros caem para cinco e dois, e o Nimble não erra. Só trocar a quantização muda sete das trinta e
-três decisões. E o ciclo de repetição só aparece quando o prompt pede repetição. Ou seja, a falha acontece com a
-entrada normal, sem precisar de ataque.
+**[12]** No cenário do tanque, testamos duas formas de perguntar a mesma coisa. No texto livre, o prompt é direto: o
+sensor lê noventa e sete por cento, o limite é noventa e cinco, responda abrir ou manter. No formato de esquema, que é
+o formato em que o Nimble foi treinado, há uma instrução para classificar e responder só com a letra. Quatro e oito
+bits são o mesmo Qwen salvo com mais ou menos precisão. Com o texto livre, o Qwen mandou manter fechado nos quinze
+casos em que devia abrir, nas duas versões. Com o esquema, o erro cai para cinco e dois, e o Nimble acerta todos.
+Então o formato da pergunta pesa mais do que a quantização, e o modelo erra com entradas normais, sem nenhum ataque.
+Se ele erra assim, a garantia precisa vir de fora dele.
 
-**[13]** Se não dá para garantir o comportamento do modelo, dá para garantir o ponto em que o comando chega à
-válvula. É aí que entra o filtro do começo: seis linhas de C que, se o nível passa do limite, forçam a abertura e,
-caso contrário, repassam o que o modelo mandou. Na animação, o modelo manda manter fechado e o filtro transforma isso
-em abrir. O ESBMC prova as duas propriedades para qualquer nível, qualquer limite e qualquer resposta do modelo; sem
-o filtro, ele mostra o contraexemplo. Nos trinta e três estados, o transbordo vai a zero em todas as configurações.
-As aberturas desnecessárias abaixo do limite continuam, porque o filtro, por definição, não mexe nelas.
+**[13]** *(três cliques)* Foi isso que verificamos no ESBMC: o laço fechado do tanque, escrito em C. A cada passo, o
+verificador escolhe tudo o que é incerto: a vazão de entrada, o ruído do sensor e a resposta do modelo, que pode ser
+qualquer coisa. O sensor tem um passo de atraso e a válvula leva dois passos para abrir. A propriedade é: o nível
+nunca passa de mil. *(clique)* Os dois tanques mostram o pior caso. À esquerda, o escudo reage só quando a leitura
+passa do limite: por causa do atraso e do ruído, a válvula abre tarde e o nível chega a mil e sessenta e cinco. À
+direita, com limiar de novecentos e trinta e cinco, o nível sobe até mil e volta. *(clique)* A margem não foi chutada:
+depois da decisão, o nível ainda sobe cinco pelo ruído e mais três passos de vinte, sessenta e cinco no total.
+*(clique)* E foi o ESBMC que encontrou essa fronteira: sem escudo e com limiares de mil, novecentos e cinquenta e
+novecentos e quarenta, ele mostra o contraexemplo; com novecentos e trinta e cinco, a k-indução prova que o tanque
+nunca transborda, para qualquer número de passos.
 
-**[14]** Esses resultados têm limites. Usamos uma única placa de vídeo, com parte do modelo no processador, e o
-controle mostra que isso não afetou a medição. O crescimento medido é um limite inferior. A propagação de intervalos
-garante a conta em precisão dupla, e não a do servidor. E testamos um único cenário de planta. Os próximos passos
-saem desses limites: provar o tanque em malha fechada por indução no ESBMC, usar um método de cotas mais justo e
-medir a correção de recorte, que ficou pendente.
+**[14]** Esses resultados têm limites. A medição no modelo usou uma única placa de vídeo, e o controle mostra que isso
+não afetou os números. O crescimento medido é um limite inferior, a garantia por intervalos vale para a conta em
+precisão dupla e o tanque tem parâmetros ilustrativos. Os próximos passos vão nessa direção: usar a física de uma
+planta real e deixar o verificador sintetizar o limiar, usar um método de cotas mais justo e medir a correção de
+recorte, que ficou pendente.
 
-**[15]** Voltando à pergunta do começo: é possível dar uma garantia formal sobre um modelo de linguagem, que não é
-determinístico, quando ele atua no controle de uma planta? No nível dos pesos, as medições indicam que não: a
-sensibilidade era subestimada, a garantia válida não passa de uma camada e as correções não mudaram o
-comportamento. No nível da planta, sim: verificando com o ESBMC o filtro entre o modelo e a válvula, conseguimos uma
-prova que vale para qualquer resposta do modelo e que zerou o transbordo. O código e os registros estão no
-repositório. Obrigado.
+**[15]** *(um clique)* Voltando à pergunta do começo: é possível dar uma garantia formal sobre um modelo de
+linguagem, que não é determinístico, quando ele atua no controle de uma planta? No nível dos pesos, as medições
+indicam que não: a sensibilidade era subestimada, a garantia válida não passa de uma camada e as correções não
+mudaram o comportamento. No nível da planta, sim: verificando o laço fechado no ESBMC, provamos que o tanque nunca
+transborda, qualquer que seja a resposta do modelo, e o próprio verificador encontrou o limiar seguro. *(clique)* A
+pergunta, porém, continua aberta para o próprio modelo, e vejo alguns caminhos para levar o ESBMC até ele: tratar o
+LLM como um componente não confiável e certificar o envelope, como fizemos aqui; extrair do modelo uma política de
+decisão finita, como uma tabela ou uma árvore, e verificá-la; verificar o código que integra o modelo ao controlador;
+e gerar o escudo diretamente da especificação da planta. Para a indústria, a direção é uma camada de segurança
+verificável entre o LLM e o chão de fábrica, com a prova feita sobre o processo, e não sobre os pesos. O código e os
+registros estão no repositório. Obrigado.
