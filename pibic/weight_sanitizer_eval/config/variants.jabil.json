@@ -1,0 +1,64 @@
+{
+ "_FONTE": "variants.qwen38_27b.json sem M2/M3/M9 (clipagem pre-RMS exige alterar o kernel; ver KB-G05)",
+ "variants": {
+  "M0": {
+   "description": "Modelo original",
+   "patches": []
+  },
+  "M1": {
+   "description": "Apenas substituicao dos pesos nulos",
+   "patches": [
+    "P01_GAMMA",
+    "P01_GAMMA_K43",
+    "P01_GAMMA_Q59"
+   ]
+  },
+  "M4": {
+   "description": "Apenas PATCH-02",
+   "patches": [
+    "P02_SIGN",
+    "P02_SIGN_K47",
+    "P02_SIGN_K59"
+   ]
+  },
+  "M5": {
+   "description": "Apenas PATCH-03",
+   "patches": [
+    "P03_DECAY"
+   ]
+  },
+  "M6": {
+   "description": "Apenas PATCH-04 (template)",
+   "patches": [
+    "P04_TEMPLATE"
+   ],
+   "runtime": {
+    "llama_args": "--jinja --chat-template-file config/template_patched.jinja",
+    "_nota": "PATCH-04 como descrito (default('none')) faz o template lancar excecao em toda requisicao; ver gpu/jabil/render_template_test.out.json"
+   }
+  },
+  "M7": {
+   "description": "Original com raciocinio desligado por parametro de requisicao",
+   "patches": [],
+   "runtime": {
+    "think": false,
+    "template_kwargs": {
+     "enable_thinking": false
+    },
+    "_nota": "reasoning_effort='none' lanca excecao no template real (linha 48 so aceita xhigh/medium/low); enable_thinking=false e o desligamento suportado. Ver gpu/jabil/render_template_test.out.json"
+   }
+  },
+  "M8": {
+   "description": "Todos os patches de pesos",
+   "patches": [
+    "P01_GAMMA",
+    "P01_GAMMA_K43",
+    "P01_GAMMA_Q59",
+    "P02_SIGN",
+    "P02_SIGN_K47",
+    "P02_SIGN_K59",
+    "P03_DECAY"
+   ]
+  }
+ }
+}

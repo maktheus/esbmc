@@ -3,5 +3,6 @@ results/*
 !results/.gitkeep
 !results/z3_certificates.json
 !results/retention.json
+!results/jabil/
 *.gguf
 *.kld
