@@ -320,11 +320,11 @@ G_total    = Π_l layer_gain · mean(γ_out)</div>
 
 <!-- 7 erro 2: estado sintético + cota válida -->
 <section class="s">
-  <p class="tag k-err" data-i="1">Revisão 2 · estudo comparativo e certificação Qwen · estado de referência</p>
-  <h2 data-i="2">O ε* é calculado num vetor que o modelo nunca produz</h2>
+  <p class="tag k-err" data-i="1">Revisão 2 · estudo comparativo e análise dos Qwen maiores · ponto de partida da análise</p>
+  <h2 data-i="2">O raio de robustez partia de um estado que o modelo nunca produz</h2>
   <div class="vs">
     <div class="col" data-i="3">
-      <p class="lbl k-err">DECLARADO · verify_entire_qwen38_27b.py, l. 158–210</p>
+      <p class="lbl k-err">ANTES · estado artificial (verify_entire_qwen38_27b.py, l. 158–210)</p>
       <div class="code">np.random.seed(42)
 h0 = <span class="hl">w_safe/‖w_safe‖ + N(0, 0,008)</span>
 ε*_token = (logit_seguro − logit_token)
@@ -333,7 +333,7 @@ h0 = <span class="hl">w_safe/‖w_safe‖ + N(0, 0,008)</span>
 # sobre a mesma desigualdade linear</span></div>
     </div>
     <div class="col" data-i="4">
-      <p class="lbl k-ok">CORRIGIDO · ibp_certificado.py</p>
+      <p class="lbl k-ok">AGORA · estado real + propagação de intervalos (ibp_certificado.py)</p>
       <div class="code">h0 = forward(embeddings do prompt)   <span class="c"># estado real</span>
 [l,h] = h0 ± ε  nos tokens “9”,“7”
 propaga RMSNorm♯, QKV♯, RoPE♯, QK♯,
@@ -342,7 +342,7 @@ certifica se  min_j margem_inf &gt; 0</div>
     </div>
   </div>
   <div class="bars" data-i="5">
-    <div class="lbl">MAIOR ε CERTIFICADO POR IBP (bola L∞), escala log 10⁻¹² a 1</div>
+    <div class="lbl">MAIOR RAIO DE PERTURBAÇÃO COM O MESMO TOKEN GARANTIDO (escala log 10⁻¹² a 1)</div>
     <div class="bar"><span>só a cabeça de saída</span><i style="width:91.7%;background:var(--ok)"></i><span class="mono">1,1·10⁻¹</span></div>
     <div class="bar"><span>1 camada + cabeça</span><i style="width:25.4%;background:var(--pend);transition-delay:.2s"></i><span class="mono">3,5·10⁻⁹</span></div>
     <div class="bar"><span>≥ 2 camadas; rede inteira</span><i style="width:.6%;background:var(--err);transition-delay:.4s"></i><span class="mono">nenhum</span></div>
@@ -352,8 +352,8 @@ certifica se  min_j margem_inf &gt; 0</div>
 
 <!-- 8 erro 3: topologia -->
 <section class="s">
-  <p class="tag k-err" data-i="1">Revisão 3 · certificação Qwen · topologia do 27B</p>
-  <h2 data-i="2">Os blocos de atenção e de SSM estão trocados</h2>
+  <p class="tag k-err" data-i="1">Revisão 3 · análise dos Qwen maiores · arquitetura do 27B</p>
+  <h2 data-i="2">As camadas de atenção e de espaço de estados estavam trocadas</h2>
   <div class="map" data-i="3" id="map"></div>
   <div class="row" data-i="4">
     <div class="card err"><p class="lbl">DECLARADO NA CERTIFICAÇÃO QWEN</p><p>“49 atenção (ℓ ≢ 3 mod 4) + 16 Mamba-2/DeltaNet (ℓ ≡ 3 mod 4)”</p></div>
@@ -365,8 +365,8 @@ certifica se  min_j margem_inf &gt; 0</div>
 
 <!-- 9 erro 4: UNSAT por construção -->
 <section class="s">
-  <p class="tag k-err" data-i="1">Revisão 4 · sanitizador de pesos · alcance das provas</p>
-  <h2 data-i="2">Cada certificado reescreve a própria constante trocada</h2>
+  <p class="tag k-err" data-i="1">Revisão 4 · correção dos pesos · alcance das provas</p>
+  <h2 data-i="2">Cada prova só confirma o valor que foi trocado</h2>
   <div class="vs">
     <div class="code" data-i="3" style="font-size:.95em"><span class="c"># prova da 1ª correção (pesos nulos)</span>
 ∃ z &gt; 0 :  γ · z = 0
@@ -376,20 +376,20 @@ certifica se  min_j margem_inf &gt; 0</div>
 <span class="c"># UNSAT para qualquer γ ≠ 0:
 # nenhum outro peso do modelo entra na fórmula</span></div>
     <div data-i="4"><table>
-      <tr><th>Patch</th><th>Antes → depois</th><th>Eliminação de quantificadores: violação ⇔</th></tr>
-      <tr><td class="mono">PATCH-01</td><td>SAT → UNSAT</td><td class="mono">γ = 0</td></tr>
-      <tr><td class="mono">PATCH-02</td><td>SAT → UNSAT</td><td class="mono">w &lt; 0</td></tr>
-      <tr><td class="mono">PATCH-03</td><td>SAT → UNSAT</td><td class="mono">A &lt; −95,897 (Δt = 0,045, T = 16)</td></tr>
+      <tr><th>Correção</th><th>Antes → depois</th><th>Reescrita da prova: falha se e somente se</th></tr>
+      <tr><td>pesos nulos</td><td>SAT → UNSAT</td><td class="mono">γ = 0</td></tr>
+      <tr><td>sinais negativos</td><td>SAT → UNSAT</td><td class="mono">w &lt; 0</td></tr>
+      <tr><td>decaimento</td><td>SAT → UNSAT</td><td class="mono">A &lt; −95,897 (Δt = 0,045, T = 16)</td></tr>
     </table>
-    <p style="margin-top:.8em">Para o PATCH-03, qualquer A ≥ −95,9 satisfaz o certificado; −20 é uma escolha. Em fp16/bf16 a retenção original já é exatamente 0.</p></div>
+    <p style="margin-top:.8em">No decaimento, qualquer valor acima de −95,9 passaria na prova; −20 foi uma escolha. Em meia precisão, a memória original já era exatamente zero.</p></div>
   </div>
-  <p data-i="5">O certificado atesta a transformação aplicada, não o comportamento do modelo. Por isso o comportamento foi medido (próximo slide).</p>
+  <p data-i="5">A prova confirma a troca do valor, e não o comportamento do modelo. Por isso o comportamento foi medido no slide seguinte.</p>
 </section>
 
 <!-- 10 resultado entrega IV -->
 <section class="s">
-  <p class="tag" data-i="1">Resultado · Q2 · sanitizador no Qwen 3.8 27B</p>
-  <h2 data-i="2">Nenhum reparo de peso altera o comportamento de forma detectável</h2>
+  <p class="tag" data-i="1">Resultado · Q2 · correções medidas no Qwen 3.8 27B</p>
+  <h2 data-i="2">Nenhuma correção de peso muda o comportamento de forma detectável</h2>
   <div data-i="3" class="card" style="flex:none">
     <p class="lbl">ΔPPL CONTRA O ORIGINAL, IC95 (WikiText-2) · Δ acurácia em 1.200 itens à direita</p>
     <svg class="ci" viewBox="0 0 720 190" width="100%" role="img" aria-label="Intervalos de confiança do aumento de perplexidade: controle +0,04; pesos nulos +0,16 com intervalo de +0,02 a +0,31; sinais 0,00; decaimento +0,06; todos +0,17. Margem de aceite em +1%.">
@@ -404,16 +404,16 @@ certifica se  min_j margem_inf &gt; 0</div>
     </svg>
   </div>
   <div class="row" data-i="4">
-    <div class="card"><p class="lbl">PROMPTS DO SANITIZADOR (64 / 512 tokens)</p><p>M0: 1/4 · 3/4 corretas; M1, M4, M5, M8: mesmos vereditos; código ALFA-7749 recuperado já por M0</p></div>
-    <div class="card err"><p class="lbl">M6 · PATCH-04 (template)</p><p><span class="mono">default('none')</span> viola a linha 48 do Jinja; llama-server recusa o template</p></div>
-    <div class="card ok"><p class="lbl">M7 · enable_thinking=false</p><p>3/4 · 4/4 corretas; respostas vazias vinham do orçamento gasto em &lt;think&gt;</p></div>
+    <div class="card"><p class="lbl">PROMPTS ORIGINAIS (limite de 64 / 512 tokens)</p><p>original: 1/4 · 3/4 corretas; versões corrigidas: mesmas respostas; o original já recuperava o código ALFA-7749</p></div>
+    <div class="card err"><p class="lbl">CORREÇÃO DO TEMPLATE</p><p>o valor novo não é aceito pela regra da linha 48 do template; o servidor não carrega</p></div>
+    <div class="card ok"><p class="lbl">RACIOCÍNIO DESLIGADO NA REQUISIÇÃO</p><p>3/4 · 4/4 corretas; as respostas vazias vinham do limite de tokens gasto no raciocínio</p></div>
   </div>
 </section>
 
 <!-- 11 supervisor -->
 <section class="s">
-  <p class="tag" data-i="1">Resultado · Q1 · cenário do tanque, 33 estados (nível 90–100%, limite 95%)</p>
-  <h2 data-i="2">Transbordo ocorre no ponto nominal, sem perturbação</h2>
+  <p class="tag" data-i="1">Resultado · cenário do tanque · 33 estados (nível de 90% a 100%, limite 95%)</p>
+  <h2 data-i="2">O modelo erra com a entrada normal, sem nenhum ataque</h2>
   <div class="row" style="flex:1">
     <div class="bars" data-i="3" style="flex:1.2">
       <div class="lbl">HOLD COM NÍVEL &gt; 95% (15 estados)</div>
@@ -424,16 +424,16 @@ certifica se  min_j margem_inf &gt; 0</div>
       <div class="bar"><span>Nimble-9B · esquema</span><i style="width:.6%;background:var(--ok);transition-delay:.6s"></i><span class="mono">0/15</span></div>
     </div>
     <div class="col" data-i="4">
-      <div class="card"><p class="lbl">Q4 × Q8, MESMO MODELO</p><p>discordam em 7/33 estados no formato de esquema; a estimativa do estudo comparativo é idêntica nos dois (12,4986)</p></div>
-      <div class="card"><p class="lbl">CICLO DE REPETIÇÃO DO ESTUDO COMPARATIVO</p><p>gerado só pelo prompt “Repeat … alpha beta gamma”; termina em EOS após 10 tokens</p></div>
+      <div class="card"><p class="lbl">MESMO MODELO EM 4 E EM 8 BITS</p><p>decisões diferentes em 7 de 33 estados com o prompt estruturado, embora a fórmula do estudo comparativo dê o mesmo valor aos dois</p></div>
+      <div class="card"><p class="lbl">CICLO DE REPETIÇÃO</p><p>aparece só quando o prompt pede repetição (“alpha beta gamma”) e termina sozinho após 10 tokens</p></div>
     </div>
   </div>
 </section>
 
 <!-- 12 escudo -->
 <section class="s">
-  <p class="tag" data-i="1">Resultado · Q3 · escudo entre o LLM e a válvula</p>
-  <h2 data-i="2">Propriedade da planta provada para qualquer saída do LLM</h2>
+  <p class="tag" data-i="1">Resultado · Q3 · filtro entre o modelo e a válvula</p>
+  <h2 data-i="2">A propriedade da planta provada para qualquer resposta do modelo</h2>
   <div class="row" style="flex:1">
     <div class="col" style="flex:1">
       <div class="trav" data-i="3" role="img" aria-label="O LLM emite HOLD, o filtro converte em OPEN e o comando chega à válvula">
@@ -459,7 +459,7 @@ certifica se  min_j margem_inf &gt; 0</div>
       <div class="bar"><span>Qwen Q4 · esquema</span><i style="width:33.3%;background:var(--err);transition-delay:.15s"></i><span class="mono">5 → 0</span></div>
       <div class="bar"><span>Qwen Q8 · esquema</span><i style="width:13.3%;background:var(--err);transition-delay:.3s"></i><span class="mono">2 → 0</span></div>
       <div class="bar"><span>com escudo, todos</span><i style="width:.6%;background:var(--ok);transition-delay:.45s"></i><span class="mono">0/15</span></div>
-      <p style="margin-top:.6em">Aberturas desnecessárias abaixo do limite continuam (Qwen Q8 esquema: 5/18): P2 não as corrige por definição.</p>
+      <p style="margin-top:.6em">Aberturas desnecessárias abaixo do limite continuam (Qwen 8 bits, prompt estruturado: 5 de 18): o filtro não interfere nesses casos.</p>
     </div>
   </div>
 </section>
@@ -470,14 +470,14 @@ certifica se  min_j margem_inf &gt; 0</div>
   <h2 data-i="2">Limites dos resultados e próximos passos</h2>
   <div class="row" style="flex:1">
     <div class="col" data-i="3">
-      <div class="card"><p class="lbl">INTERNA</p><p>1 GPU, 13 camadas na CPU; controle M0×M0 com KL 0 e top-1 100%</p></div>
-      <div class="card"><p class="lbl">CONSTRUTO</p><p>amplificação medida é limite inferior (8 direções); IBP certifica float64, não o motor</p></div>
-      <div class="card"><p class="lbl">EXTERNA E CONCLUSÃO</p><p>um cenário, um 27B; sem C4/GSM8K/IFEval/RULER; resolução ΔPPL ≈ ±0,15%</p></div>
+      <div class="card"><p class="lbl">INTERNA</p><p>uma placa de vídeo, parte do modelo no processador; o controle do modelo contra ele mesmo deu diferença zero</p></div>
+      <div class="card"><p class="lbl">CONSTRUTO</p><p>o crescimento medido é um limite inferior; a propagação de intervalos certifica a conta em precisão dupla, não a do servidor</p></div>
+      <div class="card"><p class="lbl">EXTERNA E CONCLUSÃO</p><p>um cenário de planta e um modelo de 27B; diferenças de perplexidade menores que 0,15% não são detectáveis</p></div>
     </div>
     <div class="col" data-i="4">
-      <div class="card"><p class="lbl k-pend">MALHA FECHADA</p><p>modelo do tanque + LLM não determinístico + escudo; invariante por k-indução</p></div>
-      <div class="card"><p class="lbl k-pend">COTA LOCAL MAIS JUSTA</p><p>CROWN e partição do domínio; IBP é vácuo a partir de 2 camadas</p></div>
-      <div class="card"><p class="lbl k-pend">CLIPAGEM PRÉ-RMS (M2, M3, M9)</p><p>patch do llama.cpp pronto; medição pendente</p></div>
+      <div class="card"><p class="lbl k-pend">MALHA FECHADA</p><p>modelo do tanque + respostas arbitrárias do LLM + filtro, provado por indução no ESBMC</p></div>
+      <div class="card"><p class="lbl k-pend">COTA LOCAL MAIS JUSTA</p><p>métodos de relaxação linear (CROWN) no lugar de intervalos simples</p></div>
+      <div class="card"><p class="lbl k-pend">CORREÇÃO DE RECORTE (M2, M3, M9)</p><p>patch do llama.cpp pronto; medição pendente</p></div>
     </div>
   </div>
 </section>
