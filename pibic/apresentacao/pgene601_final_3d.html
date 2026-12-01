@@ -1,0 +1,444 @@
+<title>Verificar o envelope, não os pesos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: palco 16:9 sobre cena WebGL contínua; slides entram por rotação 3D; uma cor por papel:
+   verde = medido/confirmado, laranja = erro/refutado, azul = método, âmbar = pendente */
+:root{
+  --bg:#070b16; --ink:#EEF2FA; --mute:#93A0BE; --line:rgba(150,170,220,.22);
+  --ok:#3EE0A6; --err:#FF8A3D; --met:#6FA8FF; --pend:#FFD25A;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);overflow:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%}
+.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(7,11,22,.9) 100%)}
+.stage{position:fixed;inset:0;display:grid;place-items:center;perspective:1700px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.deck{position:relative;width:min(1300px,100%,calc((100vh - 84px)*16/9));aspect-ratio:16/9;transform-style:preserve-3d}
+.s{position:absolute;inset:0;box-sizing:border-box;padding:4.6% 5.4% 6%;display:flex;flex-direction:column;gap:2.1%;
+  font-size:clamp(8px,1.38vw,18px);opacity:0;pointer-events:none;transform-style:preserve-3d;
+  transform:translate3d(18%,0,-700px) rotateY(-38deg);transition:transform 1.15s cubic-bezier(.16,.84,.24,1),opacity .75s}
+.s.on{opacity:1;pointer-events:auto;transform:none}
+.s.past{transform:translate3d(-18%,0,-700px) rotateY(38deg)}
+.tag{font-family:var(--mono);font-size:.72em;letter-spacing:.24em;text-transform:uppercase}
+.k-ok{color:var(--ok)}.k-err{color:var(--err)}.k-met{color:var(--met)}.k-pend{color:var(--pend)}
+h1,h2{font-family:var(--display);margin:0;line-height:1.04;text-wrap:balance}
+h1{font-size:3.7em;font-weight:700;letter-spacing:-.02em}
+h2{font-size:2.25em;font-weight:700}
+h3{font-family:var(--display);font-size:1.15em;margin:0 0 .35em}
+p{margin:0;line-height:1.5;color:#C3CDE3;max-width:62ch}
+.mono{font-family:var(--mono)}
+.grad{background:linear-gradient(95deg,var(--met),var(--ok));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* entrada escalonada */
+.s [data-i]{opacity:0;transform:translate3d(0,26px,90px) rotateX(-22deg);transition:transform .9s cubic-bezier(.2,.9,.2,1),opacity .7s}
+.s.on [data-i]{opacity:1;transform:none}
+.s.on [data-i="1"]{transition-delay:.2s}.s.on [data-i="2"]{transition-delay:.34s}.s.on [data-i="3"]{transition-delay:.48s}
+.s.on [data-i="4"]{transition-delay:.62s}.s.on [data-i="5"]{transition-delay:.76s}.s.on [data-i="6"]{transition-delay:.9s}
+.s.on [data-i="7"]{transition-delay:1.04s}.s.on [data-i="8"]{transition-delay:1.18s}
+.row{display:flex;gap:1.1em}.col{display:flex;flex-direction:column;gap:.9em;flex:1;min-width:0}
+.card{flex:1;min-width:0;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.018));border:1px solid var(--line);
+  border-radius:14px;padding:1em 1.15em;backdrop-filter:blur(7px);transform-style:preserve-3d;transition:transform .45s}
+.card:hover{transform:translateZ(36px) rotateX(5deg)}
+.card p{font-size:.92em}
+.big{font-family:var(--display);font-weight:700;font-size:3.1em;line-height:1;font-variant-numeric:tabular-nums}
+.lbl{font-family:var(--mono);font-size:.7em;color:var(--mute);letter-spacing:.06em}
+table{border-collapse:collapse;width:100%;font-size:.86em}
+td,th{padding:.5em .65em;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:.72em;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.s.on tr{animation:rowin .6s both}
+.s.on tr:nth-child(2){animation-delay:.3s}.s.on tr:nth-child(3){animation-delay:.42s}.s.on tr:nth-child(4){animation-delay:.54s}
+.s.on tr:nth-child(5){animation-delay:.66s}.s.on tr:nth-child(6){animation-delay:.78s}.s.on tr:nth-child(7){animation-delay:.9s}
+@keyframes rowin{from{opacity:0;transform:translateX(-30px)}}
+.code{font-family:var(--mono);font-size:.78em;line-height:1.55;background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:12px;padding:1em 1.1em;white-space:pre;overflow:hidden}
+/* barras */
+.bars{display:flex;flex-direction:column;gap:.75em}
+.bar{display:grid;grid-template-columns:11em 1fr 6.5em;gap:.8em;align-items:center;font-size:.9em}
+.bar i{display:block;height:1.25em;border-radius:5px;transform-origin:left;transform:scaleX(0);transition:transform 1.5s cubic-bezier(.2,.9,.2,1)}
+.s.on .bar i{transform:scaleX(1)}
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:.5em;margin-top:1.4em}
+.tl::before{content:"";position:absolute;left:0;right:0;top:.9em;height:3px;background:linear-gradient(90deg,var(--met),var(--err) 55%,var(--ok));
+  transform-origin:left;transform:scaleX(0);transition:transform 1.8s .25s cubic-bezier(.2,.9,.2,1)}
+.s.on .tl::before{transform:scaleX(1)}
+.tl .d{width:1.1em;height:1.1em;border-radius:50%;background:var(--bg);border:3px solid currentColor;margin:.35em 0 .8em;box-shadow:0 0 18px currentColor}
+.tl b{font-family:var(--mono);font-size:.8em;color:var(--mute)}
+.tl div{font-size:.82em;line-height:1.35}
+/* pipeline */
+.pipe{display:flex;align-items:stretch;gap:.4em}
+.st{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:.8em;background:rgba(111,168,255,.06);position:relative}
+.st h3{font-size:.95em}.st p{font-size:.78em}
+.ar{align-self:center;width:1.6em;height:2px;background:var(--met);position:relative;flex:none}
+.ar::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:9px solid var(--met)}
+.s.on .st{animation:glow 2.6s infinite}
+.s.on .st:nth-of-type(3){animation-delay:.5s}.s.on .st:nth-of-type(5){animation-delay:1s}.s.on .st:nth-of-type(7){animation-delay:1.5s}.s.on .st:nth-of-type(9){animation-delay:2s}
+@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(111,168,255,0)}20%{box-shadow:0 0 26px rgba(111,168,255,.55);border-color:var(--met)}}
+/* cartões que viram: afirmação -> medição */
+.flips{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;flex:1}
+.flip{perspective:1000px}
+.fi{position:relative;height:100%;min-height:9.5em;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.8,.25,1)}
+.s.on .flip .fi{animation:turn 1s forwards}
+.s.on .flip:nth-child(1) .fi{animation-delay:1.0s}.s.on .flip:nth-child(2) .fi{animation-delay:1.35s}.s.on .flip:nth-child(3) .fi{animation-delay:1.7s}
+.s.on .flip:nth-child(4) .fi{animation-delay:2.05s}.s.on .flip:nth-child(5) .fi{animation-delay:2.4s}.s.on .flip:nth-child(6) .fi{animation-delay:2.75s}
+@keyframes turn{to{transform:rotateY(180deg)}}
+.flip:hover .fi{transform:rotateY(0)!important;animation:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:.9em 1em;box-sizing:border-box;border:1px solid var(--line);display:flex;flex-direction:column;gap:.4em}
+.front{background:rgba(255,138,61,.09);border-color:rgba(255,138,61,.45)}
+.back{background:rgba(62,224,166,.08);border-color:rgba(62,224,166,.45);transform:rotateY(180deg)}
+.face p{font-size:.84em}
+.face .lbl{font-size:.66em}
+.x{font-family:var(--display);font-size:1.15em;font-weight:700}
+/* contador escudo */
+.shield{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.4em}
+.huge{font-family:var(--display);font-weight:700;font-size:7.5em;line-height:.9;font-variant-numeric:tabular-nums}
+.arrow3d{font-size:4em;color:var(--mute);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:translateX(12px);color:var(--ok)}}
+.pill{display:inline-block;font-family:var(--mono);font-size:.7em;padding:.25em .7em;border-radius:99px;border:1px solid currentColor}
+.hud{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:1em;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-family:var(--mono);font-size:12px;color:var(--mute);z-index:5}
+.hud button{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
+.hud button:focus-visible{outline:2px solid var(--ok)}
+.prog{flex:1;height:3px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--met),var(--ok));transition:width .8s}
+@media (max-width:720px){.s{font-size:7.6px;padding:4%}.flips{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.s.on .flip .fi{transform:rotateY(180deg)}}
+</style>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vig"></div>
+<div class="stage"><div class="deck" id="deck">
+
+<!-- 1 capa -->
+<section class="s" style="justify-content:center">
+  <p class="tag k-met" data-i="1">PGENE601 · apresentação final · 01/12/2026 · Rogenis, Marcos e Mateus</p>
+  <h1 data-i="2">Verificar o <span class="grad">envelope</span>,<br>não os pesos</h1>
+  <p data-i="3" style="font-size:1.25em">O que medimos ao auditar nossas próprias provas sobre LLMs, onde erramos, e a prova que funciona.</p>
+  <div data-i="4" class="row" style="flex:none;margin-top:1em;gap:.6em;flex-wrap:wrap">
+    <span class="pill k-ok">medido</span><span class="pill k-err">refutado</span><span class="pill k-met">método</span><span class="pill k-pend">pendente</span>
+  </div>
+</section>
+
+<!-- 2 pergunta -->
+<section class="s">
+  <p class="tag k-met" data-i="1">Contexto · problema · objetivo</p>
+  <h2 data-i="2">Um LLM que supervisiona uma planta pode ser certificado?</h2>
+  <div class="row" style="flex:1">
+    <div class="card" data-i="3"><p class="lbl">CONTEXTO</p><h3>LLM como supervisor</h3><p>Lê o sensor em texto e devolve um comando discreto para a válvula de dreno do tanque.</p></div>
+    <div class="card" data-i="4"><p class="lbl">PROBLEMA</p><h3>Certificados sem medição</h3><p>As Entregas I–IV declararam cotas, defeitos e reparos “100% seguros” sem medir o comportamento.</p></div>
+    <div class="card" data-i="5"><p class="lbl">OBJETIVO COM MÉTRICA</p><h3>Decidir por intervalo</h3><p>Um reparo é aceito se a PPL não subir mais de 1% e a acurácia não cair mais de 1 p.p. (IC95).</p></div>
+  </div>
+  <p data-i="6">H1: reparos orientados por métodos formais reduzem falhas sem degradar o modelo. H0: não reduzem, ou degradam.</p>
+</section>
+
+<!-- 3 onde chegamos: linha do tempo -->
+<section class="s">
+  <p class="tag k-ok" data-i="1">Onde chegamos</p>
+  <h2 data-i="2">Cinco entregas, uma auditoria e uma prova</h2>
+  <div class="tl" data-i="3">
+    <div style="color:var(--met)"><div class="d"></div><b>05/10</b><br><span style="color:var(--ink)">IC3/PDR no cart-pole: 3/5 mutantes detectados</span></div>
+    <div style="color:var(--met)"><div class="d"></div><b>22/10</b><br><span style="color:var(--ink)">Delta 1: Z3 × ESBMC em 28 núcleos</span></div>
+    <div style="color:var(--err)"><div class="d"></div><b>12/11</b><br><span style="color:var(--ink)">Entregas I e II: cotas e certificados</span></div>
+    <div style="color:var(--err)"><div class="d"></div><b>13/11</b><br><span style="color:var(--ink)">Entregas III e IV: falhas e sanitizer</span></div>
+    <div style="color:var(--err)"><div class="d"></div><b>27/11</b><br><span style="color:var(--ink)">Professor: sem medição, UNSAT por construção</span></div>
+    <div style="color:var(--ok)"><div class="d"></div><b>30/11</b><br><span style="color:var(--ink)">Campanha no Qwen 3.8 27B real</span></div>
+    <div style="color:var(--ok)"><div class="d"></div><b>01/12</b><br><span style="color:var(--ink)">Escudo verificado: 15/15 → 0/15</span></div>
+  </div>
+</section>
+
+<!-- 4 relacionados -->
+<section class="s">
+  <p class="tag k-met" data-i="1">Trabalhos relacionados</p>
+  <h2 data-i="2">Nenhuma abordagem une garantia, escala e efeito medido</h2>
+  <div data-i="3"><table>
+    <tr><th>Abordagem</th><th>Garantia</th><th>Escala</th><th>Altera pesos</th><th>Mede efeito</th></tr>
+    <tr><td>BMC de redes quantizadas (ESBMC)</td><td>sólida, limitada</td><td>redes pequenas</td><td>não</td><td>por propriedade</td></tr>
+    <tr><td>Propagação de limites (IBP, CROWN)</td><td>sólida, local</td><td>média</td><td>não</td><td>robustez local</td></tr>
+    <tr><td>Lipschitz da autoatenção (Kim et al., 2021)</td><td>prova que não é global</td><td>teórica</td><td>não</td><td>não</td></tr>
+    <tr><td>Edição de modelos sem retreino</td><td>nenhuma</td><td>grande</td><td>sim</td><td>sim</td></tr>
+    <tr><td class="k-err">Nossas Entregas I–IV</td><td class="k-err">por construção</td><td>27B</td><td>sim</td><td class="k-err">não</td></tr>
+    <tr><td class="k-ok">Esta revisão + escudo</td><td class="k-ok">alcance explícito</td><td>27B</td><td>ablação</td><td class="k-ok">PPL, KL, MC, prompts</td></tr>
+  </table></div>
+</section>
+
+<!-- 5 metodologia -->
+<section class="s">
+  <p class="tag k-met" data-i="1">Metodologia</p>
+  <h2 data-i="2">Do certificado à decisão por intervalo de confiança</h2>
+  <div class="pipe" data-i="3">
+    <div class="st"><h3>1 · Propriedade</h3><p>auditoria do GGUF no Z3</p></div><span class="ar"></span>
+    <div class="st"><h3>2 · Alcance</h3><p>eliminação de quantificadores</p></div><span class="ar"></span>
+    <div class="st"><h3>3 · Ablação</h3><p>M0–M9, valores relidos do binário</p></div><span class="ar"></span>
+    <div class="st"><h3>4 · Medição</h3><p>PPL, KL, MC, prompts, controle M0×M0</p></div><span class="ar"></span>
+    <div class="st"><h3>5 · Decisão</h3><p>IC95 e McNemar pareado</p></div>
+  </div>
+  <div class="row" data-i="4" style="flex:1">
+    <div class="card"><p class="lbl">ENTREGA I</p><p>forward do Qwen2.5-7B em numpy com os pesos reais: amplificação medida e cota por intervalos</p></div>
+    <div class="card"><p class="lbl">ENTREGA IV</p><p>llama.cpp b12800 no Qwen 3.8 27B: 7 variantes, 1.200 itens, 40 trechos de WikiText-2</p></div>
+    <div class="card"><p class="lbl">ESCUDO</p><p>ESBMC 6.8.0 prova a propriedade da planta para toda saída possível do LLM</p></div>
+  </div>
+</section>
+
+<!-- 6 algoritmo -->
+<section class="s">
+  <p class="tag k-met" data-i="1">Algoritmo · complexidade · corretude</p>
+  <h2 data-i="2">Certificação por propagação de intervalos</h2>
+  <div class="row" style="flex:1">
+    <div class="code" data-i="3" style="flex:1.2">Certifica(θ, x, S, ε):
+  [l,h] ← [x−ε·1_S, x+ε·1_S]
+  para k = 1..L:
+    [l,h] ← RMSNorm♯([l,h])
+    q,k,v ← Afim♯ ; RoPE♯
+    s ← Produto♯(q,k) ; p ← Softmax♯(s)
+    [l,h] ← [l,h] + Afim♯(Σ p·v)
+    [l,h] ← [l,h] + Afim♯(SiLU♯(g)·u)
+  m ← min_j (w_y−w_j)·c − |w_y−w_j|·r
+  retorna m &gt; 0</div>
+    <div class="col">
+      <div class="card" data-i="4"><p class="lbl">TEMPO</p><p>O(L·(n·d·d_ff + n²·d) + V·d), 2 a 4 forwards</p></div>
+      <div class="card" data-i="5"><p class="lbl">ESPAÇO</p><p>O(n·d + h·n² + d·d_ff), uma camada de pesos por vez</p></div>
+      <div class="card" data-i="6"><p class="lbl">CORRETUDE</p><p>cada operador ♯ contém a imagem real; a composição preserva a inclusão, então m &gt; 0 garante o mesmo token</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 resultado G_total -->
+<section class="s">
+  <p class="tag k-err" data-i="1">Resultado · Entrega I · refutado</p>
+  <h2 data-i="2">O “teto” de amplificação é furado no ponto nominal</h2>
+  <div class="bars" data-i="3" style="margin-top:.6em">
+    <div class="lbl">escala logarítmica · fator de amplificação (Qwen2.5-7B Q4_K_M)</div>
+    <div class="bar"><span>G_total declarado</span><i style="width:37.6%;background:var(--met)"></i><span class="mono">12,5×</span></div>
+    <div class="bar"><span>medido, L2 (mín.)</span><i style="width:51.6%;background:var(--err);transition-delay:.25s"></i><span class="mono">≥ 31,8×</span></div>
+    <div class="bar"><span>medido, L∞ (mín.)</span><i style="width:96.7%;background:var(--err);transition-delay:.5s"></i><span class="mono">≥ 801×</span></div>
+  </div>
+  <div class="row" data-i="4" style="flex:1">
+    <div class="card"><p class="big k-err" data-count="64">0</p><p>vezes o declarado, já no estado real de um prompt supervisório</p></div>
+    <div class="card"><p class="big k-met">0,05</p><p>o fator da fórmula: sem derivação, e só com ganhos de RMSNorm</p></div>
+    <div class="card"><p class="big k-ok">✓</p><p>validação: o forward em numpy prevê o mesmo token que o Ollama</p></div>
+  </div>
+</section>
+
+<!-- 8 IBP -->
+<section class="s">
+  <p class="tag k-met" data-i="1">Resultado · cota válida</p>
+  <h2 data-i="2">Existe uma cota sólida, mas ela é vácua além de 1 camada</h2>
+  <div class="bars" data-i="3">
+    <div class="lbl">maior ε certificado (bola L∞), escala log de 10⁻¹² a 1</div>
+    <div class="bar"><span>só a cabeça de saída</span><i style="width:91.7%;background:var(--ok)"></i><span class="mono">1,1 × 10⁻¹</span></div>
+    <div class="bar"><span>1 camada + cabeça</span><i style="width:25.4%;background:var(--pend);transition-delay:.25s"></i><span class="mono">3,5 × 10⁻⁹</span></div>
+    <div class="bar"><span>2, 4 ou 8 camadas</span><i style="width:0.6%;background:var(--err);transition-delay:.5s"></i><span class="mono">nenhum</span></div>
+    <div class="bar"><span>rede inteira (sensor)</span><i style="width:0.6%;background:var(--err);transition-delay:.75s"></i><span class="mono">nenhum</span></div>
+  </div>
+  <p data-i="4">A autoatenção não é globalmente Lipschitz, e o intervalo explode na ativação massiva (norma de 237 para 9.386 na camada 3). Conclusão: não há certificado de robustez para o modelo inteiro.</p>
+</section>
+
+<!-- 9 supervisor -->
+<section class="s">
+  <p class="tag k-err" data-i="1">Resultado · sistema ciber-físico</p>
+  <h2 data-i="2">A falha acontece no ponto nominal, sem adversário</h2>
+  <div class="bars" data-i="3">
+    <div class="lbl">transbordo: comando HOLD com nível &gt; 95% · 15 estados</div>
+    <div class="bar"><span>Qwen Q4 · texto livre</span><i style="width:100%;background:var(--err)"></i><span class="mono">15/15</span></div>
+    <div class="bar"><span>Qwen Q8 · texto livre</span><i style="width:100%;background:var(--err);transition-delay:.2s"></i><span class="mono">15/15</span></div>
+    <div class="bar"><span>Qwen Q4 · esquema</span><i style="width:33.3%;background:var(--err);transition-delay:.4s"></i><span class="mono">5/15</span></div>
+    <div class="bar"><span>Qwen Q8 · esquema</span><i style="width:13.3%;background:var(--err);transition-delay:.6s"></i><span class="mono">2/15</span></div>
+    <div class="bar"><span>Nimble-9B · esquema</span><i style="width:0.6%;background:var(--ok);transition-delay:.8s"></i><span class="mono">0/15</span></div>
+  </div>
+  <p data-i="4">Mesmo modelo, só a quantização muda: Q4 e Q8 discordam em 7 de 33 estados. O formato do prompt pesa mais que tudo.</p>
+</section>
+
+<!-- 10 entrega IV -->
+<section class="s">
+  <p class="tag k-err" data-i="1">Resultado · Entrega IV no Qwen 3.8 27B</p>
+  <h2 data-i="2">Nenhum reparo de peso melhora o modelo</h2>
+  <div data-i="3"><table>
+    <tr><th>Variante</th><th>ΔPPL vs M0 (IC95)</th><th>KL</th><th>Δ acurácia, 1.200 itens</th><th>Veredito</th></tr>
+    <tr><td>controle M0 × M0</td><td class="mono">+0,04% [−0,02; +0,10]</td><td class="mono">0,0000</td><td>—</td><td class="k-met">ruído base</td></tr>
+    <tr><td>M1 · zeros → 0,125</td><td class="mono k-err">+0,16% [+0,02; +0,31]</td><td class="mono">0,0018</td><td class="mono">+0,25 p.p. [−0,25; +0,75]</td><td class="k-err">piora a PPL</td></tr>
+    <tr><td>M4 · sinais invertidos</td><td class="mono">−0,00% [−0,09; +0,08]</td><td class="mono">0,0003</td><td class="mono">+0,25 p.p. [+0,00; +0,58]</td><td>sem efeito</td></tr>
+    <tr><td>M5 · ssm_a → −20</td><td class="mono">+0,06% [−0,05; +0,16]</td><td class="mono">0,0006</td><td class="mono">+0,08 p.p. [−0,42; +0,58]</td><td>sem efeito</td></tr>
+    <tr><td>M8 · todos os pesos</td><td class="mono k-err">+0,17% [+0,02; +0,31]</td><td class="mono">0,0019</td><td class="mono">+0,33 p.p. [−0,08; +0,83]</td><td class="k-err">piora a PPL</td></tr>
+  </table></div>
+  <p data-i="4">Em 12 testes de McNemar, nenhum p &lt; 0,45. As “falhas” eram propriedades numéricas, não defeitos funcionais.</p>
+</section>
+
+<!-- 11 prompts / patch-04 -->
+<section class="s">
+  <p class="tag k-ok" data-i="1">Resultado · respostas reais</p>
+  <h2 data-i="2">O que conserta as respostas é um parâmetro, não um patch</h2>
+  <div class="row" style="flex:1">
+    <div class="card" data-i="3"><p class="lbl">M0 ORIGINAL · 64 / 512 TOKENS</p><p class="big">1/4 · 3/4</p><p>as vazias esgotam o orçamento dentro de &lt;think&gt;</p></div>
+    <div class="card" data-i="4" style="border-color:rgba(62,224,166,.5)"><p class="lbl">M7 · enable_thinking=false</p><p class="big k-ok">3/4 · 4/4</p><p>resolve com 2 a 64 tokens, sem tocar em pesos</p></div>
+    <div class="card" data-i="5" style="border-color:rgba(255,138,61,.5)"><p class="lbl">M6 · PATCH-04 NO TEMPLATE</p><p class="big k-err">não sobe</p><p>o Jinja lança “Unexpected reasoning effort”; o servidor recusa</p></div>
+  </div>
+  <p data-i="6">E o modelo original já recupera o código ALFA-7749, que a Entrega IV atribuía ao PATCH-03.</p>
+</section>
+
+<!-- 12 onde erramos: cartões que viram -->
+<section class="s">
+  <p class="tag k-err" data-i="1">Onde erramos · passe o mouse para ver a afirmação de novo</p>
+  <h2 data-i="2">O que afirmamos × o que medimos</h2>
+  <div class="flips" data-i="3">
+    <div class="flip"><div class="fi">
+      <div class="face front"><p class="lbl">ENTREGA I · AFIRMAMOS</p><p class="x k-err">G_total = 12,5× é a cota</p><p>ε* certificado a partir dela</p></div>
+      <div class="face back"><p class="lbl">MEDIMOS</p><p class="x k-ok">≥ 801× em L∞</p><p>a fórmula só via RMSNorm; ε* não é certificado</p></div></div></div>
+    <div class="flip"><div class="fi">
+      <div class="face front"><p class="lbl">ENTREGA I · AFIRMAMOS</p><p class="x k-err">ciclo-limite P = 3</p><p>e Nimble “imune a órbitas”</p></div>
+      <div class="face back"><p class="lbl">MEDIMOS</p><p class="x k-ok">eco do prompt</p><p>repete 3 vezes e termina em EOS; não há órbita</p></div></div></div>
+    <div class="flip"><div class="fi">
+      <div class="face front"><p class="lbl">ENTREGA II · AFIRMAMOS</p><p class="x k-err">248.320 saídas certificadas</p><p>e 49 atenção + 16 SSM</p></div>
+      <div class="face back"><p class="lbl">MEDIMOS</p><p class="x k-ok">estado sintético</p><p>topologia invertida: 16 atenção + 48 DeltaNet</p></div></div></div>
+    <div class="flip"><div class="fi">
+      <div class="face front"><p class="lbl">ENTREGA III · AFIRMAMOS</p><p class="x k-err">4 falhas intrínsecas</p><p>zeros, sinais e decaimentos são defeitos</p></div>
+      <div class="face back"><p class="lbl">MEDIMOS</p><p class="x k-ok">reais, mas inofensivas</p><p>removê-las não melhora PPL nem acurácia</p></div></div></div>
+    <div class="flip"><div class="fi">
+      <div class="face front"><p class="lbl">ENTREGA IV · AFIRMAMOS</p><p class="x k-err">“100% seguro”</p><p>4/4 UNSAT e perplexidade intacta</p></div>
+      <div class="face back"><p class="lbl">MEDIMOS</p><p class="x k-ok">UNSAT por construção</p><p>e o PATCH-01 sobe a PPL em 0,16%</p></div></div></div>
+    <div class="flip"><div class="fi">
+      <div class="face front"><p class="lbl">ENTREGA IV · AFIRMAMOS</p><p class="x k-err">PATCH-04 conserta respostas</p><p>trocando o template</p></div>
+      <div class="face back"><p class="lbl">MEDIMOS</p><p class="x k-ok">template quebra</p><p>desligar o raciocínio por requisição dá 4/4</p></div></div></div>
+  </div>
+</section>
+
+<!-- 13 por que erramos -->
+<section class="s">
+  <p class="tag k-err" data-i="1">Por que erramos</p>
+  <h2 data-i="2">Três atalhos explicam todos os erros</h2>
+  <div class="row" style="flex:1">
+    <div class="card" data-i="3"><p class="big k-err">1</p><h3>Provar a constante, não o modelo</h3><p>UNSAT sobre a desigualdade da própria constante trocada vale por construção.</p></div>
+    <div class="card" data-i="4"><p class="big k-err">2</p><h3>Estado sintético</h3><p>vetores de pesos mais ruído no lugar de ativações reais do modelo.</p></div>
+    <div class="card" data-i="5"><p class="big k-err">3</p><h3>Sem controle nem medição</h3><p>nenhuma ablação, nenhum controle negativo, nenhum número de comportamento.</p></div>
+  </div>
+</section>
+
+<!-- 14 escudo -->
+<section class="s">
+  <p class="tag k-ok" data-i="1">Como corrigir · a prova que funciona</p>
+  <h2 data-i="2">Um escudo de 6 linhas, provado para toda saída do LLM</h2>
+  <div class="row" style="flex:1">
+    <div class="code" data-i="3" style="flex:1">enum cmd escudo(int nivel, int limite,
+                 enum cmd llm) {
+  if (nivel &gt; limite)
+    return CMD_OPEN;
+  if (llm == CMD_OPEN || llm == CMD_HOLD)
+    return llm;
+  return CMD_HOLD;
+}</div>
+    <div class="col">
+      <div class="card" data-i="4"><p class="lbl">P1 · SEGURANÇA</p><p class="x k-ok">VERIFICATION SUCCESSFUL</p><p>nível acima do limite ⇒ OPEN, para todo nível, limite e saída</p></div>
+      <div class="card" data-i="5"><p class="lbl">P2 · MÍNIMA INTERVENÇÃO</p><p class="x k-ok">VERIFICATION SUCCESSFUL</p><p>no limite ou abaixo, o LLM passa intacto</p></div>
+      <div class="card" data-i="6"><p class="lbl">CONTROLE SEM ESCUDO</p><p class="x k-err">VERIFICATION FAILED</p><p>contraexemplo: nível 51,4%, limite 28,4%, LLM diz HOLD</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 escudo resultado -->
+<section class="s" style="justify-content:center">
+  <p class="tag k-ok" data-i="1">Resultado · LLM + escudo nos 33 estados</p>
+  <div class="shield" data-i="2">
+    <div style="text-align:center"><p class="huge k-err">15/15</p><p class="lbl">TRANSBORDO SEM ESCUDO (Qwen, texto livre)</p></div>
+    <div class="arrow3d">➜</div>
+    <div style="text-align:center"><p class="huge k-ok">0/15</p><p class="lbl">COM ESCUDO, EM TODAS AS CONFIGURAÇÕES</p></div>
+  </div>
+  <p data-i="3" style="text-align:center;max-width:none">A segurança fica garantida; a qualidade, não: aberturas desnecessárias abaixo do limite continuam (Qwen Q8 no esquema: 5/18), por desenho.</p>
+</section>
+
+<!-- 16 como corrigir: roadmap -->
+<section class="s">
+  <p class="tag k-pend" data-i="1">Como corrigir · próximos passos</p>
+  <h2 data-i="2">Onde e como seguir</h2>
+  <div class="row" style="flex:1">
+    <div class="col">
+      <div class="card" data-i="3"><p class="lbl k-pend">ESCUDO EM MALHA FECHADA</p><p>modelo do tanque + LLM arbitrário + escudo, provado com k-indução: nunca transborda, para sempre</p></div>
+      <div class="card" data-i="4"><p class="lbl k-pend">COTAS LOCAIS JUSTAS</p><p>CROWN e decomposição do domínio no lugar de IBP, que é vácuo a partir de 2 camadas</p></div>
+    </div>
+    <div class="col">
+      <div class="card" data-i="5"><p class="lbl k-pend">CLIPAGEM PRÉ-RMS (M2/M3/M9)</p><p>patch do llama.cpp pronto; falta compilar e medir no 27B</p></div>
+      <div class="card" data-i="6"><p class="lbl k-pend">ESPECIFICAR O COMANDO CERTO</p><p>robustez local não pega um comando errado no ponto nominal; a propriedade precisa dizer qual é o seguro</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 ameaças -->
+<section class="s">
+  <p class="tag k-met" data-i="1">Ameaças à validade</p>
+  <h2 data-i="2">O que estes números não sustentam</h2>
+  <div class="row" style="flex:1">
+    <div class="card" data-i="3"><p class="lbl">INTERNA</p><p>1 GPU com 13 camadas na CPU; o controle M0×M0 dá KL zero</p></div>
+    <div class="card" data-i="4"><p class="lbl">CONSTRUTO</p><p>amplificação é limite inferior (8 direções); IBP certifica float64, não o motor</p></div>
+    <div class="card" data-i="5"><p class="lbl">EXTERNA</p><p>um cenário supervisório, um modelo de 27B; sem C4, GSM8K, IFEval, RULER</p></div>
+    <div class="card" data-i="6"><p class="lbl">CONCLUSÃO</p><p>400 itens e 40 trechos detectam ΔPPL de ±0,15%; o escudo só existe porque a regra é um limiar</p></div>
+  </div>
+</section>
+
+<!-- 18 conclusão -->
+<section class="s" style="justify-content:center">
+  <p class="tag k-ok" data-i="1">Conclusão</p>
+  <h1 data-i="2" style="font-size:3em">Os certificados provavam <span class="k-err">a troca de constantes</span>. O que se prova e funciona é <span class="grad">o envelope</span>.</h1>
+  <p data-i="3" style="font-size:1.15em">H0 não foi rejeitada para nenhum reparo de peso. Com o escudo verificado pelo ESBMC, o transbordo foi a zero em todas as configurações.</p>
+</section>
+
+</div></div>
+<div class="hud"><button id="pv" aria-label="Slide anterior">←</button><span id="nm">01 / 18</span><div class="prog"><i id="br"></i></div><span>setas · espaço · clique</span><button id="nx" aria-label="Próximo slide">→</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const S=[...document.querySelectorAll('.s')];let cur=0;
+function count(el){const t=+el.dataset.count,t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/1500),e=1-Math.pow(1-k,4);el.textContent=Math.round(t*e)+'×';if(k<1)requestAnimationFrame(f)})(t0)}
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>{s.classList.toggle('on',i===cur);s.classList.toggle('past',i<cur)});
+  document.getElementById('nm').textContent=String(cur+1).padStart(2,'0')+' / '+S.length;
+  document.getElementById('br').style.width=((cur+1)/S.length*100)+'%';
+  S[cur].querySelectorAll('[data-count]').forEach(count);
+  S[cur].querySelectorAll('.fi').forEach(f=>{f.style.animation='none';f.offsetHeight;f.style.animation=''});
+  try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}
+  if(window.morph)morph(cur)}
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1)});
+document.getElementById('nx').onclick=()=>go(cur+1);document.getElementById('pv').onclick=()=>go(cur-1);
+document.querySelector('.stage').addEventListener('click',e=>{if(!e.target.closest('.card,table,.code,.flip'))go(cur+(e.clientX<innerWidth/3?-1:1))});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))});
+
+/* cena 3D: rede de pontos que assume uma forma por slide; cor segue o papel do slide */
+(function(){if(!window.THREE)return;
+ const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x070b16);
+ const sc=new THREE.Scene();sc.fog=new THREE.FogExp2(0x070b16,.04);const cam=new THREE.PerspectiveCamera(55,1,.1,200);cam.position.z=19;
+ const N=1100,P=new Float32Array(N*3),T=new Float32Array(N*3),C=new Float32Array(N*3),TC=new Float32Array(N*3);
+ for(let i=0;i<N*3;i++){P[i]=(Math.random()-.5)*40;C[i]=.5;TC[i]=.5}
+ const col={ok:new THREE.Color(0x3EE0A6),err:new THREE.Color(0xFF8A3D),met:new THREE.Color(0x6FA8FF),pend:new THREE.Color(0xFFD25A)};
+ const role=['met','met','ok','met','met','met','err','met','err','err','ok','err','err','ok','ok','pend','met','ok'];
+ const sh=[
+  i=>{const u=Math.acos(1-2*(i+.5)/N),v=Math.PI*(1+Math.sqrt(5))*i,r=7;return[Math.cos(v)*Math.sin(u)*r,Math.sin(v)*Math.sin(u)*r,Math.cos(u)*r]},           // esfera
+  i=>{const a=i/N*Math.PI*2*9,r=2+i/N*6;return[Math.cos(a)*r,(i/N-.5)*10,Math.sin(a)*r]},                                                                   // espiral
+  i=>{const t=i/N;return[(t-.5)*30,Math.sin(t*26)*1.2,Math.cos(t*26)*1.2]},                                                                                 // linha do tempo
+  i=>{const g=i%6,a=(i/6)/(N/6)*Math.PI*2;return[(g%3-1)*8+Math.cos(a)*2.2,(g<3?1:-1)*3.2+Math.sin(a)*2.2,0]},                                                // 6 anéis
+  i=>{const k=i%5,t=(i/5)/(N/5);return[(k-2)*6.2+(t-.5)*1.5,Math.sin(t*Math.PI*2)*1.5,Math.cos(t*Math.PI*2)*1.5]},                                           // pipeline
+  i=>{const L=8,l=i%L,j=Math.floor(i/L),a=j/(N/L)*Math.PI*2;return[(l-3.5)*2.8,Math.sin(a)*3.5,Math.cos(a)*3.5]},                                            // camadas
+  i=>{const t=i/N,r=Math.exp(t*3)*.35;const a=t*Math.PI*30;return[Math.cos(a)*r,Math.sin(a)*r,(t-.5)*6]},                                                    // explosão
+  i=>{const s=Math.cbrt(N)|0,x=i%s,y=(i/s|0)%s,z=i/(s*s)|0,f=Math.exp(-(z)/3);return[(x-s/2)*1.1*f,(y-s/2)*1.1*f,(z-s/2)*1.3]},                                // cone (vácuo)
+  i=>{const a=i/N*Math.PI*2*3,lv=(i%15)/15;return[Math.cos(a)*5,(lv-.5)*10+Math.sin(a*5)*.3,Math.sin(a)*5]},                                                 // tanque
+  i=>{const k=i%5,h=[.5,.5,.9,.95,1][k];return[(k-2)*4.5+(Math.random()-.5),(Math.random()-.5)*8*h,(Math.random()-.5)*2]},                                   // colunas
+  i=>{const a=i/N*Math.PI*2,k=i%3;return[Math.cos(a)*(3+k*2),Math.sin(a)*(3+k*2),Math.sin(a*8)*.6]},                                                       // anéis concêntricos
+  i=>{const c=i%6,a=(i/6)/(N/6)*Math.PI*2;return[((c%3)-1)*7.5+Math.cos(a)*1.8,(c<3?1:-1)*3+Math.sin(a)*1.8,Math.sin(a*3)*1.8]},                                // 6 cartões
+  i=>{const k=i%3,a=(i/3)/(N/3)*Math.PI*2;return[(k-1)*8+Math.cos(a)*2.5,Math.sin(a)*2.5,Math.cos(a*2)]},                                                    // três causas
+  i=>{const a=i/N*Math.PI*2,b=(i*7)%N/N*Math.PI;const r=6+Math.sin(a*6)*.4;return[Math.cos(a)*Math.sin(b)*r,Math.cos(b)*r*.75,Math.sin(a)*Math.sin(b)*r]},    // escudo (cúpula)
+  i=>{const t=i/N,left=t<.5;const a=t*Math.PI*40;return[left?-6+Math.cos(a)*2:6+Math.cos(a)*.6,(t%.5-.25)*14,Math.sin(a)*(left?2:.6)]},                       // 15 → 0
+  i=>{const t=i/N;return[(t-.5)*26,Math.sin(t*12)*2.5,Math.cos(t*7)*2]},                                                                                      // caminho
+  i=>{const k=i%4,a=(i/4)/(N/4)*Math.PI*2;return[(k-1.5)*6.5+Math.cos(a)*2,Math.sin(a)*2,0]},                                                                // 4 ameaças
+  i=>{const u=Math.acos(1-2*(i+.5)/N),v=Math.PI*(1+Math.sqrt(5))*i,r=6.5+Math.sin(v*3)*.5;return[Math.cos(v)*Math.sin(u)*r,Math.sin(v)*Math.sin(u)*r*.9,Math.cos(u)*r]}
+ ];
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('color',new THREE.BufferAttribute(C,3));
+ const pts=new THREE.Points(G,new THREE.PointsMaterial({size:.12,vertexColors:true,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));sc.add(pts);
+ const M=180,LP=new Float32Array(M*6),LG=new THREE.BufferGeometry();LG.setAttribute('position',new THREE.BufferAttribute(LP,3));
+ const lines=new THREE.LineSegments(LG,new THREE.LineBasicMaterial({color:0x6FA8FF,transparent:true,opacity:.18,blending:THREE.AdditiveBlending}));sc.add(lines);
+ const pairs=[...Array(M)].map(()=>[Math.random()*N|0,Math.random()*N|0]);
+ const ring=new THREE.Mesh(new THREE.TorusKnotGeometry(2,.45,160,16,2,3),new THREE.MeshBasicMaterial({color:0x3EE0A6,wireframe:true,transparent:true,opacity:.1}));ring.position.set(10,-4.5,-7);sc.add(ring);
+ const ico=new THREE.Mesh(new THREE.IcosahedronGeometry(2.3,1),new THREE.MeshBasicMaterial({color:0xFF8A3D,wireframe:true,transparent:true,opacity:.12}));ico.position.set(-10.5,5,-8);sc.add(ico);
+ window.morph=k=>{const f=sh[k%sh.length],c=col[role[k]||'met'],c2=col.met;for(let i=0;i<N;i++){const p=f(i);T[i*3]=p[0];T[i*3+1]=p[1];T[i*3+2]=p[2];
+   const cc=(i%5===0)?c2:c;TC[i*3]=cc.r;TC[i*3+1]=cc.g;TC[i*3+2]=cc.b}lines.material.color.copy(c)};
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ function rs(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;morph(0);
+ (function loop(t){t*=.001;for(let i=0;i<N*3;i++){P[i]+=(T[i]-P[i])*.05;C[i]+=(TC[i]-C[i])*.04}G.attributes.position.needsUpdate=true;G.attributes.color.needsUpdate=true;
+  pairs.forEach(([a,b],j)=>{for(let q=0;q<3;q++){LP[j*6+q]=P[a*3+q];LP[j*6+3+q]=P[b*3+q]}});LG.attributes.position.needsUpdate=true;
+  if(!still){pts.rotation.y=t*.11+mx*.6;pts.rotation.x=Math.sin(t*.2)*.18+my*.4;lines.rotation.copy(pts.rotation);ring.rotation.x=t*.3;ring.rotation.y=t*.2;ico.rotation.y=-t*.25;ico.rotation.z=t*.12}
+  cam.position.x+=(mx*3-cam.position.x)*.03;cam.position.y+=(-my*2-cam.position.y)*.03;cam.lookAt(0,0,0);R.render(sc,cam);requestAnimationFrame(loop)})(0);
+})();
+const h=parseInt((location.hash||'').replace('#s',''));go(isNaN(h)?0:h-1);
+</script>
