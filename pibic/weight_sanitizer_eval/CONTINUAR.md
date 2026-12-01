@@ -76,6 +76,12 @@ python gpu/jabil/analyze_jabil.py results/jabil/20261130-185909
 
 Os conjuntos de dados estão em `C:\Users\msuchoa_local\fws\data` na Jabil (SHA-256 em `results/jabil/20261130-185909/SHA256SUMS.txt`).
 
+### Encerramento em 01/12/2026, 13h
+
+A Jabil saiu da rede às 10h58 (sem resposta em 10.56.36.64 nem 10.56.36.72) e não voltou até 13h, prazo combinado
+com o aluno. **M2, M3 e M9 ficam pendentes.** A instalação do toolchain no WSL foi reiniciada e pode ter terminado;
+confira com `which nvcc gcc cmake`.
+
 ### Estado desta máquina (PC local) quando a sessão caiu
 
 - WSL Ubuntu (usuário padrão root): `apt-get install` foi interrompido; **nvcc/gcc/cmake não estão instalados**.
