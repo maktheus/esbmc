@@ -76,6 +76,24 @@ python gpu/jabil/analyze_jabil.py results/jabil/20261130-185909
 
 Os conjuntos de dados estão em `C:\Users\msuchoa_local\fws\data` na Jabil (SHA-256 em `results/jabil/20261130-185909/SHA256SUMS.txt`).
 
+
+### Teste no Nimble-9B (01/12/2026, 14h, PC local, WSL + RTX 2000 Ada)
+
+O patch foi compilado (llama.cpp b12800 + `llama_b12800_qwen35_clip.patch`, CUDA 12.4, sm_89) e testado no
+Bespoke-Nimble-9B, que tem a mesma arquitetura `qwen35` do Qwen 3.8 27B (32 camadas, atenção completa em ℓ ≡ 3 mod 4).
+Texto: documentação do site do ESBMC, 20 trechos de 512 tokens. Pontos clipados: `3:post,3:q,3:k,7:post,7:q,7:k,15:post,31:q`.
+Script: `gpu/jabil/teste_clip_nimble.sh`. Logs: `results/clip_nimble/`.
+
+| Configuração | PPL | PPL/base | KL média |
+|---|---|---|---|
+| referência | 3,2821 | — | — |
+| patch desligado | 3,2821 | 1,0002 ± 0,0002 | 0,000000 |
+| τ = 16 | 3,3147 | 1,0101 ± 0,0029 | 0,0154 |
+| τ = 1 (controle positivo) | 5,5056 | 1,6778 ± 0,0292 | 0,5766 |
+
+Leitura: desligado, o patch não altera o modelo; com τ = 16 a clipagem age e piora a perplexidade em ~1% nesses 8 pontos.
+Isso **não** é o resultado de M2/M3/M9 (pontos e modelo diferentes), mas valida o patch para a medição no 27B.
+
 ### Encerramento em 01/12/2026, 13h
 
 A Jabil saiu da rede às 10h58 (sem resposta em 10.56.36.64 nem 10.56.36.72) e não voltou até 13h, prazo combinado

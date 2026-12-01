@@ -57,8 +57,8 @@
 
 ## 6. Teste do patch de clipagem no Nimble-9B
 
-Script: `pibic/weight_sanitizer_eval/gpu/jabil/teste_clip_nimble.sh`. Resultado: ver
-`pibic/weight_sanitizer_eval/CONTINUAR.md`, seção “Teste no Nimble”.
+Script: `pibic/weight_sanitizer_eval/gpu/jabil/teste_clip_nimble.sh`. Resultado: patch desligado dá KL 0 (não altera o modelo); τ = 16 em 8 pontos piora a perplexidade em 1,01%;
+τ = 1 piora 68% (controle). Logs em `pibic/weight_sanitizer_eval/results/clip_nimble/`; detalhes em `CONTINUAR.md`.
 
 ## 7. Armadilhas conhecidas
 

@@ -1,0 +1,11 @@
+3.39.062.539 I cmn          init: llama threadpool init, n_threads = 14
+3.39.192.251 I 
+3.39.192.352 I system_info: n_threads = 14 (n_threads_batch = 14) / 28 | CUDA : ARCHS = 890 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | NATIVE_FP8 = 1 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+3.39.192.845 I perplexity: saving all logits to /root/fws/clip_nimble/base.kld
+3.39.192.860 I perplexity: tokenizing the input ..
+3.39.248.341 I perplexity: tokenization took 55.474 ms
+3.39.248.386 I perplexity: calculating perplexity over 20 chunks, n_ctx=512, batch_size=512, n_seq=1
+3.39.697.808 I perplexity: 0.39 seconds per pass - ETA 0.12 minutes
+[1]2.5050,[2]2.7899,[3]2.1067,[4]1.9745,[5]2.6317,[6]3.1081,[7]3.1606,[8]2.8592,[9]3.1035,[10]3.3995,[11]3.4943,[12]3.3848,[13]3.5585,[14]3.6406,[15]3.5266,[16]3.4488,[17]3.3466,[18]3.2414,[19]3.2677,[20]3.2821,
+3.46.442.251 I Final estimate: PPL = 3.2821 +/- 0.09420
+
