@@ -147,3 +147,18 @@ powershell -File gpu\jabil\prompts_jabil.ps1
 powershell -File gpu\jabil\controle_jabil.ps1
 python gpu\jabil\analyze_jabil.py results\jabil\<RUN>
 ```
+
+## 7. M3 e M9 (pesos + clipagem), medidos no Qwen 3.8 27B (01/12/2026)
+
+Tabela gerada por `python gpu/jabil/analyze_jabil.py results/jabil/m239`. M1 e M8 foram gerados localmente a partir do M0 (`gpu/jabil/gera_m1_m8_local.py`, 0 divergências contra o certificado).
+
+| Variante | O que muda | ΔPPL vs M0 (IC95) | KL média | mesmo top-1 | Δacc agregada (IC95) | Não inferior |
+|---|---|---|---|---|---|---|
+| M1 | 3 pesos nulos → 0,125 | +0,161% [+0,016; +0,307] | 0,00182 | 98,47% | +0,25 p.p. [-0,25; +0,75] | sim |
+| M8 | 8 patches de pesos | +0,166% [+0,022; +0,311] | 0,00189 | 98,19% | +0,33 p.p. [-0,08; +0,83] | sim |
+| M2 | só clipagem τ=16 | +2,360% [+1,731; +2,992] | 0,03554 | 92,60% | -0,17 p.p. [-1,33; +0,92] | não |
+| M3 | M1 + clipagem | +2,538% [+1,905; +3,176] | 0,03612 | 92,23% | -0,17 p.p. [-1,33; +1,00] | não |
+| M9 | M8 + clipagem | +2,614% [+1,978; +3,254] | 0,03610 | 92,22% | +0,08 p.p. [-1,17; +1,33] | não |
+
+**Leitura.** Os patches de pesos sozinhos (M1, M8) passam no critério de não inferioridade (ΔPPL ≤ 1% e Δacc ≥ -1 p.p.). Toda variante com clipagem pré-RMS (M2, M3, M9) piora a perplexidade em ~2,4–2,6% e muda o token mais provável em ~7,8% dos casos; o dano vem da clipagem, não dos pesos (somar pesos à clipagem quase não altera: +0,18 e +0,25 p.p. sobre M2). As acurácias (n=400 por teste) não distinguem as variantes (todos os p do McNemar > 0,1), então não há evidência de perda de acurácia, mas o IC da acurácia agregada de M2/M3/M9 ainda cruza -1 p.p., por isso o veredito formal é "não inferior: não".
+Limite: HellaSwag/Winogrande/MMLU com 400 itens cada; C4, GSM8K, IFEval e RULER não foram medidos.

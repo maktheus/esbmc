@@ -74,3 +74,7 @@ Os slides 10, 11, 13 e 15 têm etapas (`data-step`): seta/clique revela a próxi
 - ESBMC 6.8 no Windows: sem `assert.h`; use `__ESBMC_assert`. Com `__ESBMC_assume` o rastro imprime valores fora
   do domínio; construa o domínio por aritmética (`nondet_uint() % N`).
 - Nesta máquina, `qwen3.8:27b` no Ollama é apelido do Qwen3-14B; o 27B real só existe na Jabil.
+
+
+## Atualização 01/12/2026 17:30: M3 e M9 medidos
+M3 (+2,54% PPL) e M9 (+2,61%) NÃO são não inferiores; M1 e M8 (só pesos) são. A clipagem pré-RMS τ=16 é o que degrada. Detalhes em `pibic/weight_sanitizer_eval/RESULTADOS_JABIL.md` §7. Logs em `results/jabil/m239/`. Não resta nada a rodar na GPU; faltam apenas C4/GSM8K/IFEval/RULER (não medidos).
