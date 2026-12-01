@@ -1,0 +1,282 @@
+<title>ESBMC · Fechamento 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: palco 16:9 fixo, cena 3D WebGL contínua atrás, slides entram com rotação 3D */
+:root{
+  --bg:#05070f; --ink:#eef2ff; --mute:#8a93b8; --sat:#ff5470; --unsat:#3ef0b5; --amber:#ffc24b; --violet:#8c7bff; --line:rgba(140,123,255,.25);
+  --display:"Unbounded",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);overflow:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(5,7,15,.85) 100%)}
+.stage{position:fixed;inset:0;display:grid;place-items:center;perspective:1600px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.deck{position:relative;width:min(1280px,100%,calc((100vh - 90px)*16/9));aspect-ratio:16/9;max-width:100%;transform-style:preserve-3d}
+.slide{position:absolute;inset:0;padding:5% 6%;box-sizing:border-box;display:flex;flex-direction:column;gap:2.2%;transform-style:preserve-3d;
+  opacity:0;pointer-events:none;transform:translateZ(-600px) rotateY(35deg);transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .8s;font-size:clamp(9px,1.45vw,19px)}
+.slide.on{opacity:1;pointer-events:auto;transform:none}
+.slide.past{transform:translateZ(-600px) rotateY(-35deg) translateX(-30%)}
+.eyebrow{font-family:var(--mono);font-size:.75em;letter-spacing:.25em;text-transform:uppercase;color:var(--unsat)}
+h1,h2{font-family:var(--display);margin:0;line-height:1.02;text-wrap:balance}
+h1{font-size:3.6em;font-weight:900;letter-spacing:-.02em}
+h2{font-size:2.3em;font-weight:700}
+p{margin:0;line-height:1.5;color:#c9d0ee;max-width:60ch}
+.grad{background:linear-gradient(100deg,var(--unsat),var(--violet) 55%,var(--sat));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* entrada escalonada */
+.slide [data-i]{opacity:0;transform:translateY(30px) translateZ(80px) rotateX(-25deg);transition:all .9s cubic-bezier(.2,.9,.2,1)}
+.slide.on [data-i]{opacity:1;transform:none}
+.slide.on [data-i="1"]{transition-delay:.25s}.slide.on [data-i="2"]{transition-delay:.4s}.slide.on [data-i="3"]{transition-delay:.55s}
+.slide.on [data-i="4"]{transition-delay:.7s}.slide.on [data-i="5"]{transition-delay:.85s}.slide.on [data-i="6"]{transition-delay:1s}
+.slide.on [data-i="7"]{transition-delay:1.15s}.slide.on [data-i="8"]{transition-delay:1.3s}
+.grid{display:grid;gap:1.2em;flex:1;min-height:0}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:14px;padding:1em 1.2em;
+  backdrop-filter:blur(6px);transform-style:preserve-3d;transition:transform .5s}
+.card:hover{transform:translateZ(40px) rotateX(6deg)}
+.card h3{font-family:var(--display);font-size:1em;margin:0 0 .4em;font-weight:700}
+.card small{font-family:var(--mono);color:var(--mute);font-size:.72em}
+.big{font-family:var(--display);font-weight:900;font-size:3.2em;line-height:1;font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono)}
+.tag{display:inline-block;font-family:var(--mono);font-size:.7em;padding:.2em .6em;border-radius:99px;border:1px solid currentColor}
+.sat{color:var(--sat)}.unsat{color:var(--unsat)}.amb{color:var(--amber)}.vio{color:var(--violet)}
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:.6em;margin-top:2em}
+.tl::before{content:"";position:absolute;left:0;right:0;top:1.1em;height:2px;background:linear-gradient(90deg,var(--unsat),var(--violet),var(--sat));transform-origin:left;transform:scaleX(0);transition:transform 1.6s .3s}
+.slide.on .tl::before{transform:scaleX(1)}
+.tl .dot{width:1.2em;height:1.2em;border-radius:50%;background:var(--bg);border:3px solid var(--unsat);margin:.5em 0 1em;box-shadow:0 0 20px var(--unsat)}
+.tl b{font-family:var(--mono);color:var(--amber);font-size:.85em}
+.tl div{font-size:.85em;line-height:1.35}
+/* cubo 3D */
+.cube-wrap{perspective:900px;display:grid;place-items:center}
+.cube{width:9em;height:9em;position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.cube span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:1.05em;border:1px solid var(--unsat);background:rgba(62,240,181,.08);color:var(--unsat);text-align:center}
+.cube span:nth-child(1){transform:translateZ(4.5em)}.cube span:nth-child(2){transform:rotateY(90deg) translateZ(4.5em)}
+.cube span:nth-child(3){transform:rotateY(180deg) translateZ(4.5em)}.cube span:nth-child(4){transform:rotateY(-90deg) translateZ(4.5em)}
+.cube span:nth-child(5){transform:rotateX(90deg) translateZ(4.5em)}.cube span:nth-child(6){transform:rotateX(-90deg) translateZ(4.5em)}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(720deg)}}
+table{border-collapse:collapse;width:100%;font-size:.88em}
+td,th{padding:.55em .7em;border-bottom:1px solid var(--line);text-align:left}
+th{font-family:var(--mono);font-size:.75em;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.bars{display:flex;flex-direction:column;gap:.7em}
+.bar{display:grid;grid-template-columns:4.5em 1fr 7em;align-items:center;gap:.8em;font-family:var(--mono);font-size:.82em}
+.bar i{display:block;height:1.1em;border-radius:4px;transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.9,.2,1)}
+.slide.on .bar i{transform:scaleX(1)}
+.term{font-family:var(--mono);font-size:.8em;background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:10px;padding:1em;line-height:1.6;white-space:pre-wrap}
+.typed{overflow:hidden;white-space:pre}
+.ring{width:8em;height:8em}
+.ring circle{fill:none;stroke-width:10}
+.ring .fg{stroke:var(--unsat);stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 2s .4s cubic-bezier(.2,.9,.2,1);transform:rotate(-90deg);transform-origin:center}
+.ring .bgc{stroke:rgba(255,255,255,.08)}
+/* HUD */
+.hud{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:1em;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-family:var(--mono);font-size:12px;color:var(--mute);z-index:5}
+.hud button{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
+.hud button:focus-visible{outline:2px solid var(--unsat)}
+.prog{flex:1;height:3px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--unsat),var(--violet));transition:width .8s}
+@media (max-width:700px){.slide{font-size:8.5px;padding:4%}.tl{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style>
+
+<canvas id="gl"></canvas>
+<div class="vignette"></div>
+<div class="stage"><div class="deck" id="deck">
+
+<section class="slide">
+  <div class="eyebrow" data-i="1">PIBIC · PIBITI · PPGEE/UFAM — fechamento 29/11/2026</div>
+  <h1 data-i="2">Verificação formal de <span class="grad">redes neurais e LLMs</span> com ESBMC</h1>
+  <p data-i="3">Do controlador cart-pole em ponto fixo Q8.8 até o Qwen 3.8 27B: o que foi entregue, o que foi provado com log e o que ainda falta.</p>
+  <div data-i="4" style="margin-top:auto;display:flex;gap:1em;flex-wrap:wrap">
+    <span class="tag unsat">67/67 testes</span><span class="tag vio">6 branches integradas</span><span class="tag amb">48/60 tarefas</span><span class="tag sat">regra: número sem log não é resultado</span>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow" data-i="1">Aula 01 · a ideia central</div>
+  <h2 data-i="2">Model checking pergunta: <span class="grad">existe uma entrada que quebra a propriedade?</span></h2>
+  <div class="grid" style="grid-template-columns:1.3fr 1fr;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:1em">
+      <div class="card" data-i="3"><h3><span class="sat">SAT</span> → contraexemplo</h3><p>O solver devolve a entrada concreta que viola o <span class="mono">assert</span>. É um bug com testemunha.</p></div>
+      <div class="card" data-i="4"><h3><span class="unsat">UNSAT</span> → prova</h3><p>Nenhuma entrada viola a propriedade dentro do modelo. Vale exatamente para o que foi modelado, nada além.</p></div>
+      <div class="card" data-i="5"><h3><span class="vio">BMC × IC3/PDR</span></h3><p>BMC prova até k passos; IC3 busca um invariante e prova para sempre.</p></div>
+    </div>
+    <div class="cube-wrap" data-i="6"><div class="cube"><span>assert</span><span>SMT</span><span>Z3</span><span>BMC</span><span>IC3</span><span>Q8.8</span></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow" data-i="1">Aula 02 · linha do tempo</div>
+  <h2 data-i="2">Seis entregas em quatro meses</h2>
+  <div class="tl" data-i="3">
+    <div><div class="dot"></div><b>25/08</b><br>Relatório final PIBIC/UFAM, Makefile reprodutível</div>
+    <div><div class="dot"></div><b>30/08</b><br>Relatório PIBITI: 3 citações corrigidas, 32 páginas</div>
+    <div><div class="dot"></div><b>22/10</b><br>Verificação ilimitada IC3/PDR</div>
+    <div><div class="dot"></div><b>12/11</b><br>Auditoria Qwen 3.x e Weight Sanitizer (Entregas I–IV)</div>
+    <div><div class="dot"></div><b>17/11</b><br>Banner e resumo expandido CONIC 25/26</div>
+    <div><div class="dot" style="border-color:var(--sat);box-shadow:0 0 20px var(--sat)"></div><b>29/11</b><br>Fechamento: merge, suíte completa, A-esquerda</div>
+  </div>
+  <p data-i="4" style="margin-top:auto">Também entregue: o artigo, com o capítulo 4 religado a dados medidos, e as evidências canônicas em <span class="mono">evidencias/final_2026/</span>.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow" data-i="1">Aula 03 · o bug que voltou</div>
+  <h2 data-i="2">Property A-esquerda: <span class="sat">violação confirmada</span></h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div style="display:flex;flex-direction:column;gap:1em">
+      <p data-i="3">A auditoria de agosto marcou este contraexemplo como não reproduzível. No fechamento ele foi reexecutado com o ESBMC 6.8.0.</p>
+      <div class="card" data-i="4"><small>estado Q8.8 (x, ẋ, θ, θ̇)</small><div class="big mono" style="font-size:1.9em">(−102, 1241, −27, −187)</div></div>
+      <p data-i="5">Os dois resultados juntos mostram que o harness discrimina: a propriedade é falsa e o teste sabe disso.</p>
+    </div>
+    <div class="term" data-i="6"><span class="unsat">$ esbmc property_a_left_replay.c</span>
+assert(z &gt;= 0)
+<span class="unsat">VERIFICATION SUCCESSFUL</span>
+
+<span class="unsat">$ esbmc property_a_left_negation.c</span>
+assert(z &lt; 0)
+<span class="sat">VERIFICATION FAILED</span>
+  counterexample: (-102, 1241, -27, -187)
+
+<span style="color:var(--mute)">controle A-direita: reproduziu a auditoria</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow" data-i="1">Aula 04 · escala</div>
+  <h2 data-i="2">De um MLP pequeno a <span class="grad">27 bilhões de parâmetros</span></h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card" data-i="3"><div class="big unsat" data-count="14641">0</div><h3>estados</h3><small>varredura exaustiva em 28 núcleos, prova de ciclo-limite</small></div>
+    <div class="card" data-i="4"><div class="big vio" data-count="28">0</div><h3>camadas Transformer</h3><small>verificação ponta a ponta do 8B, Nimble-9B Q8_0</small></div>
+    <div class="card" data-i="5"><div class="big amb" data-count="5120">0</div><h3>dimensão d</h3><small>BTOR2 × Z3 no Qwen3-14B (14,8B)</small></div>
+    <div class="card" data-i="6"><div class="big sat" data-count="4">0</div><h3>falhas IEEE-754</h3><small>no Qwen 3.8 27B; reparo com 4/4 UNSAT no Z3</small></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow" data-i="1">Aula 05 · o que o certificado prova</div>
+  <h2 data-i="2">Cada UNSAT, reescrito pelo Z3 numa condição sobre <span class="unsat">uma constante</span></h2>
+  <div data-i="3" style="overflow-x:auto"><table>
+    <tr><th>Patch</th><th>Original</th><th>Reparado</th><th>Violação existe se e somente se</th></tr>
+    <tr><td class="mono">PATCH-01</td><td class="sat">SAT (z=1)</td><td class="unsat">UNSAT</td><td class="mono">γ == 0</td></tr>
+    <tr><td class="mono">PATCH-02</td><td class="sat">SAT (x=1)</td><td class="unsat">UNSAT</td><td class="mono">w &lt; 0</td></tr>
+    <tr><td class="mono">PATCH-03</td><td class="sat">SAT</td><td class="unsat">UNSAT</td><td class="mono">A &lt; −95,897 <span style="color:var(--mute)">(Δ=0,04502, T=16)</span></td></tr>
+  </table></div>
+  <p data-i="4">Lição para a banca: o certificado do PATCH-01 diz que γ deixou de ser zero, e só isso. O valor A = −20 do PATCH-03 é uma escolha dentro da região segura e ainda precisa de justificativa empírica. Por isso o texto "100% seguro" da Entrega IV foi revisado.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow" data-i="1">Aula 06 · aritmética de máquina</div>
+  <h2 data-i="2">Retenção após 16 passos com A = −139,42</h2>
+  <div class="grid" style="grid-template-columns:1.2fr 1fr;align-items:center">
+    <div class="bars" data-i="3">
+      <small style="font-family:var(--mono);color:var(--mute)">−log₁₀(valor) — barra maior = valor menor</small>
+      <div class="bar"><span>real</span><i style="width:92%;background:var(--violet)"></i><span>2,441e-44</span></div>
+      <div class="bar"><span>fp32</span><i style="width:92%;background:var(--amber);transition-delay:.2s"></i><span>2,38e-44 sub</span></div>
+      <div class="bar"><span>fp16</span><i style="width:100%;background:var(--sat);transition-delay:.4s"></i><span>0</span></div>
+      <div class="bar"><span>bf16</span><i style="width:100%;background:var(--sat);transition-delay:.6s"></i><span>0</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1em">
+      <div class="card" data-i="4"><h3 class="amb">fp32</h3><p>Valor subnormal, cerca de 2,4% de erro.</p></div>
+      <div class="card" data-i="5"><h3 class="sat">fp16 / bf16</h3><p>Informação zerada de fato. Com A = −20 o valor fica em 5,5e-7 em todos os formatos.</p></div>
+      <p data-i="6" style="font-size:.85em">Ainda não prova perda funcional: o modelo pode ter aprendido esse esquecimento. Quem decide é o teste <span class="mono">needle</span>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow" data-i="1">Aula 07 · verificado no fechamento</div>
+  <h2 data-i="2">Tudo executado, tudo com log</h2>
+  <div class="grid" style="grid-template-columns:auto 1fr;align-items:center;gap:2.5em">
+    <div data-i="3" style="text-align:center">
+      <svg class="ring" viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50"/></svg>
+      <div class="big unsat" style="font-size:2.4em">67/67</div><small class="mono" style="color:var(--mute)">pytest · 763,94 s</small>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="card" data-i="4"><h3>Kit da Entrega IV</h3><p>21/21 testes, parsers fixados em logs reais do llama.cpp b12800</p></div>
+      <div class="card" data-i="5"><h3>Build CUDA 12.0</h3><p><b class="vio">152 cubins sm_89</b>, conferidos com cuobjdump</p></div>
+      <div class="card" data-i="6"><h3>Smoke sem GPU</h3><p>7 checagens de GPU falham como devem, 7 outras passam</p></div>
+      <div class="card" data-i="7"><h3>setup_gpu.sh do zero</h3><p>saída 0; 5 conjuntos de dados com SHA-256</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow" data-i="1">Aula 08 · higiene do repositório</div>
+  <h2 data-i="2">O que entrou na <span class="mono unsat">main</span> e o que ficou de fora</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card" data-i="3"><div class="big unsat">6</div><h3>branches integradas com --no-ff</h3><p>A-esquerda, CLAUDE.md, relatório PIBIC, integridade PIBITI, CONIC e kit FWS. Antes de cada uma: <span class="mono">git cherry</span> e <span class="mono">git merge-tree</span>. Um único conflito trivial no .gitignore.</p></div>
+    <div class="card" data-i="4"><div class="big sat">69</div><h3>branches do upstream excluídas</h3><p>Branches do ESBMC original (2013–2022), com 8 a 19 mil commits cada. Não são deste projeto. O gh-pages também fica separado por design.</p></div>
+  </div>
+  <p data-i="5" class="amb">Atenção: no GitHub o branch padrão ainda é o master, que está atrás da main.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow" data-i="1">Aula 09 · para casa</div>
+  <h2 data-i="2">O que ainda está aberto</h2>
+  <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+    <div class="card" data-i="3"><span class="tag sat">KB-G06 → KB-G04</span><h3 style="margin-top:.5em">Campanha nas 2× RTX 2000 Ada</h3><p>Rodar smoke_gpu.sh (14 PASS) e a campanha com o Qwen 3.8 27B. Coordenadas e prompts já prontos; o modelo de 16,81 GB roda em modo split.</p></div>
+    <div class="card" data-i="4"><span class="tag amb">KB-G05</span><h3 style="margin-top:.5em">Clipagem pré-RMS no kernel</h3><p>Variantes M2/M3/M9 exigem alterar o llama.cpp; não cabem no GGUF.</p></div>
+    <div class="card" data-i="5"><span class="tag vio">CI</span><h3 style="margin-top:.5em">GitHub Actions parado</h3><p>Nenhum workflow executa desde 24/10/2026. Verificar se o Actions está habilitado.</p></div>
+    <div class="card" data-i="6"><span class="tag unsat">backlog</span><h3 style="margin-top:.5em">KANBAN: 48 de 60 feitas</h3><p>11 tarefas a fazer e 1 bloqueada.</p></div>
+  </div>
+</section>
+
+<section class="slide" style="justify-content:center;align-items:flex-start">
+  <div class="eyebrow" data-i="1">fim da aula</div>
+  <h1 data-i="2"><span class="unsat">UNSAT</span> não é <span class="sat">"100% seguro"</span>.</h1>
+  <p data-i="3" style="font-size:1.2em">É uma prova sobre o modelo que você escreveu. O próximo passo é medir, na GPU, se ela vale para o modelo que roda.</p>
+  <div class="term" data-i="4" style="margin-top:1em">FWS_CHUNKS=200 FWS_MC_N=2000 ./run_campaign.sh "$MODEL"</div>
+</section>
+
+</div></div>
+<div class="hud"><button id="prev" aria-label="Slide anterior">←</button><span id="num">01 / 11</span><div class="prog"><i id="bar"></i></div><span>setas, espaço ou clique</span><button id="next" aria-label="Próximo slide">→</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+function count(el){const t=+el.dataset.count,s=performance.now();(function f(n){const k=Math.min(1,(n-s)/1600),e=1-Math.pow(1-k,4);el.textContent=Math.round(t*e).toLocaleString('pt-BR');if(k<1)requestAnimationFrame(f)})(s)}
+function go(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.toggle('on',i===cur);s.classList.toggle('past',i<cur)});
+  document.getElementById('num').textContent=String(cur+1).padStart(2,'0')+' / '+slides.length;document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  slides[cur].querySelectorAll('[data-count]').forEach(count);const r=slides[cur].querySelector('.ring .fg');if(r){r.style.strokeDashoffset=314;requestAnimationFrame(()=>requestAnimationFrame(()=>r.style.strokeDashoffset=0))}
+  try{location.hash='s'+(cur+1)}catch(e){} if(window.morph)morph(cur)}
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1)});
+document.getElementById('next').onclick=()=>go(cur+1);document.getElementById('prev').onclick=()=>go(cur-1);
+document.querySelector('.stage').addEventListener('click',e=>{if(!e.target.closest('.card,table,.term'))go(cur+(e.clientX<innerWidth/3?-1:1))});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))});
+
+/* cena 3D: rede neural em lattice que se reorganiza por slide */
+(function(){if(!window.THREE)return;const cv=document.getElementById('gl');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x05070f);const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x05070f,.045);
+ const C=new THREE.PerspectiveCamera(55,1,.1,200);C.position.set(0,0,18);
+ const N=900,pos=new Float32Array(N*3),tgt=new Float32Array(N*3),col=new Float32Array(N*3);
+ const pal=[new THREE.Color(0x3ef0b5),new THREE.Color(0x8c7bff),new THREE.Color(0xff5470),new THREE.Color(0xffc24b)];
+ for(let i=0;i<N*3;i++)pos[i]=(Math.random()-.5)*40;
+ const shapes=[
+  i=>{const L=6,l=i%L,k=Math.floor(i/L);const per=N/L;const j=k;const a=j/per*Math.PI*2;return[(l-2.5)*3.2,Math.sin(a*3)*4*Math.cos(l),Math.cos(a)*4]},
+  i=>{const u=i/N*Math.PI*2*13,v=i/N*Math.PI;return[Math.cos(u)*Math.sin(v*1)*6,Math.cos(v)*6,Math.sin(u)*Math.sin(v)*6]},
+  i=>{const t=i/N;return[(t-.5)*30,Math.sin(t*40)*.6,Math.cos(t*40)*.6]},
+  i=>{const a=i*2.399,r=Math.sqrt(i/N)*7;return[r*Math.cos(a),r*Math.sin(a),(i%2?1:-1)*Math.abs(Math.sin(a))*1.5]},
+  i=>{const s=Math.cbrt(N)|0,x=i%s,y=(i/s|0)%s,z=i/(s*s)|0;return[(x-s/2)*1.1,(y-s/2)*1.1,(z-s/2)*1.1]},
+  i=>{const f=i%6,u=((i/6|0)%12)/11-.5,v=((i/72|0)%12)/11-.5,c=[[u,v,.5],[u,v,-.5],[.5,u,v],[-.5,u,v],[u,.5,v],[u,-.5,v]][f];return c.map(q=>q*10)},
+  i=>{const t=i/N*Math.PI*2*16;const r=6*Math.exp(-i/N*2.5);return[Math.cos(t)*r,Math.sin(t)*r,(i/N-.5)*8]},
+  i=>{const a=i/N*Math.PI*2,k=i%3;return[Math.cos(a)*(4+k*1.6),Math.sin(a)*(4+k*1.6),Math.sin(a*6)*.8]},
+  i=>{const t=i/N;const b=i%2;return[(t-.5)*26,b?Math.sin(t*20)*3+2:-2+Math.cos(t*14),b?0:2]},
+  i=>{const g=i%4,a=(i/4)/(N/4)*Math.PI*2;return[(g%2?1:-1)*5+Math.cos(a)*2.5,(g<2?1:-1)*3+Math.sin(a)*2.5,0]},
+  i=>{const u=Math.acos(1-2*(i+.5)/N),v=Math.PI*(1+Math.sqrt(5))*i;return[Math.cos(v)*Math.sin(u)*7,Math.sin(v)*Math.sin(u)*7,Math.cos(u)*7]}];
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const P=new THREE.Points(G,new THREE.PointsMaterial({size:.13,vertexColors:true,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(P);
+ const M=140,lp=new Float32Array(M*6),LG=new THREE.BufferGeometry();LG.setAttribute('position',new THREE.BufferAttribute(lp,3));
+ const Ls=new THREE.LineSegments(LG,new THREE.LineBasicMaterial({color:0x8c7bff,transparent:true,opacity:.22,blending:THREE.AdditiveBlending}));S.add(Ls);
+ const pairs=[...Array(M)].map(()=>[Math.random()*N|0,Math.random()*N|0]);
+ const tk=new THREE.Mesh(new THREE.TorusKnotGeometry(2.2,.5,180,18,2,3),new THREE.MeshBasicMaterial({color:0x3ef0b5,wireframe:true,transparent:true,opacity:.12}));tk.position.set(9,-4,-6);S.add(tk);
+ const ico=new THREE.Mesh(new THREE.IcosahedronGeometry(2.4,1),new THREE.MeshBasicMaterial({color:0xff5470,wireframe:true,transparent:true,opacity:.14}));ico.position.set(-10,5,-8);S.add(ico);
+ window.morph=k=>{const f=shapes[k%shapes.length];for(let i=0;i<N;i++){const p=f(i);tgt[i*3]=p[0];tgt[i*3+1]=p[1];tgt[i*3+2]=p[2];
+   const c=pal[(i+k)%(k===3?3:4)===0?2:(i%3)];col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}G.attributes.color.needsUpdate=true};
+ morph(0);let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ function rs(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ (function loop(t){t*=.001;for(let i=0;i<N*3;i++)pos[i]+=(tgt[i]-pos[i])*.045;G.attributes.position.needsUpdate=true;
+  pairs.forEach(([a,b],j)=>{for(let q=0;q<3;q++){lp[j*6+q]=pos[a*3+q];lp[j*6+3+q]=pos[b*3+q]}});LG.attributes.position.needsUpdate=true;
+  if(!still){P.rotation.y=t*.12+mx*.6;P.rotation.x=Math.sin(t*.2)*.2+my*.4;Ls.rotation.copy(P.rotation);tk.rotation.x=t*.3;tk.rotation.y=t*.2;ico.rotation.y=-t*.25;ico.rotation.z=t*.15}
+  C.position.x+=(mx*3-C.position.x)*.03;C.position.y+=(-my*2-C.position.y)*.03;C.lookAt(0,0,0);R.render(S,C);requestAnimationFrame(loop)})(0);
+})();
+const h=parseInt((location.hash||'').replace('#s',''));go(isNaN(h)?0:h-1);
+</script>
