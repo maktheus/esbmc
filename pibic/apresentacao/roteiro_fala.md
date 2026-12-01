@@ -138,3 +138,7 @@ decisão finita, como uma tabela ou uma árvore, e verificá-la; verificar o có
 e gerar o escudo diretamente da especificação da planta. Para a indústria, a direção é uma camada de segurança
 verificável entre o LLM e o chão de fábrica, com a prova feita sobre o processo, e não sobre os pesos. O código e os
 registros estão no repositório. Obrigado.
+
+---
+**Atualização (resultado medido depois do roteiro): recorte combinado com a troca dos pesos.**
+Medimos as duas combinações que faltavam. Trocar só os pesos custa cerca de 0,16% de perplexidade e passa no critério. Somar o recorte leva a 2,5% e 2,6%, e reprova, igual ao recorte sozinho (2,4%). Então o dano vem do recorte, não dos pesos. Na acurácia não vimos perda, mas com 400 itens por teste o intervalo ainda cruza o limite, e por isso o veredito formal é reprovado.
