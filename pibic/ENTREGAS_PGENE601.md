@@ -16,8 +16,8 @@ pasta indica envio; o status “entregue/atrasado” e as notas não foram visto
 | Delta semanal (aberta em 29/09) | ~06/10 | — | **sem arquivo** |
 | Delta semanal (aberta em 06/10) | ~13/10 | possivelmente `main.pdf`/`main-1.pdf` (06/10) | não confirmado |
 | Apresentação parcial 1 (13/10, grupo na 3ª posição) | 13/10 | — | **sem slides na pasta** |
-| Delta semanal (aberta em 13/10) | ~20/10 | — | **sem arquivo** |
-| Delta semanal (aberta em 24/10) | ~31/10 | `relatorio_delta_1.pdf` e `relatorio_llm_8b_verificacao_formal.pdf` (23/10) | enviado |
+| Delta semanal (aberta em 13/10) | ~20/10 | `relatorio_delta_1.pdf` (Relatório Técnico Delta 1, consolidado em 22/10, enviado em 23/10): estabilidade assintótica, ciclo-limite, Z3 × ESBMC em 28 núcleos, guardrails SMT para LLM de 8B | enviado com atraso de ~3 dias |
+| Delta semanal (aberta em 24/10) | ~31/10 | `relatorio_llm_8b_verificacao_formal.pdf` (23/10) | enviado |
 | Delta semanal (aberta em 04/11) | ~10/11 | — | **sem arquivo** |
 | Delta semanal (2 atividades abertas em 10/11) | ~17/11 | Entrega I e II: `relatorio_1_comparativo_qwen7b_vs_nimble9b.pdf` (2 cópias), `relatorio_2_foco_especial_qwen_14b_27b_integral.pdf`, `relatorio_consolidado_descobertas_llm_verificacao.pdf` (12/11) | enviado |
 | Delta semanal (aberta em 17/11) | ~24/11 | Entrega III e IV: `relatorio_3_falhas_intrinsecas_qwen38_27b.pdf`, `relatorio_4_reparo_cirurgico_formal_sanitizer_qwen38_27b.pdf` (13/11) | enviado |
@@ -32,9 +32,9 @@ software KENOBI, de outro projeto, com dados pessoais. Parece anexado por engano
 
 ## Lacunas
 
-1. **Deltas sem arquivo:** semanas abertas em 29/09, 13/10 e 04/11 (e talvez 06/10). O trabalho dessas semanas
-   existe no repositório (commits de cart-pole/IC3 até 06/10; IC3, benchmarks Z3 × ESBMC e varredura de 14.641
-   estados em 22–23/10), mas não há documento enviado para essas atividades.
+1. **Deltas sem arquivo:** semana aberta em 29/09 (delta retroativo escrito em 01/12:
+   `pibic/deltas/delta_semana_2026-09-29.md`, validação IC3/PDR de 05/10) e semana aberta em 04/11 (nenhum
+   commit nem arquivo do projeto entre 03/11 e 11/11). A semana aberta em 06/10 tem só o `main.pdf` (06/10).
 2. **Apresentação parcial de 13/10:** nenhum slide na pasta.
 3. **Especificação do projeto:** o que foi enviado é um relatório de resultados; o guia do professor pede
    contexto, problema, objetivos com métrica, trabalhos correlatos com tabela, método, metodologia e cronograma.
