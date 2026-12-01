@@ -1,0 +1,50 @@
+diff --git a/src/models/qwen35.cpp b/src/models/qwen35.cpp
+index 5b05fc6..b6014f3 100644
+--- a/src/models/qwen35.cpp
++++ b/src/models/qwen35.cpp
+@@ -1,5 +1,21 @@
+ #include "models.h"
+ #include "llama-memory-recurrent.h"
++#include <cstdlib>
++#include <string>
++
++// FWS (Entrega IV, PATCH-01 parte de execucao): clipagem pre-RMS |z_i| <= tau na entrada de normas escolhidas.
++// FWS_CLIP_TAU=16 liga; FWS_CLIP_SITES="7:post,43:k,59:q" escolhe camada:norma (post=attn_post_norm,
++// q=attn_q_norm, k=attn_k_norm). Sem as variaveis, o grafo e identico ao original.
++static ggml_tensor * fws_clip(ggml_context * ctx, ggml_tensor * x, int il, const char * which) {
++    const char * tau_s = std::getenv("FWS_CLIP_TAU");
++    const char * sites = std::getenv("FWS_CLIP_SITES");
++    if (!tau_s || !sites) { return x; }
++    const std::string key = std::to_string(il) + ":" + which;
++    const std::string all = std::string(",") + sites + ",";
++    if (all.find("," + key + ",") == std::string::npos) { return x; }
++    const float tau = std::strtof(tau_s, nullptr);
++    return ggml_clamp(ctx, ggml_cont(ctx, x), -tau, tau);
++}
+ 
+ void llama_model_qwen35::load_arch_hparams(llama_model_loader & ml) {
+     ml.get_key(LLM_KV_ATTENTION_LAYERNORM_RMS_EPS,       hparams.f_norm_rms_eps);
+@@ -192,7 +208,7 @@ llama_model_qwen35::graph::graph(const llm_graph_params & params) :
+         ggml_tensor * ffn_residual = cur;
+ 
+         // Post-attention norm
+-        ggml_tensor * attn_post_norm = build_norm(cur, model.layers[il].attn_post_norm, nullptr, LLM_NORM_RMS, il);
++        ggml_tensor * attn_post_norm = build_norm(fws_clip(ctx0, cur, il, "post"), model.layers[il].attn_post_norm, nullptr, LLM_NORM_RMS, il);
+         cb(attn_post_norm, "attn_post_norm", il);
+ 
+         // Dense FFN layer - without residual connection
+@@ -309,12 +325,12 @@ ggml_tensor * llama_model_qwen35::graph::build_layer_attn(
+     cb(Qcur, "Qcur_reshaped", il);
+ 
+     // Apply Q normalization
+-    Qcur = build_norm(Qcur, model.layers[il].attn_q_norm, nullptr, LLM_NORM_RMS, il);
++    Qcur = build_norm(fws_clip(ctx0, Qcur, il, "q"), model.layers[il].attn_q_norm, nullptr, LLM_NORM_RMS, il);
+     cb(Qcur, "Qcur_normed", il);
+ 
+     // Apply K normalization
+     Kcur = ggml_reshape_3d(ctx0, Kcur, n_embd_head, n_head_kv, n_tokens);
+-    Kcur = build_norm(Kcur, model.layers[il].attn_k_norm, nullptr, LLM_NORM_RMS, il);
++    Kcur = build_norm(fws_clip(ctx0, Kcur, il, "k"), model.layers[il].attn_k_norm, nullptr, LLM_NORM_RMS, il);
+     cb(Kcur, "Kcur_normed", il);
+ 
+     ggml_tensor * gate = ggml_view_3d(ctx0, Qcur_full, n_embd_head, n_head, n_tokens,
