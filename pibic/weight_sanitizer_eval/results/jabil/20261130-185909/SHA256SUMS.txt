@@ -1,0 +1,10 @@
+﻿ef7edb566e3e2b2d31b29c1fdb0c89a4cc683597484c3dc2517919c615435a11  C:\Users\msuchoa_local\fws\data\wikitext-2-raw-v1.zip
+8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6  C:\Users\msuchoa_local\fws\cudart-llama-bin-win-cuda-12.4-x64.zip
+5d9a7dbea52ec7f130c4b752c78735f0fed2a97dba27be6a43f57e1baa5a418a  C:\Users\msuchoa_local\fws\llama-b12800-bin-win-cuda-12.4-x64.zip
+d572539320eb2050e858ca34b495bbe2103e3b3f1391a9c3bcdf215b0bb93bd1  C:\Users\msuchoa_local\fws\data\hellaswag_val_full.txt
+470af3a74eccacfaf6f43b08aabf510f61e6c92fe20d17241ded934151e225fa  C:\Users\msuchoa_local\fws\data\mmlu-validation.bin
+ef7edb566e3e2b2d31b29c1fdb0c89a4cc683597484c3dc2517919c615435a11  C:\Users\msuchoa_local\fws\data\wikitext-2-raw-v1.zip
+6726173ef65ffdc4abb0d28b755375d288ffb3eb41633bd833288c411c8ebf7c  C:\Users\msuchoa_local\fws\data\winogrande-debiased-eval.csv
+173c87a53759e0201f33e0ccf978e510c2042d7f2cb78229d9a50d79b9e7dd08  C:\Users\msuchoa_local\fws\data\wikitext-2-raw\wiki.test.raw
+6707892fa3788b5ab9ed78ab5ff37d9fe825f6011a2ad4fcd6a6d467f0e7da57  C:\Users\msuchoa_local\fws\data\wikitext-2-raw\wiki.train.raw
+4cd0f6876d07a413aa911261ff6d363c72d757d47f0fdd6015702014c89cb9c7  C:\Users\msuchoa_local\fws\data\wikitext-2-raw\wiki.valid.raw

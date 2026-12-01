@@ -1,0 +1,18 @@
+{
+ "M0_original": {
+  "ok": true,
+  "prompt": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.<|im_end|>\n<|im_start|>user\nOi<|im_end|>\n<|im_start|>assistant\n<think>\n"
+ },
+ "M6_patch04_default_none": {
+  "ok": false,
+  "error": "Unexpected reasoning effort . Supported types are xhigh (default), medium, and low."
+ },
+ "M7_kit_reasoning_effort_none": {
+  "ok": false,
+  "error": "Unexpected reasoning effort none. Supported types are xhigh (default), medium, and low."
+ },
+ "M7_enable_thinking_false": {
+  "ok": true,
+  "prompt": "<|im_start|>user\nOi<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+ }
+}

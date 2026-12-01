@@ -1,0 +1,246 @@
+{
+  "base": {
+    "path": "C:\\Users\\Administrador\\.ollama\\models\\blobs\\sha256-f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d",
+    "sha256": "f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d",
+    "copy_for_task": "C:\\Users\\msuchoa_local\\fws\\variants\\M0.gguf"
+  },
+  "variants": {
+    "M0": {
+      "description": "Modelo original",
+      "gguf": "C:\\Users\\msuchoa_local\\fws\\variants\\M0.gguf",
+      "sha256": "f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d",
+      "weight_patches": [],
+      "runtime": {},
+      "measured_edits": [],
+      "mismatches_vs_report": []
+    },
+    "M1": {
+      "description": "Apenas substituicao dos pesos nulos",
+      "gguf": "C:\\Users\\msuchoa_local\\fws\\variants\\sha256-f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d.M1.gguf",
+      "sha256": "da55ad10f1773f2c817188a303fb34978511e75d7837d7299602f695820fb8aa",
+      "weight_patches": [
+        "P01_GAMMA",
+        "P01_GAMMA_K43",
+        "P01_GAMMA_Q59"
+      ],
+      "runtime": {},
+      "measured_edits": [
+        {
+          "patch": "P01_GAMMA",
+          "tensor": "blk.7.post_attention_norm.weight",
+          "dtype": "F32",
+          "index": 3994,
+          "before": 0.0,
+          "after": 0.125,
+          "expected_before": 0.0
+        },
+        {
+          "patch": "P01_GAMMA_K43",
+          "tensor": "blk.43.attn_k_norm.weight",
+          "dtype": "F32",
+          "index": 32,
+          "before": 0.0,
+          "after": 0.125,
+          "expected_before": 0.0
+        },
+        {
+          "patch": "P01_GAMMA_Q59",
+          "tensor": "blk.59.attn_q_norm.weight",
+          "dtype": "F32",
+          "index": 1,
+          "before": 0.0,
+          "after": 0.125,
+          "expected_before": 0.0
+        }
+      ],
+      "mismatches_vs_report": []
+    },
+    "M4": {
+      "description": "Apenas PATCH-02",
+      "gguf": "C:\\Users\\msuchoa_local\\fws\\variants\\sha256-f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d.M4.gguf",
+      "sha256": "a146214e552c6ce5287ff332aa1d86adb9f591666e1d95a3168a8dc3ab58c1b0",
+      "weight_patches": [
+        "P02_SIGN",
+        "P02_SIGN_K47",
+        "P02_SIGN_K59"
+      ],
+      "runtime": {},
+      "measured_edits": [
+        {
+          "patch": "P02_SIGN",
+          "tensor": "blk.31.attn_k_norm.weight",
+          "dtype": "F32",
+          "index": 0,
+          "before": -0.1484375,
+          "after": 0.1484375,
+          "expected_before": -0.1484375
+        },
+        {
+          "patch": "P02_SIGN_K47",
+          "tensor": "blk.47.attn_k_norm.weight",
+          "dtype": "F32",
+          "index": 0,
+          "before": -0.0390625,
+          "after": 0.0390625,
+          "expected_before": -0.0390625
+        },
+        {
+          "patch": "P02_SIGN_K59",
+          "tensor": "blk.59.attn_k_norm.weight",
+          "dtype": "F32",
+          "index": 32,
+          "before": -0.0078125,
+          "after": 0.0078125,
+          "expected_before": -0.0078125
+        }
+      ],
+      "mismatches_vs_report": []
+    },
+    "M5": {
+      "description": "Apenas PATCH-03",
+      "gguf": "C:\\Users\\msuchoa_local\\fws\\variants\\sha256-f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d.M5.gguf",
+      "sha256": "8cd137607dd14a1b0fa63595241690a404947e4dee81d7395547cc119517a803",
+      "weight_patches": [
+        "P03_DECAY"
+      ],
+      "runtime": {},
+      "measured_edits": [
+        {
+          "patch": "P03_DECAY",
+          "tensor": "blk.12.ssm_a",
+          "dtype": "F32",
+          "index": 41,
+          "before": -139.4212646484375,
+          "after": -20.0,
+          "expected_before": -139.4212646484375
+        },
+        {
+          "patch": "P03_DECAY",
+          "tensor": "blk.12.ssm_a",
+          "dtype": "F32",
+          "index": 9,
+          "before": -102.00277709960938,
+          "after": -20.0,
+          "expected_before": -102.00277709960938
+        }
+      ],
+      "mismatches_vs_report": []
+    },
+    "M6": {
+      "description": "Apenas PATCH-04 (template)",
+      "gguf": "C:\\Users\\msuchoa_local\\fws\\variants\\M0.gguf",
+      "sha256": "f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d",
+      "weight_patches": [],
+      "runtime": {
+        "llama_args": "--jinja --chat-template-file config/template_patched.jinja"
+      },
+      "measured_edits": [],
+      "mismatches_vs_report": []
+    },
+    "M7": {
+      "description": "Original com raciocinio desligado por parametro de requisicao",
+      "gguf": "C:\\Users\\msuchoa_local\\fws\\variants\\M0.gguf",
+      "sha256": "f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d",
+      "weight_patches": [],
+      "runtime": {
+        "think": false,
+        "template_kwargs": {
+          "reasoning_effort": "none"
+        },
+        "_nota": "ajuste template_kwargs para a variavel que plan.json/template_vars mostrar"
+      },
+      "measured_edits": [],
+      "mismatches_vs_report": []
+    },
+    "M8": {
+      "description": "Todos os patches de pesos",
+      "gguf": "C:\\Users\\msuchoa_local\\fws\\variants\\sha256-f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d.M8.gguf",
+      "sha256": "610a7fc493f340a1adbd7d5917aff80cca89e6d15cf1d93829a8de7214b0df7f",
+      "weight_patches": [
+        "P01_GAMMA",
+        "P01_GAMMA_K43",
+        "P01_GAMMA_Q59",
+        "P02_SIGN",
+        "P02_SIGN_K47",
+        "P02_SIGN_K59",
+        "P03_DECAY"
+      ],
+      "runtime": {},
+      "measured_edits": [
+        {
+          "patch": "P01_GAMMA",
+          "tensor": "blk.7.post_attention_norm.weight",
+          "dtype": "F32",
+          "index": 3994,
+          "before": 0.0,
+          "after": 0.125,
+          "expected_before": 0.0
+        },
+        {
+          "patch": "P01_GAMMA_K43",
+          "tensor": "blk.43.attn_k_norm.weight",
+          "dtype": "F32",
+          "index": 32,
+          "before": 0.0,
+          "after": 0.125,
+          "expected_before": 0.0
+        },
+        {
+          "patch": "P01_GAMMA_Q59",
+          "tensor": "blk.59.attn_q_norm.weight",
+          "dtype": "F32",
+          "index": 1,
+          "before": 0.0,
+          "after": 0.125,
+          "expected_before": 0.0
+        },
+        {
+          "patch": "P02_SIGN",
+          "tensor": "blk.31.attn_k_norm.weight",
+          "dtype": "F32",
+          "index": 0,
+          "before": -0.1484375,
+          "after": 0.1484375,
+          "expected_before": -0.1484375
+        },
+        {
+          "patch": "P02_SIGN_K47",
+          "tensor": "blk.47.attn_k_norm.weight",
+          "dtype": "F32",
+          "index": 0,
+          "before": -0.0390625,
+          "after": 0.0390625,
+          "expected_before": -0.0390625
+        },
+        {
+          "patch": "P02_SIGN_K59",
+          "tensor": "blk.59.attn_k_norm.weight",
+          "dtype": "F32",
+          "index": 32,
+          "before": -0.0078125,
+          "after": 0.0078125,
+          "expected_before": -0.0078125
+        },
+        {
+          "patch": "P03_DECAY",
+          "tensor": "blk.12.ssm_a",
+          "dtype": "F32",
+          "index": 41,
+          "before": -139.4212646484375,
+          "after": -20.0,
+          "expected_before": -139.4212646484375
+        },
+        {
+          "patch": "P03_DECAY",
+          "tensor": "blk.12.ssm_a",
+          "dtype": "F32",
+          "index": 9,
+          "before": -102.00277709960938,
+          "after": -20.0,
+          "expected_before": -102.00277709960938
+        }
+      ],
+      "mismatches_vs_report": []
+    }
+  }
+}

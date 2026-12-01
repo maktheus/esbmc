@@ -1,0 +1,26 @@
+{
+  "run": "results\\jabil\\smoke_20261130-185409",
+  "variants": {
+    "M0": {
+      "ppl": {
+        "ppl": 5.8363,
+        "ppl_stderr": 0.45536
+      },
+      "hellaswag": {
+        "n": 20,
+        "acc": 0.7,
+        "final": null
+      },
+      "winogrande": {
+        "n": 20,
+        "acc": 0.75,
+        "final": null
+      },
+      "mmlu": {
+        "n": 20,
+        "acc": 0.5,
+        "final": 50.0
+      }
+    }
+  }
+}
