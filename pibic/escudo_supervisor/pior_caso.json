@@ -1,0 +1,452 @@
+{
+ "1000": {
+  "pico": 1065,
+  "transborda": true,
+  "trajetoria": [
+   {
+    "passo": 0,
+    "leitura": 1000,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 1025
+   },
+   {
+    "passo": 1,
+    "leitura": 1020,
+    "cmd": 1,
+    "valvula": 0,
+    "nivel": 1045
+   },
+   {
+    "passo": 2,
+    "leitura": 1040,
+    "cmd": 1,
+    "valvula": 0,
+    "nivel": 1065
+   },
+   {
+    "passo": 3,
+    "leitura": 1060,
+    "cmd": 1,
+    "valvula": 1,
+    "nivel": 1045
+   },
+   {
+    "passo": 4,
+    "leitura": 1040,
+    "cmd": 1,
+    "valvula": 1,
+    "nivel": 1025
+   },
+   {
+    "passo": 5,
+    "leitura": 1020,
+    "cmd": 1,
+    "valvula": 1,
+    "nivel": 1005
+   },
+   {
+    "passo": 6,
+    "leitura": 1000,
+    "cmd": 0,
+    "valvula": 1,
+    "nivel": 985
+   },
+   {
+    "passo": 7,
+    "leitura": 980,
+    "cmd": 0,
+    "valvula": 1,
+    "nivel": 965
+   },
+   {
+    "passo": 8,
+    "leitura": 960,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 985
+   },
+   {
+    "passo": 9,
+    "leitura": 980,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 1005
+   },
+   {
+    "passo": 10,
+    "leitura": 1000,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 1025
+   },
+   {
+    "passo": 11,
+    "leitura": 1020,
+    "cmd": 1,
+    "valvula": 0,
+    "nivel": 1045
+   }
+  ]
+ },
+ "950": {
+  "pico": 1015,
+  "transborda": true,
+  "trajetoria": [
+   {
+    "passo": 0,
+    "leitura": 950,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 975
+   },
+   {
+    "passo": 1,
+    "leitura": 970,
+    "cmd": 1,
+    "valvula": 0,
+    "nivel": 995
+   },
+   {
+    "passo": 2,
+    "leitura": 990,
+    "cmd": 1,
+    "valvula": 0,
+    "nivel": 1015
+   },
+   {
+    "passo": 3,
+    "leitura": 1010,
+    "cmd": 1,
+    "valvula": 1,
+    "nivel": 995
+   },
+   {
+    "passo": 4,
+    "leitura": 990,
+    "cmd": 1,
+    "valvula": 1,
+    "nivel": 975
+   },
+   {
+    "passo": 5,
+    "leitura": 970,
+    "cmd": 1,
+    "valvula": 1,
+    "nivel": 955
+   },
+   {
+    "passo": 6,
+    "leitura": 950,
+    "cmd": 0,
+    "valvula": 1,
+    "nivel": 935
+   },
+   {
+    "passo": 7,
+    "leitura": 930,
+    "cmd": 0,
+    "valvula": 1,
+    "nivel": 915
+   },
+   {
+    "passo": 8,
+    "leitura": 910,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 935
+   },
+   {
+    "passo": 9,
+    "leitura": 930,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 955
+   },
+   {
+    "passo": 10,
+    "leitura": 950,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 975
+   },
+   {
+    "passo": 11,
+    "leitura": 970,
+    "cmd": 1,
+    "valvula": 0,
+    "nivel": 995
+   }
+  ]
+ },
+ "940": {
+  "pico": 1005,
+  "transborda": true,
+  "trajetoria": [
+   {
+    "passo": 0,
+    "leitura": 940,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 965
+   },
+   {
+    "passo": 1,
+    "leitura": 960,
+    "cmd": 1,
+    "valvula": 0,
+    "nivel": 985
+   },
+   {
+    "passo": 2,
+    "leitura": 980,
+    "cmd": 1,
+    "valvula": 0,
+    "nivel": 1005
+   },
+   {
+    "passo": 3,
+    "leitura": 1000,
+    "cmd": 1,
+    "valvula": 1,
+    "nivel": 985
+   },
+   {
+    "passo": 4,
+    "leitura": 980,
+    "cmd": 1,
+    "valvula": 1,
+    "nivel": 965
+   },
+   {
+    "passo": 5,
+    "leitura": 960,
+    "cmd": 1,
+    "valvula": 1,
+    "nivel": 945
+   },
+   {
+    "passo": 6,
+    "leitura": 940,
+    "cmd": 0,
+    "valvula": 1,
+    "nivel": 925
+   },
+   {
+    "passo": 7,
+    "leitura": 920,
+    "cmd": 0,
+    "valvula": 1,
+    "nivel": 905
+   },
+   {
+    "passo": 8,
+    "leitura": 900,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 925
+   },
+   {
+    "passo": 9,
+    "leitura": 920,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 945
+   },
+   {
+    "passo": 10,
+    "leitura": 940,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 965
+   },
+   {
+    "passo": 11,
+    "leitura": 960,
+    "cmd": 1,
+    "valvula": 0,
+    "nivel": 985
+   }
+  ]
+ },
+ "935": {
+  "pico": 1000,
+  "transborda": false,
+  "trajetoria": [
+   {
+    "passo": 0,
+    "leitura": 935,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 960
+   },
+   {
+    "passo": 1,
+    "leitura": 955,
+    "cmd": 1,
+    "valvula": 0,
+    "nivel": 980
+   },
+   {
+    "passo": 2,
+    "leitura": 975,
+    "cmd": 1,
+    "valvula": 0,
+    "nivel": 1000
+   },
+   {
+    "passo": 3,
+    "leitura": 995,
+    "cmd": 1,
+    "valvula": 1,
+    "nivel": 980
+   },
+   {
+    "passo": 4,
+    "leitura": 975,
+    "cmd": 1,
+    "valvula": 1,
+    "nivel": 960
+   },
+   {
+    "passo": 5,
+    "leitura": 955,
+    "cmd": 1,
+    "valvula": 1,
+    "nivel": 940
+   },
+   {
+    "passo": 6,
+    "leitura": 935,
+    "cmd": 0,
+    "valvula": 1,
+    "nivel": 920
+   },
+   {
+    "passo": 7,
+    "leitura": 915,
+    "cmd": 0,
+    "valvula": 1,
+    "nivel": 900
+   },
+   {
+    "passo": 8,
+    "leitura": 895,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 920
+   },
+   {
+    "passo": 9,
+    "leitura": 915,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 940
+   },
+   {
+    "passo": 10,
+    "leitura": 935,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 960
+   },
+   {
+    "passo": 11,
+    "leitura": 955,
+    "cmd": 1,
+    "valvula": 0,
+    "nivel": 980
+   }
+  ]
+ },
+ "900": {
+  "pico": 965,
+  "transborda": false,
+  "trajetoria": [
+   {
+    "passo": 0,
+    "leitura": 900,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 925
+   },
+   {
+    "passo": 1,
+    "leitura": 920,
+    "cmd": 1,
+    "valvula": 0,
+    "nivel": 945
+   },
+   {
+    "passo": 2,
+    "leitura": 940,
+    "cmd": 1,
+    "valvula": 0,
+    "nivel": 965
+   },
+   {
+    "passo": 3,
+    "leitura": 960,
+    "cmd": 1,
+    "valvula": 1,
+    "nivel": 945
+   },
+   {
+    "passo": 4,
+    "leitura": 940,
+    "cmd": 1,
+    "valvula": 1,
+    "nivel": 925
+   },
+   {
+    "passo": 5,
+    "leitura": 920,
+    "cmd": 1,
+    "valvula": 1,
+    "nivel": 905
+   },
+   {
+    "passo": 6,
+    "leitura": 900,
+    "cmd": 0,
+    "valvula": 1,
+    "nivel": 885
+   },
+   {
+    "passo": 7,
+    "leitura": 880,
+    "cmd": 0,
+    "valvula": 1,
+    "nivel": 865
+   },
+   {
+    "passo": 8,
+    "leitura": 860,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 885
+   },
+   {
+    "passo": 9,
+    "leitura": 880,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 905
+   },
+   {
+    "passo": 10,
+    "leitura": 900,
+    "cmd": 0,
+    "valvula": 0,
+    "nivel": 925
+   },
+   {
+    "passo": 11,
+    "leitura": 920,
+    "cmd": 1,
+    "valvula": 0,
+    "nivel": 945
+   }
+  ]
+ }
+}

@@ -1,0 +1,1453 @@
+ESBMC version 6.8.0 64-bit x86_64 windows
+file malha_fechada.c: Parsing
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.154s
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Unwinding loop 1  iteration  1   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  2   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  3   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  4   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  5   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  6   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  7   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  8   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  9   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  10   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  11   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  12   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  13   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  14   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  15   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  16   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  17   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  18   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  19   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  20   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  21   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  22   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  23   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  24   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  25   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  26   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  27   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  28   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  29   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  30   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  31   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  32   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  33   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  34   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  35   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  36   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  37   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  38   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  39   file malha_fechada.c line 35 function main
+Not unwinding 
+Symex completed in: 0.016s (1096 assignments)
+Slicing time: 0.001s (removed 247 assignments)
+Generated 40 VCC(s), 40 remaining after simplification (849 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.002s
+Solving with solver Z3 v4.8.9
+Encoding to solver time: 0.002s
+Runtime decision procedure: 215.624s
+Building error trace
+
+Counterexample:
+
+State 1 file malha_fechada.c line 30 function main thread 0
+----------------------------------------------------
+  nivel = 576 (00000000 00000000 00000010 01000000)
+
+State 2 file malha_fechada.c line 31 function main thread 0
+----------------------------------------------------
+  leitura = -448 (11111111 11111111 11111110 01000000)
+
+State 3 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 1 (00000000 00000000 00000000 00000001)
+
+State 4 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = -1 (11111111 11111111 11111111 11111111)
+
+State 5 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = -1 (11111111 11111111 11111111 11111111)
+
+State 6 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 4 (00000000 00000000 00000000 00000100)
+
+State 7 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -452 (11111111 11111111 11111110 00111100)
+
+State 9 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 10 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -444 (11111111 11111111 11111110 01000100)
+
+State 11 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 12 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 13 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = -1 (11111111 11111111 11111111 11111111)
+
+State 14 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 15 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 4 (00000000 00000000 00000000 00000100)
+
+State 16 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -448 (11111111 11111111 11111110 01000000)
+
+State 18 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = -4 (11111111 11111111 11111111 11111100)
+
+State 19 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -444 (11111111 11111111 11111110 01000100)
+
+State 20 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 21 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 22 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = -1 (11111111 11111111 11111111 11111111)
+
+State 23 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 24 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 25 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 7 (00000000 00000000 00000000 00000111)
+
+State 26 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -441 (11111111 11111111 11111110 01000111)
+
+State 28 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 2 (00000000 00000000 00000000 00000010)
+
+State 29 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -475 (11111111 11111111 11111110 00100101)
+
+State 30 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 31 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 32 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 33 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 34 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 35 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 1 (00000000 00000000 00000000 00000001)
+
+State 36 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -474 (11111111 11111111 11111110 00100110)
+
+State 38 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 2 (00000000 00000000 00000000 00000010)
+
+State 39 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -474 (11111111 11111111 11111110 00100110)
+
+State 40 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 41 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 42 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 43 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 44 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 45 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 16 (00000000 00000000 00000000 00010000)
+
+State 46 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -488 (11111111 11111111 11111110 00011000)
+
+State 48 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 4 (00000000 00000000 00000000 00000100)
+
+State 49 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -460 (11111111 11111111 11111110 00110100)
+
+State 50 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 1 (00000000 00000000 00000000 00000001)
+
+State 51 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = -1 (11111111 11111111 11111111 11111111)
+
+State 52 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 53 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 54 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = -1 (11111111 11111111 11111111 11111111)
+
+State 55 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 1 (00000000 00000000 00000000 00000001)
+
+State 56 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -457 (11111111 11111111 11111110 00110111)
+
+State 58 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 59 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -455 (11111111 11111111 11111110 00111001)
+
+State 60 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 1 (00000000 00000000 00000000 00000001)
+
+State 61 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = -1 (11111111 11111111 11111111 11111111)
+
+State 62 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 63 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = -1 (11111111 11111111 11111111 11111111)
+
+State 64 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = -1 (11111111 11111111 11111111 11111111)
+
+State 65 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 4 (00000000 00000000 00000000 00000100)
+
+State 66 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -459 (11111111 11111111 11111110 00110101)
+
+State 68 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 69 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -451 (11111111 11111111 11111110 00111101)
+
+State 70 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 1 (00000000 00000000 00000000 00000001)
+
+State 71 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = -1 (11111111 11111111 11111111 11111111)
+
+State 72 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = -1 (11111111 11111111 11111111 11111111)
+
+State 73 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = -1 (11111111 11111111 11111111 11111111)
+
+State 74 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = -1 (11111111 11111111 11111111 11111111)
+
+State 75 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 76 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -463 (11111111 11111111 11111110 00110001)
+
+State 78 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 79 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -471 (11111111 11111111 11111110 00101001)
+
+State 80 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 81 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 82 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = -1 (11111111 11111111 11111111 11111111)
+
+State 83 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = -1 (11111111 11111111 11111111 11111111)
+
+State 84 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 85 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 19 (00000000 00000000 00000000 00010011)
+
+State 86 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -484 (11111111 11111111 11111110 00011100)
+
+State 88 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = -5 (11111111 11111111 11111111 11111011)
+
+State 89 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -497 (11111111 11111111 11111110 00001111)
+
+State 90 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 2 (00000000 00000000 00000000 00000010)
+
+State 91 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 92 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = -1 (11111111 11111111 11111111 11111111)
+
+State 93 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 94 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 95 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 9 (00000000 00000000 00000000 00001001)
+
+State 96 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -499 (11111111 11111111 11111110 00001101)
+
+State 98 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 4 (00000000 00000000 00000000 00000100)
+
+State 99 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -15 (11111111 11111111 11111111 11110001)
+
+State 100 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 2 (00000000 00000000 00000000 00000010)
+
+State 101 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 102 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 103 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 104 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 105 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 0 (00000000 00000000 00000000 00000000)
+
+State 106 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -11 (11111111 11111111 11111111 11110101)
+
+State 108 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 109 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -11 (11111111 11111111 11111111 11110101)
+
+State 110 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 1 (00000000 00000000 00000000 00000001)
+
+State 111 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = -1 (11111111 11111111 11111111 11111111)
+
+State 112 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 113 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 114 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = -1 (11111111 11111111 11111111 11111111)
+
+State 115 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 11 (00000000 00000000 00000000 00001011)
+
+State 116 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -16 (11111111 11111111 11111111 11110000)
+
+State 118 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 5 (00000000 00000000 00000000 00000101)
+
+State 119 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -515 (11111111 11111111 11111101 11111101)
+
+State 120 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 121 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 122 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 123 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = -1 (11111111 11111111 11111111 11111111)
+
+State 124 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 125 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 3 (00000000 00000000 00000000 00000011)
+
+State 126 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -513 (11111111 11111111 11111101 11111111)
+
+State 128 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 129 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -509 (11111111 11111111 11111110 00000011)
+
+State 130 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 131 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 132 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = -1 (11111111 11111111 11111111 11111111)
+
+State 133 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 134 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 135 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 16 (00000000 00000000 00000000 00010000)
+
+State 136 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -525 (11111111 11111111 11111101 11110011)
+
+State 138 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 139 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -21 (11111111 11111111 11111111 11101011)
+
+State 140 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 141 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 142 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 143 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 144 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 145 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 146 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -33 (11111111 11111111 11111111 11011111)
+
+State 148 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 5 (00000000 00000000 00000000 00000101)
+
+State 149 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -4 (11111111 11111111 11111111 11111100)
+
+State 150 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 2 (00000000 00000000 00000000 00000010)
+
+State 151 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 152 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 153 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 154 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 155 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 156 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -13 (11111111 11111111 11111111 11110011)
+
+State 158 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 1 (00000000 00000000 00000000 00000001)
+
+State 159 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -494 (11111111 11111111 11111110 00010010)
+
+State 160 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 161 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 162 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 163 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 164 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 165 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 19 (00000000 00000000 00000000 00010011)
+
+State 166 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -506 (11111111 11111111 11111110 00000110)
+
+State 168 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 1 (00000000 00000000 00000000 00000001)
+
+State 169 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -475 (11111111 11111111 11111110 00100101)
+
+State 170 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 171 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 172 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 173 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 174 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 175 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 176 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -486 (11111111 11111111 11111110 00011010)
+
+State 178 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 2 (00000000 00000000 00000000 00000010)
+
+State 179 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -456 (11111111 11111111 11111110 00111000)
+
+State 180 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 181 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 182 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 183 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 184 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 185 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 186 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -466 (11111111 11111111 11111110 00101110)
+
+State 188 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 189 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -434 (11111111 11111111 11111110 01001110)
+
+State 190 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 2 (00000000 00000000 00000000 00000010)
+
+State 191 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 192 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 193 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 194 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 195 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 196 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -446 (11111111 11111111 11111110 01000010)
+
+State 198 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 2 (00000000 00000000 00000000 00000010)
+
+State 199 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -416 (11111111 11111111 11111110 01100000)
+
+State 200 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 201 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 202 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 203 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 204 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 205 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 206 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -426 (11111111 11111111 11111110 01010110)
+
+State 208 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 2 (00000000 00000000 00000000 00000010)
+
+State 209 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -396 (11111111 11111111 11111110 01110100)
+
+State 210 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 211 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 212 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 213 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 214 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 215 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 18 (00000000 00000000 00000000 00010010)
+
+State 216 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -408 (11111111 11111111 11111110 01101000)
+
+State 218 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 219 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -376 (11111111 11111111 11111110 10001000)
+
+State 220 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 2 (00000000 00000000 00000000 00000010)
+
+State 221 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 222 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 223 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 224 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 225 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 226 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -388 (11111111 11111111 11111110 01111100)
+
+State 228 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 229 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -356 (11111111 11111111 11111110 10011100)
+
+State 230 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 2 (00000000 00000000 00000000 00000010)
+
+State 231 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 232 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 233 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 234 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 235 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 236 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -368 (11111111 11111111 11111110 10010000)
+
+State 238 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 1 (00000000 00000000 00000000 00000001)
+
+State 239 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -337 (11111111 11111111 11111110 10101111)
+
+State 240 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 241 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 242 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 243 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 244 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 245 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 15 (00000000 00000000 00000000 00001111)
+
+State 246 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -337 (11111111 11111111 11111110 10101111)
+
+State 248 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 249 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -321 (11111111 11111111 11111110 10111111)
+
+State 250 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 251 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 252 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 253 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 254 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 255 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 19 (00000000 00000000 00000000 00010011)
+
+State 256 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -334 (11111111 11111111 11111110 10110010)
+
+State 258 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 259 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -302 (11111111 11111111 11111110 11010010)
+
+State 260 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 261 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 262 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 263 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 264 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 265 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 266 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -314 (11111111 11111111 11111110 11000110)
+
+State 268 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 1 (00000000 00000000 00000000 00000001)
+
+State 269 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -283 (11111111 11111111 11111110 11100101)
+
+State 270 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 271 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 272 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 273 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 274 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 275 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 276 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -294 (11111111 11111111 11111110 11011010)
+
+State 278 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = -5 (11111111 11111111 11111111 11111011)
+
+State 279 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -267 (11111111 11111111 11111110 11110101)
+
+State 280 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 281 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 282 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 283 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 284 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 285 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 286 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -274 (11111111 11111111 11111110 11101110)
+
+State 288 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 4 (00000000 00000000 00000000 00000100)
+
+State 289 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -246 (11111111 11111111 11111111 00001010)
+
+State 290 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 291 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 292 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 293 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 294 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 295 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 19 (00000000 00000000 00000000 00010011)
+
+State 296 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -255 (11111111 11111111 11111111 00000001)
+
+State 298 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 299 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -223 (11111111 11111111 11111111 00100001)
+
+State 300 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 301 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 302 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 303 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 304 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 305 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 306 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -235 (11111111 11111111 11111111 00010101)
+
+State 308 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 4 (00000000 00000000 00000000 00000100)
+
+State 309 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -207 (11111111 11111111 11111111 00110001)
+
+State 310 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 311 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 312 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 313 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 314 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 315 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 316 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -215 (11111111 11111111 11111111 00101001)
+
+State 318 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 5 (00000000 00000000 00000000 00000101)
+
+State 319 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -186 (11111111 11111111 11111111 01000110)
+
+State 320 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 321 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 322 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 323 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 324 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 325 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 326 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -195 (11111111 11111111 11111111 00111101)
+
+State 328 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 2 (00000000 00000000 00000000 00000010)
+
+State 329 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -165 (11111111 11111111 11111111 01011011)
+
+State 330 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 331 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 332 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 333 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 334 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 335 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 336 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -175 (11111111 11111111 11111111 01010001)
+
+State 338 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 339 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -143 (11111111 11111111 11111111 01110001)
+
+State 340 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 341 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 342 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 343 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 344 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 345 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 346 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -155 (11111111 11111111 11111111 01100101)
+
+State 348 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 349 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -123 (11111111 11111111 11111111 10000101)
+
+State 350 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 2 (00000000 00000000 00000000 00000010)
+
+State 351 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 352 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 353 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 354 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 355 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 356 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -135 (11111111 11111111 11111111 01111001)
+
+State 358 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 359 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -103 (11111111 11111111 11111111 10011001)
+
+State 360 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 361 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 362 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 363 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 364 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 365 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 366 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -115 (11111111 11111111 11111111 10001101)
+
+State 368 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 0 (00000000 00000000 00000000 00000000)
+
+State 369 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -83 (11111111 11111111 11111111 10101101)
+
+State 370 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 0 (00000000 00000000 00000000 00000000)
+
+State 371 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = 0 (00000000 00000000 00000000 00000000)
+
+State 372 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 373 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 374 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = 0 (00000000 00000000 00000000 00000000)
+
+State 375 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 376 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -95 (11111111 11111111 11111111 10100001)
+
+State 378 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 379 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = 0 (00000000 00000000 00000000 00000000)
+
+State 380 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 381 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -75 (11111111 11111111 11111111 10110101)
+
+State 383 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  valvula = 0 (00000000 00000000 00000000 00000000)
+
+State 384 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 20 (00000000 00000000 00000000 00010100)
+
+State 385 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -55 (11111111 11111111 11111111 11001001)
+
+State 386 file malha_fechada.c line 49 function main thread 0
+----------------------------------------------------
+Violated property:
+  file malha_fechada.c line 49 function main
+  o tanque nunca transborda
+  (_Bool)(nivel <= 1000)
+
+
+VERIFICATION FAILED

@@ -31,7 +31,7 @@
 | A arquitetura do 27B está certa? | Não: são 16 atenção + 48 espaço de estados (o texto dizia 49 + 16) | `revisao_entrega2/ANALISE.md` |
 | As correções mudam o 27B? | Não; pesos nulos sobem a perplexidade 0,16%; template não carrega | `weight_sanitizer_eval/results/jabil/20261130-185909/` |
 | O LLM erra no tanque? | Sim: Qwen texto livre 15/15 transbordos; Nimble 0/15 | `revisao_entrega1/comparacao_q4_q8.json`, `nimble_supervisorio.json` |
-| Garantia formal útil? | Sim, no filtro: ESBMC prova P1/P2; transbordo 15/15 → 0/15 | `pibic/escudo_supervisor/` |
+| Garantia formal útil? | Sim, no laço fechado: ESBMC prova por k-indução que o tanque nunca transborda com limiar ≤ 935 e acha contraexemplo com ≥ 940 | `pibic/escudo_supervisor/malha_fechada.c`, `mf_*.esbmc.log` |
 
 ## 4. Entregáveis da disciplina
 
@@ -50,7 +50,7 @@
 |---|---|---|
 | Clipagem pré-RMS (M2, M3, M9) no 27B | patch pronto e compilado no WSL desta máquina; testado no Nimble-9B (ver seção 6); falta medir no 27B | `pibic/weight_sanitizer_eval/CONTINUAR.md` |
 | Máquina Jabil (27B real) | `ssh msuchoa_local@<IP>`; IP muda (era 10.56.36.72, depois .64); caiu em 01/12 10h58 | confira a chave ED25519 `SHA256:GTPlnhEz…` antes de aceitar IP novo |
-| Escudo em malha fechada (k-indução) | não feito | próximo passo do slide 14 |
+| Escudo em malha fechada (k-indução) | **feito** (limiar seguro 935) | `pibic/escudo_supervisor/README.md` |
 | Cota mais justa que intervalos (CROWN) | não feito | — |
 | Amplificação no Nimble (qwen35) | não feito; exige forward Gated DeltaNet | — |
 | C4, GSM8K, IFEval, RULER | não medidos | dados não baixados |

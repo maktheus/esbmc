@@ -32,3 +32,20 @@ de `escudo.h` (não havia compilador C na máquina); a prova vale para o código
 Achado lateral: com `__ESBMC_assume` ou com guarda `if (...) return 0;`, o rastro do ESBMC 6.8 no Windows imprimiu
 valores fora do domínio (nível −5) num contraexemplo verdadeiro. Os harnesses constroem o domínio por aritmética
 (`nondet_uint() % 1001`), e o contraexemplo passou a ser coerente.
+
+## Laço fechado com a física do tanque (01/12/2026, tarde)
+
+`malha_fechada.c`: tanque + vazão de entrada arbitrária (0–20 por passo) + sensor com atraso de 1 passo e ruído ±5 +
+LLM com qualquer resposta + escudo com limiar T + válvula com atraso de 2 passos que escoa 40. Propriedade: o nível
+nunca passa de 1000, em qualquer passo. ESBMC 6.8.0 (logs `mf_*.esbmc.log`):
+
+| Configuração | Resultado |
+|---|---|
+| sem escudo | FAILED |
+| T = 1000, 950, 940 | FAILED |
+| **T = 935** | **SUCCESSFUL, k-indução (passo indutivo, k = 4)** |
+| T = 930, 925, 920, 915, 900 | SUCCESSFUL, k-indução (k = 4) |
+
+A fronteira bate com a conta: depois da decisão o nível ainda sobe 5 (ruído) + 3 × 20 (atrasos) = 65, logo o maior
+limiar seguro é 935. `pior_caso.py` reproduz a trajetória de pior caso (935 → pico 1000; 940 → 1005). O rastro de
+contraexemplo impresso pelo ESBMC 6.8 no Windows traz valores incoerentes; o veredito é válido.

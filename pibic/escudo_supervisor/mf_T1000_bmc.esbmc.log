@@ -1,0 +1,129 @@
+ESBMC version 6.8.0 64-bit x86_64 windows
+file malha_fechada.c: Parsing
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.150s
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Unwinding loop 1  iteration  1   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  2   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  3   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  4   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  5   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  6   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  7   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  8   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  9   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  10   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  11   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  12   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  13   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  14   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  15   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  16   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  17   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  18   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  19   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  20   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  21   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  22   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  23   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  24   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  25   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  26   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  27   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  28   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  29   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  30   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  31   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  32   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  33   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  34   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  35   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  36   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  37   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  38   file malha_fechada.c line 35 function main
+Unwinding loop 1  iteration  39   file malha_fechada.c line 35 function main
+Not unwinding 
+Symex completed in: 0.017s (1096 assignments)
+Slicing time: 0.000s (removed 247 assignments)
+Generated 40 VCC(s), 40 remaining after simplification (849 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.002s
+Solving with solver Z3 v4.8.9
+Encoding to solver time: 0.002s
+Runtime decision procedure: 212.922s
+Building error trace
+
+Counterexample:
+
+State 1 file malha_fechada.c line 30 function main thread 0
+----------------------------------------------------
+  nivel = 999 (00000000 00000000 00000011 11100111)
+
+State 2 file malha_fechada.c line 31 function main thread 0
+----------------------------------------------------
+  leitura = -25 (11111111 11111111 11111111 11100111)
+
+State 3 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 1 (00000000 00000000 00000000 00000001)
+
+State 4 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = -1 (11111111 11111111 11111111 11111111)
+
+State 5 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = -1 (11111111 11111111 11111111 11111111)
+
+State 6 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 0 (00000000 00000000 00000000 00000000)
+
+State 7 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -25 (11111111 11111111 11111111 11100111)
+
+State 9 file malha_fechada.c line 51 function main thread 0
+----------------------------------------------------
+  ruido = 2 (00000000 00000000 00000000 00000010)
+
+State 10 file malha_fechada.c line 52 function main thread 0
+----------------------------------------------------
+  leitura = -27 (11111111 11111111 11111111 11100101)
+
+State 11 file malha_fechada.c line 37 function main thread 0
+----------------------------------------------------
+  llm = 1 (00000000 00000000 00000000 00000001)
+
+State 12 file malha_fechada.c line 41 function main thread 0
+----------------------------------------------------
+  cmd = -1 (11111111 11111111 11111111 11111111)
+
+State 13 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p2 = -1 (11111111 11111111 11111111 11111111)
+
+State 14 file malha_fechada.c line 43 function main thread 0
+----------------------------------------------------
+  p1 = -1 (11111111 11111111 11111111 11111111)
+
+State 15 file malha_fechada.c line 45 function main thread 0
+----------------------------------------------------
+  qin = 2 (00000000 00000000 00000000 00000010)
+
+State 16 file malha_fechada.c line 46 function main thread 0
+----------------------------------------------------
+  nivel = -27 (11111111 11111111 11111111 11100101)
+
+State 17 file malha_fechada.c line 49 function main thread 0
+----------------------------------------------------
+Violated property:
+  file malha_fechada.c line 49 function main
+  o tanque nunca transborda
+  (_Bool)(nivel <= 1000)
+
+
+VERIFICATION FAILED
