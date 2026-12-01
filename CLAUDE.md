@@ -1,5 +1,8 @@
 # CLAUDE.md
 
+> **Retomada do trabalho da PGENE601 (revisão dos trabalhos, apresentação e pendências): leia primeiro [`HANDOFF_REVISAO_PGENE601.md`](HANDOFF_REVISAO_PGENE601.md).**
+
+
 Guidance for AI assistants working in this repository.
 
 ## What this project is
