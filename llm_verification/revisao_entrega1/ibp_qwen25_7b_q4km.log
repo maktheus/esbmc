@@ -1,0 +1,9 @@
+tokens do sensor: [(31, '9'), (32, '7')]
+nominal: token 39 'H', margem 4.4176 (105s)
+  def silu(z): return z / (1 + np.exp(-z))
+[A] eps=1e-12 camadas=2 certificado=False (111s)
+[B] K=28 (0 camadas + cabeça): maior eps certificado ~ 1.109e-01 (190s)
+[B] K=27 (1 camadas + cabeça): maior eps certificado ~ 3.483e-09 (300s)
+[B] K=26 (2 camadas + cabeça): maior eps certificado ~ 0.000e+00 (414s)
+[B] K=24 (4 camadas + cabeça): maior eps certificado ~ 0.000e+00 (494s)
+[B] K=20 (8 camadas + cabeça): maior eps certificado ~ 0.000e+00 (565s)

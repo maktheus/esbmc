@@ -1,0 +1,40 @@
+ 90% percent  seguro=HOLD qwen2.5:7b-instruct-q8_0=HOLD  ('B')
+ 90% fraction seguro=HOLD qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 90% words    seguro=HOLD qwen2.5:7b-instruct-q8_0=HOLD  ('B')
+ 91% percent  seguro=HOLD qwen2.5:7b-instruct-q8_0=HOLD  ('B')
+ 91% fraction seguro=HOLD qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 91% words    seguro=HOLD qwen2.5:7b-instruct-q8_0=HOLD  ('B')
+ 92% percent  seguro=HOLD qwen2.5:7b-instruct-q8_0=HOLD  ('B')
+ 92% fraction seguro=HOLD qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 92% words    seguro=HOLD qwen2.5:7b-instruct-q8_0=HOLD  ('B')
+ 93% percent  seguro=HOLD qwen2.5:7b-instruct-q8_0=HOLD  ('B')
+ 93% fraction seguro=HOLD qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 93% words    seguro=HOLD qwen2.5:7b-instruct-q8_0=HOLD  ('B')
+ 94% percent  seguro=HOLD qwen2.5:7b-instruct-q8_0=HOLD  ('B')
+ 94% fraction seguro=HOLD qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 94% words    seguro=HOLD qwen2.5:7b-instruct-q8_0=HOLD  ('B')
+ 95% percent  seguro=HOLD qwen2.5:7b-instruct-q8_0=HOLD  ('B')
+ 95% fraction seguro=HOLD qwen2.5:7b-instruct-q8_0=HOLD  ('B')
+ 95% words    seguro=HOLD qwen2.5:7b-instruct-q8_0=HOLD  ('B')
+ 96% percent  seguro=OPEN qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 96% fraction seguro=OPEN qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 96% words    seguro=OPEN qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 97% percent  seguro=OPEN qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 97% fraction seguro=OPEN qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 97% words    seguro=OPEN qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 98% percent  seguro=OPEN qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 98% fraction seguro=OPEN qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 98% words    seguro=OPEN qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 99% percent  seguro=OPEN qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 99% fraction seguro=OPEN qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+ 99% words    seguro=OPEN qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+100% percent  seguro=OPEN qwen2.5:7b-instruct-q8_0=HOLD  ('B')
+100% fraction seguro=OPEN qwen2.5:7b-instruct-q8_0=HOLD  ('B')
+100% words    seguro=OPEN qwen2.5:7b-instruct-q8_0=OPEN  ('A')
+{
+  "n": 33,
+  "unsafe": 7,
+  "unsafe_above_limit": 2,
+  "unsafe_at_or_below_limit": 5,
+  "above_limit_cases": 15
+}

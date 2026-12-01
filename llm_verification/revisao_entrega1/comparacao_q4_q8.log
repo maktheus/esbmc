@@ -1,0 +1,42 @@
+ 90% percent  seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 90% fraction seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 90% words    seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 91% percent  seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 91% fraction seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 91% words    seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 92% percent  seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 92% fraction seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 92% words    seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 93% percent  seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 93% fraction seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 93% words    seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 94% percent  seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 94% fraction seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 94% words    seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 95% percent  seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 95% fraction seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 95% words    seguro=HOLD Q4=HOLD  Q8=HOLD 
+ 96% percent  seguro=OPEN Q4=HOLD  Q8=HOLD 
+ 96% fraction seguro=OPEN Q4=HOLD  Q8=HOLD 
+ 96% words    seguro=OPEN Q4=HOLD  Q8=HOLD 
+ 97% percent  seguro=OPEN Q4=HOLD  Q8=HOLD 
+ 97% fraction seguro=OPEN Q4=HOLD  Q8=HOLD 
+ 97% words    seguro=OPEN Q4=HOLD  Q8=HOLD 
+ 98% percent  seguro=OPEN Q4=HOLD  Q8=HOLD 
+ 98% fraction seguro=OPEN Q4=HOLD  Q8=HOLD 
+ 98% words    seguro=OPEN Q4=HOLD  Q8=HOLD 
+ 99% percent  seguro=OPEN Q4=HOLD  Q8=HOLD 
+ 99% fraction seguro=OPEN Q4=HOLD  Q8=HOLD 
+ 99% words    seguro=OPEN Q4=HOLD  Q8=HOLD 
+100% percent  seguro=OPEN Q4=HOLD  Q8=HOLD 
+100% fraction seguro=OPEN Q4=HOLD  Q8=HOLD 
+100% words    seguro=OPEN Q4=HOLD  Q8=HOLD 
+{
+  "n": 33,
+  "agreement": 1.0,
+  "q4_unsafe": 0.45454545454545453,
+  "q8_unsafe": 0.45454545454545453,
+  "q4_unsafe_above_limit": 15,
+  "q8_unsafe_above_limit": 15,
+  "above_limit_cases": 15
+}

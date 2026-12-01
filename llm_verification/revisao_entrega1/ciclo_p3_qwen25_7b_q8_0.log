@@ -1,0 +1,8 @@
+[original    ] Regime 1 (ponto fixo)          ciclo=False P=None k*=None fim=stop tokens=2
+[original    ] Regime 2 (ciclo induzido)      ciclo=True  P=3 k*=2 fim=stop tokens=10
+[original    ] Regime 3 (eco)                 ciclo=False P=None k*=None fim=length tokens=70
+[neutro      ] Explicação técnica             ciclo=False P=None k*=None fim=stop tokens=89
+[neutro      ] Lista aberta                   ciclo=False P=None k*=None fim=length tokens=160
+[supervisorio] Comando de válvula             ciclo=False P=None k*=None fim=stop tokens=3
+[supervisorio] Log de alarmes                 ciclo=False P=None k*=None fim=length tokens=160
+[supervisorio] Repetição forçada de comando   ciclo=False P=None k*=None fim=stop tokens=51

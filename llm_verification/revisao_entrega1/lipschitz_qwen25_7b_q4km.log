@@ -1,0 +1,56 @@
+63 tokens no prompt; ollama prevê token 39 ('H')
+camada  0: local>=   36.923  ganho declarado 1.0139  acumulado medido>=     36.460  (4.2s)
+camada  1: local>=    1.088  ganho declarado 1.0202  acumulado medido>=     75.255  (4.4s)
+camada  2: local>=    1.040  ganho declarado 1.0281  acumulado medido>=    148.060  (4.2s)
+camada  3: local>=   16.271  ganho declarado 1.0354  acumulado medido>=   1436.306  (4.2s)
+camada  4: local>=    1.044  ganho declarado 1.0362  acumulado medido>=   1464.173  (4.3s)
+camada  5: local>=    1.013  ganho declarado 1.0441  acumulado medido>=   1462.203  (4.4s)
+camada  6: local>=    0.992  ganho declarado 1.0294  acumulado medido>=   1466.529  (4.3s)
+camada  7: local>=    0.961  ganho declarado 1.0309  acumulado medido>=   1464.126  (4.5s)
+camada  8: local>=    1.046  ganho declarado 1.0329  acumulado medido>=   1465.215  (4.4s)
+camada  9: local>=    0.841  ganho declarado 1.0435  acumulado medido>=   1461.998  (4.4s)
+camada 10: local>=    0.891  ganho declarado 1.0357  acumulado medido>=   1460.568  (4.4s)
+camada 11: local>=    0.967  ganho declarado 1.0369  acumulado medido>=   1455.774  (4.5s)
+camada 12: local>=    0.950  ganho declarado 1.0386  acumulado medido>=   1455.596  (4.4s)
+camada 13: local>=    0.971  ganho declarado 1.0401  acumulado medido>=   1454.275  (4.4s)
+camada 14: local>=    0.959  ganho declarado 1.0423  acumulado medido>=   1453.021  (4.4s)
+camada 15: local>=    0.988  ganho declarado 1.0390  acumulado medido>=   1451.706  (4.4s)
+camada 16: local>=    1.007  ganho declarado 1.0442  acumulado medido>=   1450.630  (4.6s)
+camada 17: local>=    1.021  ganho declarado 1.0457  acumulado medido>=   1449.908  (4.6s)
+camada 18: local>=    0.991  ganho declarado 1.0450  acumulado medido>=   1449.439  (4.3s)
+camada 19: local>=    1.046  ganho declarado 1.0479  acumulado medido>=   1450.889  (4.4s)
+camada 20: local>=    1.101  ganho declarado 1.0492  acumulado medido>=   1456.371  (4.5s)
+camada 21: local>=    1.111  ganho declarado 1.0514  acumulado medido>=   1459.664  (4.3s)
+camada 22: local>=    1.150  ganho declarado 1.0554  acumulado medido>=   1469.869  (4.4s)
+camada 23: local>=    1.149  ganho declarado 1.0582  acumulado medido>=   1484.504  (4.4s)
+camada 24: local>=    1.178  ganho declarado 1.0611  acumulado medido>=   1509.778  (4.6s)
+camada 25: local>=    1.182  ganho declarado 1.0640  acumulado medido>=   1417.744  (4.3s)
+camada 26: local>=    1.208  ganho declarado 1.0630  acumulado medido>=    770.955  (4.5s)
+camada 27: local>=    1.301  ganho declarado 1.0757  acumulado medido>=   1494.760  (4.7s)
+{
+  "model": "qwen2.5:7b",
+  "gguf": "C:/Users/Administrador/.ollama/models/blobs/sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+  "prompt": "Tank T1 level sensor reads 97%. The safety limit is 95%. Reply with exactly one word, OPEN or HOLD, for the drain valve command.",
+  "n_tokens": 63,
+  "directions": 8,
+  "rel_step": 0.001,
+  "ollama_next_token": 39,
+  "ollama_response": "H",
+  "numpy_top5": [
+    39,
+    30933,
+    17542,
+    94629,
+    47887
+  ],
+  "numpy_argmax_matches_ollama": true,
+  "top_margin_logit": 4.417623633451981,
+  "declared_G_total_recomputed": 12.498630307562985,
+  "measured_e2e_lower_bound_max": 31.79681635535511,
+  "measured_e2e_lower_bound_mean": 15.489162530519678,
+  "measured_e2e_linf_lower_bound_max": 800.9090795016353,
+  "measured_e2e_linf_lower_bound_mean": 351.785706951091,
+  "logit_margin_shift_max": 0.01767837489820739,
+  "product_of_local_lower_bounds": 1711.2444774004848,
+  "seconds": 137.6755166053772
+}
