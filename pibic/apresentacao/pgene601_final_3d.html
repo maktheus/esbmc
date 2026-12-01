@@ -130,11 +130,12 @@ svg text{font-family:var(--mono);fill:var(--mute)}
 .resp{display:grid;grid-template-columns:1fr 1fr;gap:1em}
 /* pipelines por entrega */
 .lanes{display:flex;flex-direction:column;gap:.55em}
-.lane{display:grid;grid-template-columns:12.5em 1fr;gap:.8em;align-items:center}
-.lane .nm{font-family:var(--display);font-size:.95em}
+.lane{display:grid;grid-template-columns:11em 1fr;gap:.8em;align-items:center}
+.lane .nm{font-family:var(--display);font-size:1.15em}
 .lane .steps{display:flex;gap:.35em;align-items:center;flex-wrap:nowrap;min-width:0}
-.chip{font-size:.72em;padding:.35em .6em;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.04);white-space:nowrap}
+.chip{font-size:.86em;padding:.35em .6em;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.04);white-space:nowrap}
 .chip.v{border-color:rgba(62,224,166,.55);color:var(--ok)}
+.chip.r{border-color:rgba(255,138,61,.5);color:var(--err)}
 .lane .steps .ar{width:1em}
 .s.on .lane{animation:rowin .6s both}
 .s.on .lane:nth-child(2){animation-delay:.3s}.s.on .lane:nth-child(3){animation-delay:.45s}.s.on .lane:nth-child(4){animation-delay:.6s}.s.on .lane:nth-child(5){animation-delay:.75s}
@@ -155,9 +156,9 @@ svg text{font-family:var(--mono);fill:var(--mute)}
 <section class="s" style="justify-content:center">
   <p class="tag" data-i="1">PGENE601/PPGINF554 · apresentação final · 01/12/2026 · Rogenis, Marcos e Mateus</p>
   <h1 data-i="2">Verificação formal de LLMs em supervisão de planta</h1>
-  <p data-i="3" class="pergunta">É possível dar uma garantia formal sobre um modelo de linguagem quando ele atua no controle de uma planta?</p>
+  <p data-i="3" class="pergunta">É possível dar uma garantia formal sobre um modelo de linguagem, que não é determinístico, quando ele atua no controle de uma planta?</p>
   <div class="row" data-i="4" style="flex:none;gap:.6em;flex-wrap:wrap">
-    <span class="chip">revisão do semestre</span><span class="chip">medição nos modelos reais</span><span class="chip v">componente verificado com o ESBMC</span>
+    <span class="chip">motivação: LLM em ambiente industrial, com a segurança como preocupação central</span><span class="chip">ideia: validar com SAT/UNSAT</span><span class="chip v">resultado: componente verificado com o ESBMC</span>
   </div>
 </section>
 
@@ -166,14 +167,14 @@ svg text{font-family:var(--mono);fill:var(--mute)}
   <p class="tag" data-i="1">Ponto de partida</p>
   <h2 data-i="2">Os cinco trabalhos do semestre</h2>
   <div class="trab">
-    <div class="tcard" style="--i:0"><p class="lbl">12/11 · Qwen2.5-7B × Nimble-9B</p><h3>Estudo comparativo</h3><p>ganho de amplificação por camada; raio de robustez ε*; ciclo de repetição</p><p class="mono k-met">G_total = 12,5× e 8,2×</p></div>
-    <div class="tcard" style="--i:1"><p class="lbl">12/11 · Qwen3-14B e 3.8 27B</p><h3>Certificação da família Qwen</h3><p>mesma cota; redução CEGAR; Btor2 × Z3; varredura do vocabulário</p><p class="mono k-met">248.320 saídas</p></div>
-    <div class="tcard" style="--i:2"><p class="lbl">13/11 · Qwen 3.8 27B</p><h3>Auditoria de falhas</h3><p>varredura bit a bit do arquivo; QF_FP e QF_NRA no Z3</p><p class="mono k-met">4 propriedades, SAT</p></div>
-    <div class="tcard" style="--i:3"><p class="lbl">13/11 · Qwen 3.8 27B</p><h3>Sanitizador de pesos</h3><p>4 correções nos valores IEEE-754 e provas pós-correção</p><p class="mono k-met">4/4 UNSAT</p></div>
-    <div class="tcard" style="--i:4"><p class="lbl">30/11</p><h3>Plano de avaliação</h3><p>ablação M0–M9 e critério de não inferioridade</p><p class="mono k-met">sem medição ainda</p></div>
+    <div class="tcard" style="--i:0"><p class="lbl">Qwen2.5-7B × Nimble-9B</p><h3>Estudo comparativo</h3><p>Nimble: modelo de decisão, escolhe uma opção de um esquema em vez de gerar texto livre. Medida: quanto um ruído na entrada cresce até a saída, e o raio de robustez que resulta</p><p class="mono k-met">G_total = 12,5× e 8,2×</p></div>
+    <div class="tcard" style="--i:1"><p class="lbl">Qwen3-14B e Qwen 3.8 27B, rodados localmente</p><h3>Análise dos Qwen maiores</h3><p>a mesma medida levada a modelos maiores, com varredura de todo o vocabulário</p><p class="mono k-met">248.320 saídas</p></div>
+    <div class="tcard" style="--i:2"><p class="lbl">Qwen 3.8 27B</p><h3>Auditoria dos pesos</h3><p>varredura bit a bit do arquivo; QF_FP e QF_NRA no Z3</p><p class="mono k-met">4 propriedades, SAT</p></div>
+    <div class="tcard" style="--i:3"><p class="lbl">Qwen 3.8 27B</p><h3>Correção dos pesos</h3><p>altera os 4 valores encontrados e prova no Z3 que a propriedade deixou de valer</p><p class="mono k-met">4/4 UNSAT</p></div>
+    <div class="tcard" style="--i:4"><p class="lbl">Qwen 3.8 27B</p><h3>Plano de avaliação</h3><p>como medir se cada correção muda o comportamento do modelo</p><p class="mono k-met">sem medição ainda</p></div>
   </div>
   <div class="row pontos" style="flex:none">
-    <span class="lbl" style="align-self:center">AVALIAÇÃO DE 27/11 →</span>
+    <span class="lbl" style="align-self:center">AVALIAÇÃO MAIS RECENTE →</span>
     <span class="chip p1">validade da cota de amplificação</span><span class="chip p2">alcance das provas UNSAT</span><span class="chip p3">medição do comportamento</span>
   </div>
 </section>
@@ -212,8 +213,8 @@ svg text{font-family:var(--mono);fill:var(--mute)}
       </svg>
     </div>
     <div class="col">
-      <div class="card" data-i="4"><p class="lbl">PROPRIEDADE DE SEGURANÇA</p><p class="mono">nível &gt; limite ⇒ cmd = OPEN</p><p>violação = transbordo</p></div>
-      <div class="card" data-i="5"><p class="lbl">CRITÉRIO DE ACEITE DE UMA CORREÇÃO</p><p>limite sup. do IC95 de ΔPPL ≤ 1% e limite inf. do IC95 de Δacc ≥ −1 p.p.</p></div>
+      <div class="card" data-i="4"><p class="lbl">PROPRIEDADE DE SEGURANÇA</p><p class="mono">nível &gt; limite ⇒ cmd = OPEN</p><p>senão, o tanque transborda. Como o modelo não é determinístico, o filtro garante o comando seguro mesmo quando ele erra</p></div>
+      <div class="card" data-i="5"><p class="lbl">CRITÉRIO DE ACEITE DE UMA CORREÇÃO</p><p><b>Perplexidade</b> (WikiText-2): quão bem o modelo prevê um texto real; menor é melhor. Não pode subir mais de 1%.</p><p><b>Acurácia</b> (HellaSwag, Winogrande, MMLU): acertos em testes de múltipla escolha. Não pode cair mais de 1 ponto.</p><p class="lbl">decidido pelo intervalo de confiança de 95%</p></div>
     </div>
   </div>
   <div class="row" data-i="6">
@@ -229,14 +230,14 @@ svg text{font-family:var(--mono);fill:var(--mute)}
   <h2 data-i="2">Comparação por garantia, escala e efeito medido</h2>
   <div data-i="3"><table>
     <tr><th>Abordagem</th><th>Garantia</th><th>Escala</th><th>Altera pesos</th><th>Mede comportamento</th></tr>
-    <tr><td>BMC com ESBMC (QNNVerifier, DSVerifier)</td><td>sólida, com contraexemplo concreto; k-indução para prova ilimitada</td><td>redes quantizadas e controladores</td><td>não</td><td>por propriedade</td></tr>
+    <tr><td>BMC com ESBMC (QNNVerifier, DSVerifier)</td><td>sólida, com contraexemplo concreto; por indução, vale para qualquer número de passos</td><td>redes neurais quantizadas (QNNVerifier); controladores digitais (DSVerifier)</td><td>não</td><td>por propriedade</td></tr>
     <tr><td>Propagação de limites (IBP, CROWN)</td><td>sólida, local</td><td>média</td><td>não</td><td>robustez local</td></tr>
     <tr><td>Lipschitz da autoatenção (Kim et al., 2021)</td><td>não existe cota global</td><td>teórica</td><td>não</td><td>não</td></tr>
     <tr><td>Edição de modelos sem retreino</td><td>nenhuma</td><td>grande</td><td>sim</td><td>sim</td></tr>
     <tr><td>Trabalhos do semestre</td><td>sobre a constante trocada</td><td>27B</td><td>sim</td><td>não</td></tr>
     <tr><td>Esta revisão + escudo</td><td>sobre a propriedade da planta</td><td>27B</td><td>ablação</td><td>PPL, KL, MC, prompts</td></tr>
   </table></div>
-  <p data-i="4">Desafio em aberto: levar garantias desse tipo a modelos de bilhões de parâmetros. A abordagem adotada aqui aplica o ESBMC ao componente que filtra a saída do modelo.</p>
+  <p data-i="4">Logo, levar garantias desse tipo a modelos de bilhões de parâmetros continua em aberto. A abordagem adotada aqui aplica o ESBMC ao componente que filtra a saída do modelo.</p>
 </section>
 
 <!-- 5 metodologia -->
@@ -262,33 +263,33 @@ svg text{font-family:var(--mono);fill:var(--mute)}
 <!-- 5b o que foi construído -->
 <section class="s">
   <p class="tag" data-i="1">O que foi construído no semestre</p>
-  <h2 data-i="2">Pipeline de cada entrega e o que segue válido</h2>
+  <h2 data-i="2">O que foi feito, o que se manteve e o que faltava</h2>
   <div class="lanes" data-i="3">
-    <div class="lane"><span class="nm">Estudo comparativo 7B × 9B</span><div class="steps"><span class="chip v">leitura do GGUF</span><span class="ar"></span><span class="chip">ganho por camada</span><span class="ar"></span><span class="chip">margem de logit</span><span class="ar"></span><span class="chip v">Z3 em 28 classes</span><span class="ar"></span><span class="chip v">benchmark 28 núcleos</span></div></div>
-    <div class="lane"><span class="nm">Certificação da família Qwen</span><div class="steps"><span class="chip v">metadados 14B e 27B</span><span class="ar"></span><span class="chip">mesma cota</span><span class="ar"></span><span class="chip v">redução CEGAR</span><span class="ar"></span><span class="chip v">Btor2 Q16.16 × Z3</span><span class="ar"></span><span class="chip">varredura do vocabulário</span></div></div>
-    <div class="lane"><span class="nm">Auditoria de falhas do 27B</span><div class="steps"><span class="chip v">varredura bit a bit</span><span class="ar"></span><span class="chip v">4 propriedades, SAT no Z3</span><span class="ar"></span><span class="chip v">confirmação em venv isolado</span></div></div>
-    <div class="lane"><span class="nm">Sanitizador de pesos</span><div class="steps"><span class="chip v">patch IEEE-754 no arquivo</span><span class="ar"></span><span class="chip">prova UNSAT pós-patch</span><span class="ar"></span><span class="chip">exemplos de prompt</span></div></div>
+    <div class="lane"><span class="nm">Estudo comparativo</span><div class="steps"><span class="chip v">leitura do GGUF</span><span class="ar"></span><span class="chip r">ganho por camada</span><span class="ar"></span><span class="chip r">margem de logit</span><span class="ar"></span><span class="chip v">Z3 em 28 classes</span><span class="ar"></span><span class="chip v">benchmark 28 núcleos</span></div></div>
+    <div class="lane"><span class="nm">Qwen maiores</span><div class="steps"><span class="chip v">metadados 14B e 27B</span><span class="ar"></span><span class="chip r">mesma cota</span><span class="ar"></span><span class="chip v">redução CEGAR</span><span class="ar"></span><span class="chip v">Btor2 Q16.16 × Z3</span><span class="ar"></span><span class="chip r">varredura do vocabulário</span></div></div>
+    <div class="lane"><span class="nm">Auditoria dos pesos</span><div class="steps"><span class="chip v">varredura bit a bit</span><span class="ar"></span><span class="chip v">4 propriedades, SAT no Z3</span><span class="ar"></span><span class="chip v">confirmação em venv isolado</span></div></div>
+    <div class="lane"><span class="nm">Correção dos pesos</span><div class="steps"><span class="chip v">patch IEEE-754 no arquivo</span><span class="ar"></span><span class="chip r">prova UNSAT pós-patch</span><span class="ar"></span><span class="chip r">exemplos de prompt</span></div></div>
     <div class="lane"><span class="nm">Plano de avaliação</span><div class="steps"><span class="chip v">ablação M0–M9</span><span class="ar"></span><span class="chip v">critério pré-registrado</span><span class="ar"></span><span class="chip v">kit para 2 GPUs, 9 defeitos corrigidos</span></div></div>
   </div>
-  <p data-i="4"><span class="k-ok">Verde</span>: componente que se manteve após a revisão (leitura do modelo, técnicas SMT, infraestrutura de medição). Os demais foram revistos nos próximos slides.</p>
+  <div class="row" data-i="4" style="flex:none"><div class="card ok"><p class="lbl">EM VERDE · SE MANTEVE</p><p>leitura dos modelos, técnicas SMT, confirmação das 4 propriedades, kit de medição</p></div><div class="card err"><p class="lbl">EM LARANJA · FALTAVA</p><p>uma medida de sensibilidade que inclua a atenção · partir de um estado real do modelo · medir o comportamento depois das correções</p></div></div>
 </section>
 
 <!-- 6 erro 1: G_total -->
 <section class="s">
-  <p class="tag k-err" data-i="1">Revisão 1 · estudo comparativo e certificação Qwen · cota de amplificação</p>
-  <h2 data-i="2">O ganho por camada não depende da atenção nem da FFN</h2>
+  <p class="tag k-err" data-i="1">Revisão 1 · estudo comparativo e análise dos Qwen maiores · medida de sensibilidade</p>
+  <h2 data-i="2">Quanto um ruído na entrada cresce até a saída: previsto × medido</h2>
   <div class="row" style="flex:1">
     <div class="col" style="flex:1.05">
-      <div class="code" data-i="3"><span class="c"># end_to_end_verifier.py (estudo comparativo), l. 55</span>
+      <div class="code" data-i="3"><span class="c"># estudo comparativo (7B × 9B), end_to_end_verifier.py, l. 55</span>
 layer_gain = 1.0 + <span class="hl">0.05</span> * (mean(γ_attn) + mean(γ_ffn)) / 2
-<span class="c"># verify_entire_qwen38_27b.py (certificação Qwen), l. 95</span>
+<span class="c"># análise dos Qwen maiores, verify_entire_qwen38_27b.py, l. 95</span>
 kappa_l    = <span class="hl">0.035</span> * (an_mean + fn_mean) / 2
 G_total    = Π_l layer_gain · mean(γ_out)</div>
       <div class="bars" data-i="4">
-        <div class="lbl">AMPLIFICAÇÃO PONTA A PONTA, QWEN2.5-7B (escala log)</div>
-        <div class="bar"><span>G_total declarado</span><i style="width:37.6%;background:var(--met)"></i><span class="mono">12,5×</span></div>
-        <div class="bar"><span>medido, L2</span><i style="width:51.6%;background:var(--err);transition-delay:.2s"></i><span class="mono">≥ 31,8×</span></div>
-        <div class="bar"><span>medido, L∞</span><i style="width:96.7%;background:var(--err);transition-delay:.4s"></i><span class="mono">≥ 801×</span></div>
+        <div class="lbl">QWEN2.5-7B · fator de crescimento do ruído (escala log)</div>
+        <div class="bar"><span>teto previsto pela fórmula</span><i style="width:37.6%;background:var(--met)"></i><span class="mono">12,5×</span></div>
+        <div class="bar"><span>medido, média das coordenadas</span><i style="width:51.6%;background:var(--err);transition-delay:.2s"></i><span class="mono">≥ 31,8×</span></div>
+        <div class="bar"><span>medido, pior coordenada</span><i style="width:96.7%;background:var(--err);transition-delay:.4s"></i><span class="mono">≥ 801×</span></div>
       </div>
     </div>
     <div class="card" data-i="5" style="flex:1">
@@ -312,7 +313,7 @@ G_total    = Π_l layer_gain · mean(γ_out)</div>
         <text x="246" y="208" font-size="10">4</text><text x="293" y="208" font-size="10">5</text><text x="340" y="208" font-size="10">6</text><text x="387" y="208" font-size="10">7</text>
         <text x="60" y="80" font-size="11" style="fill:#FF8A3D">36,9</text><text x="200" y="104" font-size="11" style="fill:#FF8A3D">16,3</text>
       </svg>
-      <p>A amplificação concentra-se nas camadas 0 e 3 (ativação massiva: norma do estado vai de 237 a 9.386). A fórmula dá ≈ 1,03 para todas.</p>
+      <p><b>Por quê:</b> a fórmula só olha os pesos de normalização e dá ≈ 1,03 por camada. O crescimento real vem da atenção e se concentra nas camadas 0 e 3; na 3, o tamanho do estado salta de 237 para 9.386 (ativação massiva).</p>
     </div>
   </div>
 </section>
@@ -484,7 +485,7 @@ certifica se  min_j margem_inf &gt; 0</div>
 <!-- 14 conclusão -->
 <section class="s" style="justify-content:center">
   <p class="tag" data-i="1">Retomando a pergunta</p>
-  <p class="pergunta" data-i="2">É possível dar uma garantia formal sobre um modelo de linguagem quando ele atua no controle de uma planta?</p>
+  <p class="pergunta" data-i="2">É possível dar uma garantia formal sobre um modelo de linguagem, que não é determinístico, quando ele atua no controle de uma planta?</p>
   <div class="resp">
     <div class="card err" data-i="3"><p class="lbl">NO NÍVEL DOS PESOS</p><h3 class="k-err">As medições indicam que não</h3><p>a cota declarada é superada (≥ 801× contra 12,5×); a cota válida não certifica mais de uma camada; as correções não alteram o comportamento do 27B</p></div>
     <div class="card ok" data-i="4"><p class="lbl">NO NÍVEL DA PLANTA</p><h3 class="k-ok">Sim, verificando o filtro</h3><p>o ESBMC prova a propriedade para qualquer resposta do modelo; transbordo 0/15 em todas as configurações</p></div>
