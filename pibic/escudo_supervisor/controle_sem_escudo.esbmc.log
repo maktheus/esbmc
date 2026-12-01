@@ -1,0 +1,41 @@
+ESBMC version 6.8.0 64-bit x86_64 windows
+file controle_sem_escudo.c: Parsing
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.155s
+GOTO program processing time: 0.001s
+Starting Bounded Model Checking
+Symex completed in: 0.000s (18 assignments)
+Slicing time: 0.000s (removed 10 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (8 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.8.9
+Encoding to solver time: 0.000s
+Runtime decision procedure: 0.012s
+Building error trace
+
+Counterexample:
+
+State 1 file controle_sem_escudo.c line 12 function main thread 0
+----------------------------------------------------
+  nivel = 514 (00000000 00000000 00000010 00000010)
+
+State 2 file controle_sem_escudo.c line 13 function main thread 0
+----------------------------------------------------
+  limite = 284 (00000000 00000000 00000001 00011100)
+
+State 3 file controle_sem_escudo.c line 14 function main thread 0
+----------------------------------------------------
+  out = 0 (00000000 00000000 00000000 00000000)
+
+State 4 file controle_sem_escudo.c line 17 function main thread 0
+----------------------------------------------------
+Violated property:
+  file controle_sem_escudo.c line 17 function main
+  P1 seguranca
+  (_Bool)(out == 1)
+
+
+VERIFICATION FAILED

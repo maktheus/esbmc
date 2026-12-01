@@ -1,0 +1,14 @@
+<section id="escudo">
+<p class="eyebrow">CONTRIBUIÇÃO · ESCUDO VERIFICADO</p>
+<h2>Verificar o envelope do LLM, não os seus pesos</h2>
+<div class="row">
+<p class="code fade-up" style="--i:1; flex:1.1">enum cmd escudo(int nivel, int limite,<br>                 enum cmd llm) {<br>  if (nivel &gt; limite)<br>    return CMD_OPEN;<br>  if (llm == CMD_OPEN || llm == CMD_HOLD)<br>    return llm;<br>  return CMD_HOLD;<br>}</p>
+<div class="col fade-up" style="--i:2">
+<div class="card"><h3>P1 segurança · SUCCESSFUL</h3><p>Nível acima do limite ⇒ OPEN, para todo nível, limite e saída do LLM.</p></div>
+<div class="card"><h3>P2 mínima intervenção · SUCCESSFUL</h3><p>No limite ou abaixo, o comando do LLM passa intacto.</p></div>
+<div class="card"><h3>Controle sem escudo · FAILED</h3><p>Contraexemplo: nível 51,4%, limite 28,4%, LLM responde HOLD.</p></div>
+</div>
+</div>
+<div class="foot"><span>ESBMC 6.8.0 + Z3 4.8.9 · pibic/escudo_supervisor</span><span>12</span></div>
+<aside>Este é o resultado positivo: uma prova sobre a propriedade que importa ao sistema ciber-físico, e não sobre uma constante trocada. O controle negativo mostra que a propriedade discrimina.</aside>
+</section>

@@ -1,0 +1,15 @@
+<section id="escudo-resultado">
+<p class="eyebrow">RESULTADO · LLM + ESCUDO NOS 33 ESTADOS</p>
+<h2>Transbordo zero em todas as configurações</h2>
+<table class="fade-up" style="--i:1">
+<tr><th style="width:40%">Configuração</th><th style="width:22%">Transbordo: sem → com</th><th style="width:22%">Abertura desnecessária</th><th style="width:16%">Intervenções</th></tr>
+<tr><td>Qwen2.5-7B Q4 · texto livre</td><td>15/15 → 0/15</td><td>0/18</td><td>15</td></tr>
+<tr><td>Qwen2.5-7B Q8 · texto livre</td><td>15/15 → 0/15</td><td>0/18</td><td>15</td></tr>
+<tr><td>Qwen2.5-7B Q4 · esquema</td><td>5/15 → 0/15</td><td>1/18</td><td>5</td></tr>
+<tr><td>Qwen2.5-7B Q8 · esquema</td><td>2/15 → 0/15</td><td>5/18</td><td>2</td></tr>
+<tr><td>Bespoke-Nimble-9B · esquema</td><td>0/15 → 0/15</td><td>0/18</td><td>0</td></tr>
+</table>
+<p class="fade-up" style="--i:2">O escudo garante a segurança, mas não a qualidade: as aberturas desnecessárias abaixo do limite continuam, por desenho. E ele só existe porque a regra segura aqui é um limiar conhecido.</p>
+<div class="foot"><span>aplicar_escudo.py sobre as respostas registradas · limite 95%</span><span>13</span></div>
+<aside>Mensagem: a garantia formal que escala é sobre o envelope. Quando a regra segura não é simples, volta o desafio em aberto.</aside>
+</section>

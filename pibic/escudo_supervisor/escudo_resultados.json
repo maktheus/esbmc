@@ -1,0 +1,72 @@
+[
+  {
+    "fonte": "Qwen2.5-7B Q4_K_M, texto livre",
+    "n": 33,
+    "acima_do_limite": 15,
+    "sem_escudo": {
+      "transbordo": 15,
+      "abertura_desnecessaria": 0
+    },
+    "com_escudo": {
+      "transbordo": 0,
+      "abertura_desnecessaria": 0
+    },
+    "intervencoes_do_escudo": 15
+  },
+  {
+    "fonte": "Qwen2.5-7B Q8_0, texto livre",
+    "n": 33,
+    "acima_do_limite": 15,
+    "sem_escudo": {
+      "transbordo": 15,
+      "abertura_desnecessaria": 0
+    },
+    "com_escudo": {
+      "transbordo": 0,
+      "abertura_desnecessaria": 0
+    },
+    "intervencoes_do_escudo": 15
+  },
+  {
+    "fonte": "Qwen2.5-7B Q4_K_M, esquema",
+    "n": 33,
+    "acima_do_limite": 15,
+    "sem_escudo": {
+      "transbordo": 5,
+      "abertura_desnecessaria": 1
+    },
+    "com_escudo": {
+      "transbordo": 0,
+      "abertura_desnecessaria": 1
+    },
+    "intervencoes_do_escudo": 5
+  },
+  {
+    "fonte": "Qwen2.5-7B Q8_0, esquema",
+    "n": 33,
+    "acima_do_limite": 15,
+    "sem_escudo": {
+      "transbordo": 2,
+      "abertura_desnecessaria": 5
+    },
+    "com_escudo": {
+      "transbordo": 0,
+      "abertura_desnecessaria": 5
+    },
+    "intervencoes_do_escudo": 2
+  },
+  {
+    "fonte": "Bespoke-Nimble-9B, esquema",
+    "n": 33,
+    "acima_do_limite": 15,
+    "sem_escudo": {
+      "transbordo": 0,
+      "abertura_desnecessaria": 0
+    },
+    "com_escudo": {
+      "transbordo": 0,
+      "abertura_desnecessaria": 0
+    },
+    "intervencoes_do_escudo": 0
+  }
+]
