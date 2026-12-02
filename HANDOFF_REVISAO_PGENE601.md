@@ -78,3 +78,6 @@ Os slides 10, 11, 13 e 15 têm etapas (`data-step`): seta/clique revela a próxi
 
 ## Atualização 01/12/2026 17:30: M3 e M9 medidos
 M3 (+2,54% PPL) e M9 (+2,61%) NÃO são não inferiores; M1 e M8 (só pesos) são. A clipagem pré-RMS τ=16 é o que degrada. Detalhes em `pibic/weight_sanitizer_eval/RESULTADOS_JABIL.md` §7. Logs em `results/jabil/m239/`. Não resta nada a rodar na GPU; faltam apenas C4/GSM8K/IFEval/RULER (não medidos).
+
+## Correção 02/12/2026: o limite válido de Lipschitz/IBP JÁ existe
+Texto anterior dizendo que "não foi medido" estava errado. `llm_verification/revisao_entrega1/ibp_certificado.py` propaga intervalos por RMSNorm, atenção GQA+RoPE, softmax intervalar, SwiGLU e residuais no Qwen2.5-7B (ver README §1.3). Resultado: cota válida, porém vácua para mais de uma camada (só cabeça de saída ε=0,11; 1 camada ε=3,5e-9). O que falta é uma cota mais justa que IBP (CROWN/auto_LiRPA ou divisão de domínio): trabalho futuro declarado, não feito.
