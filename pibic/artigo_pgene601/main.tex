@@ -161,8 +161,42 @@ $T=935$ & \textbf{SUCCESSFUL, passo indutivo, $k=4$}\\
 $T=930, 925, 920, 915, 900$ & SUCCESSFUL, $k=4$\\\bottomrule\end{tabularx}\end{table}
 A fronteira coincide com a conta (935); \texttt{pior\_caso.py} reproduz a trajet\'oria: $T=935$ chega a pico 1000, $T=940$ a 1005. Os limiares 936--939 n\~ao foram testados. Isoladamente, a prova \texttt{prova\_escudo.c} \'e \textsc{successful} para P1 (seguran\c{c}a: n\'ivel $>$ limite $\Rightarrow$ \textsc{open}), P2 (interven\c{c}\~ao m\'inima) e P3 (comando v\'alido) com todo n\'ivel e toda sa\'ida do LLM; o controle negativo sem escudo d\'a contraexemplo (n\'ivel 514\textperthousand, limite 284\textperthousand, LLM \textsc{hold}). Aplicado \`as respostas registradas, o escudo zera o transbordo em todas as configura\c{c}\~oes (15/15$\to$0, 5/15$\to$0, 2/15$\to$0), sem afetar as aberturas desnecess\'arias abaixo do limite, por projeto (P2).
 
-\subsection{E6 --- Estudo inicial: cart-pole com BMC e IC3/PDR}
-O projeto come\c{c}ou com um controlador DDPG quantizado em Q8.8 (4--24--24--1, 745 par\^ametros). A semana de 29/09 validou o \emph{pipeline} ilimitado: o miter combinacional do yosys prova que o circuito gerado e a refer\^encia em C calculam o mesmo (9,7 milh\~oes de vari\'aveis, 28,9 milh\~oes de cl\'ausulas); o IC3/PDR \emph{n\~ao decide} o modelo real (904\,242 portas AND, 65 \emph{latches}) em 1\,800 s; no teste de muta\c{c}\~ao, 3 de 5 defeitos s\~ao detectados (2,4 s, 5,9 s e 42,2 s). No BMC do ESBMC, 4 passos custaram 909 s e 383 MB numa rede sint\'etica 8 vezes menor que o ator real; o \texttt{bmc3} do ABC chegou a 5 \emph{frames} em 901 s no ator real. Q8.8 vs Float32 em 10\,000 estados: erro m\'edio 0,078 N, m\'aximo 7,76 N, com invers\~ao de sinal no pior estado. Esses resultados motivaram o deslocamento para o envelope verific\'avel (E5): a mesma ``parede'' de escalabilidade aparece quando se tenta verificar o pr\'oprio componente neural.
+\subsection{E6 --- Cart-pole: pipeline BMC e IC3/PDR (estudo inicial)}
+O projeto come\c{c}ou com um controlador DDPG quantizado em Q8.8 (4--24--24--1, 745 par\^ametros) e a pergunta ``a haste nunca cai?''. A semana de 29/09 validou o \emph{pipeline} de verifica\c{c}\~ao ilimitada, n\~ao a propriedade.
+\begin{table}[H]\centering\small\caption{Cart-pole: o que foi \emph{decidido} e o que ficou \emph{indeciso}.}
+\begin{tabularx}{\textwidth}{lYl}\toprule Resultado & Valor & Fonte\\\midrule
+Equival\^encia C $\leftrightarrow$ circuito (SAT composicional) & 55/55 blocos provados & \texttt{equivalencia.py}\\
+Intervalos de 759 express\~oes & m\'ax. $1{,}81\cdot10^{9}<2^{31}$: sem estouro de 32 bits & idem\\
+Diverg\^encia \texttt{td} vs \texttt{/} & s\'o em INT\_MIN, inalcan\c{c}\'avel com estado de 16 bits & idem\\
+Prova sem \emph{wrap} em 16 bits & provado em 0,36 s & \texttt{ic3/validacao}\\
+Miter do yosys (circuito $\equiv$ refer\^encia) & 9,7 M vari\'aveis, 28,9 M cl\'ausulas & \texttt{EVIDENCIA.md}\\
+Mutantes inseguros (m5, m1, m3) & contraexemplo em 3,5 s, 6,9 s, 42,2 s & \texttt{run\_pdr.sh}\\
+Mutantes m2, m4 & indecisos (n\~ao contam: sem verdade conhecida) & idem\\
+IC3/PDR no ator real (904\,242 ANDs, 65 \emph{latches}) & \textbf{indeciso} em 1\,800 s & log bruto\\
+Z3/Spacer em n\'ivel de palavra & \textbf{indeciso} (ator real e mutantes) & \S5 de \texttt{RESULTADOS.md}\\\bottomrule\end{tabularx}\end{table}
+\begin{table}[H]\centering\small\caption{Mesma inst\^ancia (pesos aleat\'orios, 4$\to H\to H\to$1), 300 s por motor.}
+\begin{tabularx}{\textwidth}{rrYYY}\toprule $H$ & ANDs & PDR (ABC) & BMC (\texttt{bmc3}) & Spacer (Z3)\\\midrule
+4 & 61\,359 & indeciso & 9 \emph{frames} & indeciso\\ 8 & 143\,721 & indeciso & 5 & indeciso\\
+12 & 272\,044 & indeciso & 5 & indeciso\\ 16 & 430\,346 & indeciso & 5 & indeciso\\
+24 (real) & 904\,242 & indeciso (1\,800 s) & 5 (901 s) & indeciso (1\,800 s)\\\bottomrule\end{tabularx}\end{table}
+\textbf{Leitura honesta.} (i) O pipeline sabe reprovar: tr\^es defeitos comprovadamente inseguros s\~ao achados, ent\~ao o ``indeciso'' do ator real n\~ao \'e cegueira do m\'etodo. (ii) Nenhum motor decide nem a menor rede ($H{=}4$); como os pesos s\~ao aleat\'orios, n\~ao se sabe se essas inst\^ancias s\~ao seguras. (iii) A hip\'otese ``o gargalo \'e o \emph{bit-blasting}'' n\~ao ganhou suporte: o Z3/Spacer inteiro nem achou o contraexemplo de profundidade 1; \'e resultado negativo sobre \emph{esta} codifica\c{c}\~ao (Z3 4.8.12), sem generalizar a Pono, AVR, btormc ou rIC3, n\~ao testados. (iv) No BMC do ESBMC, 4 passos custaram 909 s e 383 MB numa rede sint\'etica 8 vezes menor que o ator real. (v) Q8.8 vs Float32 em 10\,000 estados: erro m\'edio 0,078 N, m\'aximo 7,76 N, com invers\~ao de sinal no pior estado; o \emph{replay} do estado A-esquerda reproduz $(-102,1241,-27,-187)$. (vi) A su\'ite de testes do pipeline passa 67/67.
+
+\paragraph{Ciclo limite (Relat\'orio Delta 1).} Em simula\c{c}\~ao bit-exata, 14\,641 estados iniciais ($11^4$, grade $[-5,5]^4$) por 30\,000 passos (10 min a 50 Hz): 13\,566 (92,66\%) ficam seguros todo o tempo; 1\,075 (7,34\%) tocam $|\theta|=54$ ($12{,}09^\circ$) no passo $k\approx408$, $0{,}09^\circ$ acima do limiar, e voltam. A \'orbita entra em per\'iodo 1\,316 passos ($s_{1713}=s_{397}$) com folga de $0{,}59^\circ$ no \^angulo e $0{,}08$ m na pista. \textbf{Qualifica\c{c}\~ao:} \'e observa\c{c}\~ao emp\'irica sobre uma grade, n\~ao prova sobre o dom\'inio cont\'inuo; mas explica o IC3 n\~ao convergir: o invariante verdadeiro \'e a bacia do ciclo, n\~ao uma caixa convexa (a caixa $|\theta|\le12^\circ$ n\~ao \'e indutiva por causa do \emph{overshoot} de $12{,}09^\circ$). No fatiamento de dom\'inio em 28 n\'ucleos (120 s por fatia), Z3 e ESBMC saturam o \emph{timeout} nas fatias centrais; o BtorMC cresce de 0,03 s ($K{=}1$) a 14,8 s ($K{=}10$).
+
+\subsection{E7 --- Verifica\c{c}\~ao original dos Qwen (Entregas I--IV), com ressalvas}
+O semestre come\c{c}ou com a tese ``Z3 certifica a estabilidade do LLM''. Estes foram os n\'umeros publicados; a coluna de ressalva \'e o que E1--E4 mostraram depois.
+\begin{table}[H]\centering\small\caption{Resultados originais e sua qualifica\c{c}\~ao.}
+\begin{tabularx}{\textwidth}{lYY}\toprule Medida original & Valor & Ressalva\\\midrule
+Qwen2.5-7B, 28 n\'ucleos, $G_{\text{total}}$ & $12{,}4986\times$; parede 1,0 s; \emph{speedup} 1,37 & f\'ormula heur\'istica (E1)\\
+28 fatias, UNSAT & \emph{speedup} 1,85 & UNSAT por constru\c{c}\~ao (H\"older)\\
+Bespoke-Nimble-9B & $8{,}234\times$ & idem\\
+Qwen 3.8 27B (65 camadas) & $19{,}953\times$; Z3 22,38 ms & idem; sem forward \texttt{qwen35}\\
+Varredura do vocabul\'ario (248\,320 \emph{tokens}) & 44,0 s; pior \emph{token} ``\.Gsol'', $\varepsilon_{in}=5{,}0\times10^{-4}$ & estado nominal sint\'etico\\
+Qwen3-14B, Z3 QF\_BV vs QF\_LRA & 5\,003 ms vs 9,3 ms (10 \emph{tokens}) & compara \emph{encoding}, n\~ao garantia\\
+BTOR2 vs Z3, 10 inst\^ancias & BV 1\,160,8 ms vs LRA 10,85 ms ($107\times$); paridade 100\% & idem\\
+Escalabilidade em $d$ & 128 a 5\,120 & custo da conta fechada\\
+Quatro falhas e \emph{patches} & reparo certificado 4/4 UNSAT; reten\c{c}\~ao 3,19\%$\to$70,64\%; 1\,003 ms & sem efeito funcional (E4)\\\bottomrule\end{tabularx}\end{table}
+\textbf{O que sobrevive:} o custo de \emph{encoding} (LRA ordens de grandeza abaixo de bit-vector) \'e medi\c{c}\~ao v\'alida de engenharia; o varrimento do vocabul\'ario e as quatro falhas nos tensores s\~ao fatos verific\'aveis no GGUF. \textbf{O que n\~ao sobrevive:} qualquer leitura de $G_{\text{total}}$ ou do UNSAT como certificado de estabilidade do modelo; ``863 tensores'' eram m\'edias de normas; a topologia da Entrega II tinha erro. Por isso a garantia migrou para o escudo (E5).
 
 \subsection{Ameaças \`a validade}
 \textbf{Interna:} uma GPU, 13 camadas na CPU; o controle M0$\times$M0 mostra determinismo. \textbf{Construto:} a amplifica\c{c}\~ao medida \'e limite inferior em um estado; o IBP certifica a conta em float64, n\~ao a do servidor. O crit\'erio de n\~ao inferioridade usa 400 itens por teste e 40 trechos de WikiText-2: efeitos $<0{,}15\%$ de PPL n\~ao s\~ao detect\'aveis. \textbf{Externa:} um cen\'ario de planta (tanque), um modelo de 27B; as medidas de amplifica\c{c}\~ao n\~ao foram repetidas no Nimble ou no 27B (forward \texttt{qwen35} com Gated DeltaNet n\~ao existe no reposit\'orio). \textbf{Conclus\~ao:} o escudo depende de a regra segura ser simples e conhecida (um limiar); C4, GSM8K, IFEval e RULER n\~ao foram medidos; o ESBMC 6.8 imprime rastros incoerentes no Windows (o veredito \'e v\'alido).
