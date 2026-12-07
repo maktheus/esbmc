@@ -1,0 +1,22 @@
+\chapter{Falhas que cometemos}
+A auditoria de 17/08/2026 mostrou que o problema do projeto não era código ruim, mas evidência quebrada.
+
+\begin{table}[H]
+\centering\small
+\caption{Falhas de verificação encontradas e correções.}
+\begin{tabularx}{\textwidth}{p{0.27\textwidth}YY}
+\toprule
+Falha & Consequência & Correção \\
+\midrule
+Propriedades B e C do Cart-Pole eram vácuas & Prova sem conteúdo & Property B reescrita em dois passos; C reclassificada como sanidade; criada a Property D \\
+\texttt{kernels\_benchmarks.cpp} não compilava & 15 testes inertes & Corrigido \\
+Ruído dos 5 perfis de caos não chegava ao sistema & Robustez não testada & Corrigido \\
+Portão do Ralph Loop comentado & Tarefas ``concluídas'' sem verificar & Portão validando código, marcador e alvo \\
+``48/48 neurônios vivos'' & Bounds artificiais, camadas independentes & Harness refeito; 7 casos inconclusivos \\
+Erro da \texttt{tanh} ``$<3\%$'' & Medido 4,57\% & Texto corrigido \\
+\texttt{attention\_block\_stub.c} declarava \texttt{\_\_ESBMC\_assume} conflitante & Não compilava & Corrigido; compila, mas não decide em 300 s \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Nenhum desses erros foi achado por revisão de texto: todos apareceram ao executar o verificador e comparar com o que o artigo afirmava. A lição é metodológica: uma propriedade que nunca falha é suspeita, e só vale como prova se existir um caso conhecido em que ela falha.

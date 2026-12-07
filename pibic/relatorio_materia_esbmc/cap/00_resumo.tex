@@ -1,0 +1,5 @@
+\begin{resumo}
+Este relatório avalia o uso do ESBMC, um verificador de modelos limitado baseado em SMT, sobre quatro camadas de sistemas de inteligência artificial: redes neurais quantizadas, kernels de inferência, agentes neuro-simbólicos e controladores em malha fechada. A contribuição central não é um veredito isolado, mas um protocolo que distingue cinco níveis de evidência (prova delimitada, refutação com contraexemplo, replay, observação empírica e resultado inconclusivo) e vincula cada afirmação a um log bruto versionado. De 12 harnesses reexecutados, 9 foram provados e 3 refutados com contraexemplo, sem nenhum indeciso. O estudo de caso do controlador DDPG Cart-Pole (4--24--24--1, Q8.8) mostra erro máximo de 7,76 N entre Float32 e Q8.8, com inversão de sinal da ação, e uma barreira de escalabilidade: o BMC de 4 passos custou 909 s. O relatório também documenta os erros do próprio projeto, como propriedades vácuas e afirmações que a auditoria desmentiu.
+
+\textbf{Palavras-chave}: ESBMC; verificação formal; redes neurais quantizadas; model checking limitado.
+\end{resumo}

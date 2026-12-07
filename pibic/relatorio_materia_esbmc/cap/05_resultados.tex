@@ -1,0 +1,40 @@
+\chapter{Resultados por camada de abstração}
+Os 12 harnesses foram reexecutados em uma única rodada (ESBMC 6.8.0, Linux, 4 núcleos, 463 s no total): \textbf{9 provados, 3 com contraexemplo, 0 indecisos}.
+
+\begin{table}[H]
+\centering\small
+\caption{Veredictos medidos (fonte: \texttt{results/EVIDENCIAS.md}).}
+\begin{tabularx}{\textwidth}{llY r}
+\toprule
+Caso & Veredito & Harness & Tempo (s) \\
+\midrule
+1 & SAFE & MLP quantizada (XOR) & 0,08 \\
+1 & SAFE & MLP stub (float) & 3,09 \\
+1 & UNSAFE & Rede + propriedade & 197,82 \\
+1 & SAFE & Transformer (stub DeepSeek) & 0,08 \\
+2 & UNSAFE & Kernels de inferência & 0,43 \\
+2 & SAFE & GEMM com tiling ($N=3$) & 17,51 \\
+4 & SAFE & PID sob ruído, 10 passos & 213,47 \\
+6 & UNSAFE & Política RL (limites do atuador) & 2,58 \\
+FFN & SAFE & GPT-2 2x4 (QNN) & 0,24 \\
+FFN & SAFE & GPT-2 4x8 (QNN) & 4,24 \\
+FFN & SAFE & LLaMA-7B 4x8 (QNN) & 3,46 \\
+FFN & SAFE & GPT-2 4x16 (QNN) & 20,10 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Modelo (Caso 1)}
+A MLP quantizada é provada em 0,08 s. A propriedade sobre a rede com ponto flutuante exato (\texttt{--floatbv}) produz contraexemplo, mas custa 198 s, o que mostra por que redes grandes exigem ponto fixo.
+
+\section{Infraestrutura (Caso 2)}
+O ESBMC acha violação nos kernels de inferência em 0,43 s. O GEMM com \emph{tiling} só é provado para $N=3$ (\texttt{-DDIM\_LIMIT=3}); a prova não se estende a $N$ arbitrário.
+
+\section{Controle sob caos (Caso 4)}
+O PID mantém a temperatura abaixo do limite por 10 passos sob qualquer ruído no intervalo, em 213,5 s (a medição anterior, de 217 s, vinha do mesmo harness).
+
+\section{FFN de LLMs}
+Os quatro harnesses (GPT-2 e LLaMA-7B) são provados em 0,24 s a 20,1 s. A ressalva é essencial: \texttt{SAFE} vale para a \emph{sobreaproximação intervalar} da GeLU/SiLU, não para a função real; transferir o veredito exige que os intervalos sejam conservadores.
+
+\section{Política de RL (Caso 6)}
+O contraexemplo de limite do atuador (2,58 s) é legítimo; a ressalva é que \texttt{pos\_x} é restringido mas nunca usado no harness.

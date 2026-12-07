@@ -1,0 +1,7 @@
+\chapter{Conclusão}
+O ESBMC produz evidência útil sobre sistemas de IA, desde que o domínio seja pequeno ou a representação seja inteira: 9 provas e 3 contraexemplos em 12 harnesses, a maioria em segundos. Ele não oferece certificação global: no controlador real, o custo do BMC cresce de forma que 4 passos já demandam 909 s.
+
+Três contribuições se destacam. Primeiro, o protocolo de cinco níveis impede que \texttt{TIMEOUT} vire prova ou descarte. Segundo, o registro das falhas próprias (propriedades vácuas, afirmações desmentidas) mostra os modos de erro comuns da verificação de IA. Terceiro, o fluxo reprodutível, com logs brutos e hashes, permite que cada número seja conferido.
+
+\section{Trabalho futuro}
+Comparar BMC e IC3 sobre a \emph{mesma} instância e codificação (\texttt{KB-E03}); atacar a representação do ator para o PDR generalizar (\texttt{KB-E07}); particionar o domínio; comparar a dinâmica linearizada com a não linear; compilar o ESBMC 8.0.0.

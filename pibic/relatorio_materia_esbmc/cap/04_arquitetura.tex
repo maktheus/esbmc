@@ -1,0 +1,7 @@
+\chapter{Arquitetura do fluxo}
+\begin{itemize}
+\item \textbf{Wrapper} (\texttt{core\_verify/esbmc\_caller.py}): executa o ESBMC com timeout e classifica o resultado em três estados. Distingue erro de execução de propriedade violada: a 6.8.0 rejeita flags da 8.0.0 (\texttt{--std}, \texttt{--multi-property}) com código 64, reportado como \texttt{USAGE\_ERROR}, não como violação.
+\item \textbf{Harness C}: gerado a partir dos pesos; entradas simbólicas e propriedade como \texttt{assert}.
+\item \textbf{Ralph Loop}: laço agente \emph{gerar $\to$ compilar $\to$ verificar $\to$ realimentar}. Na versão auditada, o portão ESBMC estava comentado e a tarefa era marcada concluída incondicionalmente; foi corrigido para validar código de saída, marcador e alvo canônico.
+\item \textbf{Evidência}: \texttt{scripts/gerar\_evidencias.py} reexecuta os harnesses e grava a saída bruta em \texttt{results/logs/}; \texttt{MANIFESTO.json} registra hashes SHA-256, ambiente e comandos.
+\end{itemize}

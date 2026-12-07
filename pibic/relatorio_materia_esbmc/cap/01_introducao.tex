@@ -1,0 +1,16 @@
+\chapter{Introdução}
+Em 1996, o foguete Ariane 5 foi destruído 37 segundos após o lançamento: um software de controle reaproveitado do Ariane 4 converteu um valor de ponto flutuante de 64 bits em inteiro de 16 bits, e o valor excedeu o intervalo. O erro não estava em um caso exótico; estava em um domínio de entradas que ninguém havia provado compatível com as hipóteses do código.
+
+Controladores neurais reproduzem o problema em escala maior. Um ator treinado pode agir bem em milhares de simulações e, ainda assim, não oferecer justificativa para \emph{todos} os estados admitidos. O verificador ESBMC \cite{gadelha2018esbmc,cordeiro2012smt} oferece prova dentro de um limite (de desenrolamento, de domínio, de representação numérica). Tal prova só vale se o limite for declarado, e é aí que a maioria dos relatos falha.
+
+\section{Objetivos}
+O objetivo geral é avaliar o que o ESBMC consegue estabelecer sobre sistemas de IA e com que custo. Os objetivos específicos são:
+\begin{enumerate}
+\item aplicar o ESBMC a quatro camadas (modelo, infraestrutura, agente e controle);
+\item definir um protocolo que separe cinco níveis de evidência;
+\item medir fidelidade, custo e limites no caso do controlador DDPG quantizado;
+\item registrar as falhas de verificação do próprio projeto e como foram corrigidas.
+\end{enumerate}
+
+\section{Organização}
+O Capítulo~2 resume os fundamentos; o 3 define o protocolo de evidência; o 4 descreve a arquitetura do fluxo; o 5 apresenta os resultados por camada; o 6 aprofunda o controlador Cart-Pole; o 7 narra as falhas encontradas; o 8 trata dos limites; o 9 conclui.

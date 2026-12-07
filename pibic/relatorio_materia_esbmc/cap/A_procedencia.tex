@@ -1,0 +1,20 @@
+\chapter{Tabela de procedência}
+\begin{table}[H]
+\centering\small
+\caption{Afirmações-chave, nível de evidência e artefato de origem.}
+\begin{tabularx}{\textwidth}{Y p{0.2\textwidth} p{0.34\textwidth}}
+\toprule
+Afirmação & Nível & Artefato \\
+\midrule
+9 provas, 3 contraexemplos, 12 harnesses & Prova/refutação & \path{results/EVIDENCIAS.md}, \path{results/logs/} \\
+Erro Q8.8 máx. 7,76 N; inversão de sinal & Observação empírica & \path{evidencias/final_2026/outputs/quantization_canonical.json} \\
+Erro da \texttt{tanh} 4,57\% & Observação (varredura) & \path{outputs/tanh_approximation.json} \\
+$|F|\le10$ N & Prova delimitada (Z3, 3,5 s) & \path{outputs/short_universal_checks.json} \\
+Estados A-direita e B reproduzidos & Replay & \path{outputs/concrete_checks.json} \\
+A-direita universal & Inconclusivo (\texttt{TIMEOUT}) & \path{outputs/short_universal_checks.json} \\
+Neurônios camada 2: 7 inconclusivos & Misto & \path{outputs/corrected_dead_neurons.json} \\
+BMC 4 passos: 909 s, 383 MB & Medição & \texttt{KANBAN.md}, raia E \\
+Checkpoint $\to$ JSON Float32 e Q8.8 idênticos & Verificação direta & \path{cartpole/ddpg_actor.pth}, \path{cartpole/webapp/public/ddpg_weights*.json} \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,24 @@
+\chapter{Protocolo de evidência}
+A tese do relatório é que ``verificado'' é palavra frouxa. Adotamos cinco níveis, e todo resultado publicado traz o nível, o domínio, o binário, o solver, o comando e o log.
+
+\begin{table}[H]
+\centering
+\caption{Níveis de evidência e o que cada um autoriza afirmar.}
+\begin{tabularx}{\textwidth}{p{0.24\textwidth}Y}
+\toprule
+Nível & Afirmação permitida \\
+\midrule
+Prova delimitada & UNSAT: a propriedade vale no domínio, horizonte e representação codificados, e só neles. \\
+Refutação & SAT com contraexemplo preservado e reproduzível. \\
+Replay & Estado fixo publicado verificado por asserção; valida a reprodução, não a propriedade universal. \\
+Observação empírica & Amostragem (ex.: 10\,000 estados, semente 42); sem garantia fora da amostra. \\
+Inconclusivo & \texttt{TIMEOUT} ou \texttt{UNKNOWN}; nem seguro, nem inseguro. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Os dois erros simétricos}
+Ler \texttt{TIMEOUT} como ``seguro'' inventa uma prova. Ler \texttt{TIMEOUT} como ``sem evidência'' pode destruir uma prova legítima: a afirmação de que o PID mantém $T<150\,^\circ$C sob ruído em $[-5,+5]$ deu timeout com limite de 200 s e foi quase descartada; com folga, terminou \texttt{SUCCESSFUL} em 213,5 s. Em ambos os casos o defeito é tratar ausência de sinal como sinal.
+
+\section{Procedência}
+Cada tarefa do backlog carrega a confiança da sua origem: verificada por execução, relatada sem confirmação ou não auditada. Essa marcação importou: agentes de auditoria afirmaram que não havia \texttt{.github/}, mas ele existe, com 13 workflows.

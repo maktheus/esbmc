@@ -1,0 +1,9 @@
+\chapter{Fundamentos}
+\section{Model checking limitado}
+O \emph{bounded model checking} (BMC) \cite{biere1999symbolic} desenrola o programa até uma profundidade $k$ e codifica a negação das propriedades como fórmula. Se a fórmula é satisfatível (SAT), o solver devolve um contraexemplo; se é insatisfatível (UNSAT), a propriedade vale \emph{até aquela profundidade}. Para provas ilimitadas, usam-se $k$-indução ou IC3/PDR.
+
+\section{ESBMC}
+O ESBMC traduz C, C++ e Python para uma representação intermediária (GOTO), executa simbolicamente, gera fórmulas SMT e as entrega a solvers como Z3 ou Boolector. Neste trabalho, o binário empregado é a versão 6.8.0 (ELF Linux x86\_64); a árvore-fonte do repositório é a 8.0.0 e não foi compilada. As primitivas \texttt{nondet} e \texttt{\_\_ESBMC\_assume} modelam entradas simbólicas e domínios.
+
+\section{Redes neurais quantizadas}
+Análises SMT de redes quantizadas \cite{gopinath2021verifying,meng2022qnnverifier} trocam aritmética real por inteira. Usamos ponto fixo Q8.8: um valor $x$ é guardado como $\lfloor 256x\rceil$. A troca viabiliza o solver, mas altera o comportamento: o capítulo~6 mede quanto.

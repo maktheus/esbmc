@@ -1,0 +1,19 @@
+\chapter{Estudo de caso: controlador DDPG Cart-Pole}
+O ator tem arquitetura 4--24--24--1 (745 parâmetros, 48 neurônios ocultos) \cite{lillicrap2016ddpg}, exportado em Float32 e em Q8.8 (escala 256), sobre a planta Cart-Pole \cite{barto1983cartpole}.
+
+\section{Fidelidade Float32 versus Q8.8}
+Em 10\,000 estados (\texttt{RandomState(42)}): erro médio 0,0778 N, p95 0,2262 N, p99 1,0927 N e máximo 7,7589 N. O pior estado inverte o sinal da ação: +6,4308 N em Float32 contra $-1{,}3281$ N em Q8.8. A varredura da aproximação de $\tanh$ dá erro máximo de 4,5749\% (em $z=-281$), não ``inferior a 3\%'' como o texto original afirmava. Logo, Q8.8 não é ``equivalente'' ao Float32 sem qualificar domínio e cauda de erro.
+
+\section{Propriedades formais}
+\begin{itemize}
+\item \textbf{Limite de força} $|F|\le 10$ N: \texttt{SUCCESSFUL} com Z3 em 3,5 s. Prova delimitada ao programa Q8.8.
+\item \textbf{Segurança em um passo}: o estado publicado $[-193,-1004,-47,-390]$ foi reproduzido ($\theta_{novo}<-53$, cerca de $-12{,}09^\circ$ no modelo linearizado). É \emph{replay}, não refutação universal.
+\item \textbf{Direcional (A-direita)}: reproduzido o estado fixo, mas a tentativa universal deu \texttt{TIMEOUT} (12 s, Z3). Inconclusivo.
+\end{itemize}
+A rodada canônica também registrou que o \texttt{esbmc.exe} disponível não contém Boolector; as tentativas com ele ficam \texttt{UNKNOWN} por solver ausente, não por tempo.
+
+\section{Estrutura dos neurônios}
+Após corrigir os harnesses (camada 2 ligada à camada 1, bounds derivados do grafo completo): atividade, camada 1, 24/24 com contraexemplo; camada 2, 17/24 com contraexemplo e 7 \texttt{TIMEOUT}. Não saturação, camada 1, 24/24; camada 2, 22/24 e 2 \texttt{TIMEOUT}. Portanto, não há base para ``48/48 neurônios ativos''.
+
+\section{A parede do BMC}
+A verificação de malha fechada é de 1 passo; o harness de 50 passos nunca foi implementado. A medição explica o motivo: 4 passos custaram 909 s e 383 MB. No ator real, o \texttt{abc pdr} não convergiu em 1802 s e o \texttt{abc bmc3} chegou a 5 frames em 901 s. Em um modelo sintético, o IC3 deu prova ilimitada em 0,37 s onde o BMC chegou a 4 passos em 909 s. Como modelos e solvers diferem, isso é evidência sugestiva de barreira, não prova de que o limite pertence ao método.
