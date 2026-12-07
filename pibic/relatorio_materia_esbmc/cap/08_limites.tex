@@ -3,7 +3,10 @@
 \item \textbf{Horizonte}: a malha fechada foi verificada em 1 passo; a escalabilidade do BMC impede horizontes maiores com a representação atual.
 \item \textbf{Representação}: provas valem para o programa Q8.8, não para o controlador Float32 nem para a dinâmica não linear (o modelo é linearizado).
 \item \textbf{Solver e binário}: resultados dependem do solver; o executável Windows não tem Boolector, e a árvore-fonte 8.0.0 não foi compilada.
-\item \textbf{Origem dos pesos} (lacuna fechada): os checkpoints \texttt{ddpg\_actor.pth} e \texttt{ddpg\_actor\_best.pth} foram lidos diretamente com PyTorch 2.15 (\texttt{weights\_only=True}). Os seis tensores de cada um coincidem com \texttt{ddpg\_weights.json} (diferença máxima 0) e, após \texttt{round(256w)}, com \texttt{ddpg\_weights\_q88.json} (0 diferenças inteiras). Os dois checkpoints contêm pesos idênticos entre si. Logo, os JSONs analisados vêm desses checkpoints.
+\item \textbf{Origem dos pesos} (lacuna fechada): os checkpoints \path{ddpg_actor.pth} e \path{ddpg_actor_best.pth} foram lidos diretamente com PyTorch 2.15 (\texttt{weights\_only=True}). Os seis tensores de cada um coincidem com \texttt{ddpg\_weights.json} (diferença máxima 0) e, após \texttt{round(256w)}, com \texttt{ddpg\_weights\_q88.json} (0 diferenças inteiras). Os dois checkpoints contêm pesos idênticos entre si. Logo, os JSONs analisados vêm desses checkpoints.
 \item \textbf{Abstrações}: FFN de LLMs usam sobreaproximação intervalar; \texttt{SAFE} vale só se os intervalos forem conservadores.
+\item \textbf{Resultados relatados}: llama2.c, o roteador MoE e o \emph{chatbot} não têm log reexecutado; ficam fora das conclusões.
+\item \textbf{Agente simulado}: o Caso 3 usa um \emph{mock} determinístico, não um LLM real.
+\item \textbf{Frontend Python}: o binário 6.8.0 não o inclui, e o caminho Python depende de compilar a 8.0.0.
 \item \textbf{Escopo de CI}: os resultados de CI remota e multiplataforma ficaram fora do escopo e não são usados como evidência.
 \end{itemize}

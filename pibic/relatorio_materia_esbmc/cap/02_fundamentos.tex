@@ -7,3 +7,6 @@ O ESBMC traduz C, C++ e Python para uma representação intermediária (GOTO), e
 
 \section{Redes neurais quantizadas}
 Análises SMT de redes quantizadas \cite{gopinath2021verifying,meng2022qnnverifier} trocam aritmética real por inteira. Usamos ponto fixo Q8.8: um valor $x$ é guardado como $\lfloor 256x\rceil$. A troca viabiliza o solver, mas altera o comportamento: o capítulo~6 mede quanto.
+
+\section{Prova ilimitada: $k$-indução, IC3 e PDR}
+O BMC só prova até $k$ passos. Para provar \emph{para qualquer horizonte}, é preciso um invariante indutivo. O IC3/PDR constrói esse invariante por refinamento incremental de quadros, sem montar uma fórmula única com $k$ transições. Seu motor típico, o ABC, consome o sistema de transição em formato AIGER, que decompõe cada palavra em bits e portanto perde a estrutura aritmética. Esse detalhe explica o resultado do capítulo~6.

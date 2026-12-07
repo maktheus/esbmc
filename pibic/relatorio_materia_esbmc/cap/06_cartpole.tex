@@ -8,12 +8,16 @@ Em 10\,000 estados (\texttt{RandomState(42)}): erro médio 0,0778 N, p95 0,2262 
 \begin{itemize}
 \item \textbf{Limite de força} $|F|\le 10$ N: \texttt{SUCCESSFUL} com Z3 em 3,5 s. Prova delimitada ao programa Q8.8.
 \item \textbf{Segurança em um passo}: o estado publicado $[-193,-1004,-47,-390]$ foi reproduzido ($\theta_{novo}<-53$, cerca de $-12{,}09^\circ$ no modelo linearizado). É \emph{replay}, não refutação universal.
+\item \textbf{Direção da ação}: provar que $z>0$ implica $F>0$ é \emph{falso} no Q8.8; o solver achou $z=1$, em que $\tanh z=0$ e $F=0$, por divisão inteira $(1\cdot252)/256=0$. Um controlador poderia, assim, empurrar na direção errada sem violar a asserção ingênua.
 \item \textbf{Direcional (A-direita)}: reproduzido o estado fixo, mas a tentativa universal deu \texttt{TIMEOUT} (12 s, Z3). Inconclusivo.
 \end{itemize}
 A rodada canônica também registrou que o \texttt{esbmc.exe} disponível não contém Boolector; as tentativas com ele ficam \texttt{UNKNOWN} por solver ausente, não por tempo.
 
 \section{Estrutura dos neurônios}
 Após corrigir os harnesses (camada 2 ligada à camada 1, bounds derivados do grafo completo): atividade, camada 1, 24/24 com contraexemplo; camada 2, 17/24 com contraexemplo e 7 \texttt{TIMEOUT}. Não saturação, camada 1, 24/24; camada 2, 22/24 e 2 \texttt{TIMEOUT}. Portanto, não há base para ``48/48 neurônios ativos''.
+
+\section{Pipeline IC3/PDR}
+O diretório \texttt{ic3/} converte o ator em um sistema de transição: \texttt{gen\_transition\_system.py} lê os pesos reais e emite Verilog (\texttt{--bits 16|32}), \texttt{validate\_forward.py} faz teste diferencial (12 de 12 estados coincidem com a referência Python, o que não é prova universal), e o \emph{yosys} 0.33 sintetiza \textbf{904\,242 portas AND, 65 \emph{latches} e nível 689}. A propriedade é $|\theta|\le 53$ em Q8.8 (12$^\circ$), a partir de $|\text{estado}|\le 5$. Resultados no ator real de 16 bits: \texttt{bmc3 -F 60 -T 900} chegou a 5 \emph{frames} em 901,4 s (503 MB), sem veredito; \texttt{pdr -T 1800} não convergiu em 1802,4 s (708 MB). Ambos são indecisos. A saída bruta do PDR \textbf{não existe}: a execução ocorreu antes de o \texttt{run\_pdr.sh} preservar o \emph{stdout}; restam só tempo e memória. A lacuna foi registrada e corrigida para as próximas execuções, em vez de apagada. Por isso, a redução de memória de 246 para 110 MB atribuída à troca 32 $\to$ 16 bits foi \emph{retirada} como conclusão (faltam os dois logs); só se sustenta a redução do estado de 129 para 65 \emph{flops}.
 
 \section{A parede do BMC}
 A verificação de malha fechada é de 1 passo; o harness de 50 passos nunca foi implementado. A medição explica o motivo: 4 passos custaram 909 s e 383 MB. No ator real, o \texttt{abc pdr} não convergiu em 1802 s e o \texttt{abc bmc3} chegou a 5 frames em 901 s. Em um modelo sintético, o IC3 deu prova ilimitada em 0,37 s onde o BMC chegou a 4 passos em 909 s. Como modelos e solvers diferem, isso é evidência sugestiva de barreira, não prova de que o limite pertence ao método.

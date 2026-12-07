@@ -15,6 +15,13 @@ A-direita universal & Inconclusivo (\texttt{TIMEOUT}) & \path{outputs/short_univ
 Neurônios camada 2: 7 inconclusivos & Misto & \path{outputs/corrected_dead_neurons.json} \\
 BMC 4 passos: 909 s, 383 MB & Medição & \texttt{KANBAN.md}, raia E \\
 Checkpoint $\to$ JSON Float32 e Q8.8 idênticos & Verificação direta & \path{cartpole/ddpg_actor.pth}, \path{cartpole/webapp/public/ddpg_weights*.json} \\
+GEMM: $N=2$ 1,97 s, $N=3$ 16,83 s, $N=4$ \texttt{TIMEOUT} & Medição & \path{results/case2_benchmark.csv}, \path{results/case2_ambiente.md} \\
+Caso 3: 2 iterações, 0,13 s e 0,11 s (\emph{mock}) & Medição & \path{results/case3_agent_stats.csv} \\
+IC3: 904\,242 portas, 65 \emph{latches}; PDR 1802 s sem convergir & Medição histórica (stdout do PDR perdido) & \path{ic3/EVIDENCIA.md}, \path{ic3/cl_ddpg16.bmc.out} \\
+$z>0\not\Rightarrow F>0$ ($z=1$) & Refutação & \texttt{KANBAN.md}, KB-C03 \\
+llama2.c \texttt{runq.c}: ausência de \emph{overflow} & Relatado, sem log & \path{caso_inicial_de_avaliacao/docs/caso_inicial.md} \\
+Roteador MoE DeepSeek & Esqueleto, sem veredito & \path{deepseek_moe_verification/} \\
+Chatbot híbrido (ESBMC 8.0.0, WSL) & Log histórico, não reexecutado & \path{chatbot/case2_output.txt} \\
 \bottomrule
 \end{tabularx}
 \end{table}
