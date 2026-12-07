@@ -1,0 +1,41 @@
+% Relatório final da disciplina -- Verificação formal de IA com ESBMC.
+% Sem template da disciplina localizado: formato abntex2, como o relatório PIBITI.
+\documentclass[12pt,oneside,a4paper,chapter=TITLE,brazilian]{abntex2}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,babel,microtype,graphicx,booktabs,tabularx,array,amsmath,amssymb,float,url}
+\usepackage[alf]{abntex2cite}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titulo{Verificação Formal de Sistemas de Inteligência Artificial com ESBMC: uma taxonomia de evidência}
+\autor{Matheus Serrão Uchôa}
+\orientador{Prof. Dr. Iury Valente de Bessa}
+\local{Manaus -- Amazonas -- Brasil}
+\data{2026}
+\instituicao{Universidade Federal do Amazonas -- UFAM\\Faculdade de Tecnologia\\Engenharia da Computação}
+\tipotrabalho{Relatório final de disciplina}
+\preambulo{Relatório final da disciplina sobre verificação de software com ESBMC.}
+\hypersetup{hidelinks}
+\begin{document}
+\frenchspacing
+\pretextual
+\imprimircapa
+\imprimirfolhaderosto
+\cleardoublepage
+\input{cap/00_resumo}
+\tableofcontents*
+\cleardoublepage
+\textual
+\input{cap/01_introducao}
+\input{cap/02_fundamentos}
+\input{cap/03_protocolo}
+\input{cap/04_arquitetura}
+\input{cap/05_resultados}
+\input{cap/06_cartpole}
+\input{cap/07_falhas}
+\input{cap/08_limites}
+\input{cap/09_conclusao}
+\postextual
+\bibliography{referencias}
+\appendix
+\input{cap/A_procedencia}
+\end{document}

@@ -1,0 +1,7 @@
+\chapter{Conclusão}
+O ESBMC produz evidência útil sobre sistemas de IA, desde que o domínio seja pequeno ou a representação seja inteira: em 12 \emph{harnesses} reexecutados, 9 provas e 3 contraexemplos, a maioria em segundos. Ele não oferece certificação global: o GEMM passa de 17 s em $N=3$ para \texttt{TIMEOUT} em $N=4$, e no controlador real o BMC de 4 passos custa 909 s e o IC3/PDR não converge em 1802 s.
+
+Quatro contribuições se destacam. Primeiro, o protocolo de cinco níveis impede que \texttt{TIMEOUT} vire prova ou descarte. Segundo, o registro das falhas próprias (propriedades vácuas, experimentos que não mediam o que diziam, números inventados no artigo) mostra os modos de erro comuns da verificação de IA. Terceiro, o fluxo reprodutível, com logs brutos, hashes e 44 testes, permite conferir cada número. Quarto, o mapa do trabalho separa o que foi reexecutado do que é só relatado ou esqueleto.
+
+\section{Trabalho futuro}
+Comparar BMC e IC3 sobre a \emph{mesma} instância e codificação (\texttt{KB-E03}); atacar a representação do ator por uma rota \emph{word-level} (BTOR2), para o PDR generalizar (\texttt{KB-E07}); particionar o domínio; comparar a dinâmica linearizada com a não linear; compilar o ESBMC 8.0.0 com o frontend Python; reexecutar e versionar llama2.c e o roteador MoE; trocar o \emph{mock} do Caso 3 por um LLM real; remover o peso morto do \texttt{QNNVerifier/}.

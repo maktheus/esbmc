@@ -1,0 +1,45 @@
+\chapter{Falhas que cometemos}
+A auditoria de 17/08/2026 mostrou que o problema do projeto não era código ruim, mas \emph{evidência quebrada}: o artigo afirmava resultados que os arquivos não sustentavam. As falhas abaixo vêm todas de execução direta, não de revisão de texto.
+
+\begin{table}[H]
+\centering\small
+\caption{Falhas de verificação e correções (\texttt{KANBAN.md}).}
+\begin{tabularx}{\textwidth}{p{0.29\textwidth}YY}
+\toprule
+Falha & Consequência & Correção \\
+\midrule
+\multicolumn{3}{l}{\textit{Propriedades formais}}\\
+Property B media $\theta_{novo}$, que não depende de $F$ & Os 745 pesos eram código morto & Reescrita em dois passos, com dependência provada \\
+Property C valia por construção ($|F|\le 2550$) & Prova sobre a \texttt{tanh}, não sobre o ator & Reclassificada como sanidade; criada a Property D \\
+Bounds arbitrários nas camadas ocultas & Envelope real 5\,690 e 60\,954 contra 2\,048 e 4\,096 & Bounds derivados do grafo completo \\
+Camada 2 independente da camada 1 & Relaxação admite estados que nenhuma entrada produz & Camada 2 ligada ao mesmo vetor simbólico \\
+Nenhuma invocação com \texttt{--overflow-check} & Ausência de \emph{overflow} assumida, não provada & Registrado como limite \\
+\midrule
+\multicolumn{3}{l}{\textit{Experimentos que não mediam o que diziam}}\\
+\texttt{-DDIM\_LIMIT} nunca usado pelo kernel & Todos os ``tamanhos'' eram $2\times2$ & Kernel parametrizado; curva real (cap.~5) \\
+\texttt{--smtlib} emitia a fórmula em vez de resolver & \texttt{success} sempre falso; CSV de 0 byte & Trocado pelo wrapper; 2 iterações medidas \\
+Ruído dos 5 perfis de caos não chegava ao sistema & Robustez não testada & Corrigido \\
+\texttt{kernels\_benchmarks.cpp} não compilava & 15 testes inertes & Corrigido \\
+\texttt{attention\_block\_stub.c} com \texttt{\_\_ESBMC\_assume(int)} conflitante & Não compilava & Compila; não decide em 300 s \\
+\midrule
+\multicolumn{3}{l}{\textit{Afirmações do artigo}}\\
+``52 topologias: 34 seguras, 15 adversariais, 3 \emph{timeouts}'' & Números fixados nos \emph{scripts} de plotagem; o Ralph Loop que os produziria não verificava nada & Seção substituída pelo subprojeto FFN reprodutível \\
+Figuras do Caso 3 com 5 iterações & Eram 2 medidas & Religadas ao CSV real \\
+``48/48 neurônios vivos'' & Bounds artificiais & Harness refeito; 7 casos inconclusivos \\
+Erro da \texttt{tanh} ``$<3\%$'' & Medido 4,57\% & Texto corrigido \\
+Legendas sem dado de apoio & Seis figuras removidas & Removidas \\
+Bibliografia: 14 de 18 entradas de outro trabalho & Referências de futebol/visão & Trocadas por ESBMC, Z3, IC3, Marabou etc. \\
+\midrule
+\multicolumn{3}{l}{\textit{Engenharia}}\\
+Wrapper com flags inexistentes (\texttt{--bounds-check}) & Violação confundida com erro de uso & Formas negativas; teste de regressão \\
+Portão do Ralph Loop comentado & Tarefas ``concluídas'' sem verificar & Portão validando código, marcador e alvo \\
+\texttt{prd.json} sobrescrito com tarefas de display Android & Backlog errado & Restaurado com as 110 tarefas \\
+Submódulo sem \texttt{.gitmodules} & CI saía com código 128 & Criado \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Há ainda um erro \emph{da própria auditoria}, retirado no processo: os agentes afirmaram que \texttt{nn\_forward\_pass*.c} eram \emph{harnesses}, mas \texttt{property\_check.c} apenas os inclui. E agentes disseram que não havia \texttt{.github/}; ele existe, com 13 \emph{workflows}. Quatro dos sete agentes se perderam sem notificação, e as áreas deles foram refeitas à mão.
+
+\section{A lição}
+Uma propriedade que nunca falha é suspeita, e só vale como prova se existir um caso conhecido em que ela falha. O mesmo vale para o tempo: \texttt{TIMEOUT} não é veredito.

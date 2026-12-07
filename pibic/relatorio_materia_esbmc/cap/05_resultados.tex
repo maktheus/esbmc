@@ -1,0 +1,74 @@
+\chapter{Resultados por camada de abstração}
+Os 12 harnesses foram reexecutados em uma única rodada (ESBMC 6.8.0, Linux, 4 núcleos, 463 s no total): \textbf{9 provados, 3 com contraexemplo, 0 indecisos}.
+
+\begin{table}[H]
+\centering\small
+\caption{Veredictos medidos (fonte: \texttt{results/EVIDENCIAS.md}).}
+\begin{tabularx}{\textwidth}{llY r}
+\toprule
+Caso & Veredito & Harness & Tempo (s) \\
+\midrule
+1 & SAFE & MLP quantizada (XOR) & 0,08 \\
+1 & SAFE & MLP stub (float) & 3,09 \\
+1 & UNSAFE & Rede + propriedade & 197,82 \\
+1 & SAFE & Transformer (stub DeepSeek) & 0,08 \\
+2 & UNSAFE & Kernels de inferência & 0,43 \\
+2 & SAFE & GEMM com tiling ($N=3$) & 17,51 \\
+4 & SAFE & PID sob ruído, 10 passos & 213,47 \\
+6 & UNSAFE & Política RL (limites do atuador) & 2,58 \\
+FFN & SAFE & GPT-2 2x4 (QNN) & 0,24 \\
+FFN & SAFE & GPT-2 4x8 (QNN) & 4,24 \\
+FFN & SAFE & LLaMA-7B 4x8 (QNN) & 3,46 \\
+FFN & SAFE & GPT-2 4x16 (QNN) & 20,10 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Modelo (Caso 1)}
+A MLP quantizada é provada em 0,08 s. A propriedade sobre a rede com ponto flutuante exato (\texttt{--floatbv}) produz contraexemplo, mas custa 198 s, o que mostra por que redes grandes exigem ponto fixo.
+
+\subsection{MLP do XOR}
+A rede do XOR (2 entradas, 4 neurônios ReLU, 1 saída, treinada em PyTorch por 500 épocas) é exportada para \texttt{mlp\_weights.h} e verificada contra a tabela-verdade: $[0,0]$ e $[1,1]$ com saída $\le 0$, $[0,1]$ e $[1,0]$ com saída $>0$. O relatório do experimento registra \texttt{VERIFICATION SUCCESSFUL} com Z3; a versão quantizada gerada (\texttt{verify\_mlp\_qnn.c}) foi reexecutada e é \texttt{SAFE} em 0,08 s. Há seis variantes de \texttt{verify\_mlp*.c}; apenas a gerada é canônica.
+
+\subsection{O frontend Python}
+O frontend Python do ESBMC exige tipagem estática estrita e falha com construções dinâmicas comuns em ML. Além disso, o binário 6.8.0 embarcado não tem o frontend Python compilado: qualquer \texttt{.py} falha com \texttt{failed to figure out type of file}; é preciso compilar a 8.0.0 com o frontend habilitado. O caso do Python, portanto, ficou como caminho não reexecutado.
+
+\section{Infraestrutura (Caso 2)}
+O ESBMC acha violação nos kernels de inferência em 0,43 s. O GEMM com \emph{tiling} é provado só para tamanhos pequenos, e a curva de escalabilidade é a parte mais informativa:
+
+\begin{table}[H]
+\centering
+\caption{Escalabilidade do GEMM (Boolector, timeout de 300 s; fonte: \texttt{results/case2\_benchmark.csv}).}
+\begin{tabular}{rrl}
+\toprule
+$N$ & Tempo (s) & Veredito \\
+\midrule
+2 & 1,97 & SAFE \\
+3 & 16,83 & SAFE \\
+4 & 300,05 & TIMEOUT (indeciso) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O custo cresce cerca de 8,5 vezes de $N=2$ para $N=3$, e em $N=4$ o limite estoura. Esse \texttt{TIMEOUT} não diz que o kernel é seguro nem inseguro. A prova não se estende a $N$ arbitrário. O experimento original não media nada: o script passava \texttt{-DDIM\_LIMIT} mas o kernel nunca usava o macro, então todos os ``tamanhos'' eram 2; isso foi corrigido (capítulo~7).
+
+\section{Agente neuro-simbólico (Caso 3)}
+O agente completa o ciclo em \textbf{duas} iterações, porque o laço encerra na primeira verificação bem-sucedida: a iteração 0 detecta o \emph{buffer overflow} de \texttt{strcpy} (\texttt{UNSAFE}, 0,13 s) e a iteração 1, com \texttt{strncpy}, é \texttt{SAFE} (0,11 s). O \emph{overhead} ficou abaixo de 0,15 s só depois de limitar o desenrolamento com \texttt{--unwind 32}; sem o limite, o modelo de \texttt{strncpy} não termina, e com \texttt{--no-unwinding-assertions} o caso pode se tornar vácuo. O experimento usa um \emph{mock} determinístico, não um LLM real: demonstra o protocolo, não autonomia nem qualidade de \emph{prompts}. O \texttt{chatbot/} aplica a mesma ideia a um assistente híbrido; seu log histórico (UTF-16, WSL, ESBMC 8.0.0, \texttt{--multi-property}) está preservado, mas não foi reexecutado.
+
+\section{Controle sob caos (Caso 4)}
+Cinco perfis de ruído foram definidos, mas o ruído nunca chegava ao sistema (capítulo~7). Corrigido, o PID mantém a temperatura abaixo do limite por 10 passos sob qualquer ruído no intervalo, em 213,5 s (a medição anterior, de 217 s, vinha do mesmo harness).
+
+\section{FFN de LLMs}
+Os quatro harnesses (GPT-2 e LLaMA-7B) são provados em 0,24 s a 20,1 s. A ressalva é essencial: \texttt{SAFE} vale para a \emph{sobreaproximação intervalar} da GeLU/SiLU, não para a função real; transferir o veredito exige que os intervalos sejam conservadores.
+
+\section{Política de RL (Caso 6)}
+O contraexemplo de limite do atuador (2,58 s) é legítimo; a ressalva é que \texttt{pos\_x} é restringido mas nunca usado no harness.
+
+\section{Modelo gerativo quantizado: llama2.c}
+O \texttt{caso\_inicial\_de\_avaliacao/} escolheu o motor INT8 \texttt{runq.c} do llama2.c para sair do paradigma de classificação: o \emph{harness} inclui o \texttt{runq.c} original, injeta tensores \texttt{nondet} ($N=D=$ grupo $=16$) e pretende provar a ausência de \emph{overflow} de 32 bits na acumulação $x_q \cdot w_q$ e de \texttt{NaN}/\texttt{Inf} ao fim da desquantização. \textbf{Status: relatado.} Não há log versionado do veredito, e o experimento não foi reexecutado; a nota técnica do caso também registra que o \texttt{git clone} foi bloqueado e os arquivos vieram por \texttt{curl}.
+
+\section{Roteador MoE do DeepSeek}
+O \texttt{deepseek\_moe\_verification/} isola a camada de roteamento de especialistas: um extrator de pesos em Python (44 linhas) e um \emph{harness} C (62 linhas) com \texttt{top-1} sobre logits de ponto flutuante. A motivação é o \emph{expert collapse}: uma perturbação que despeja toda a carga em um especialista. \textbf{Status: esqueleto.} O \emph{README} o descreve como ``a ser implementado'' e não há veredito; o resultado do DeepSeek que existe (\texttt{deepseek\_mlp\_stub}, \texttt{SAFE} em 0,08 s) é de um \emph{stub} de transformer, não do roteador.
+
+\section{Material didático: regressão linear}
+O \texttt{estudo\_de\_caso/} explica regressão e gradiente descendente com um \emph{script} visual. Não contém \texttt{assert} nem chamada ao ESBMC; é apoio conceitual, não verificação.
